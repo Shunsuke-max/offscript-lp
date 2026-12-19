@@ -64,26 +64,30 @@
    * ----------------------------- */
   const heroExamples = [
     {
+      vibe: 'VIBE: CHILL ✦',
       beforeEn: '“I am very tired today.”',
-      beforeSub: '意味は伝わる。でも少しだけ優等生っぽい。',
+      beforeSub: 'ちゃんと通じる表現。別のニュアンスも選べるよ。',
       afterEn: '“I’m wiped today.”',
       afterTip: '友達ならこれでOK。バタンキュー感もそのまま出るよ！',
     },
     {
+      vibe: 'VIBE: HONEST ✦',
       beforeEn: '“I agree with your opinion.”',
-      beforeSub: 'ちょっと会議っぽくて、距離が出る表現。',
+      beforeSub: 'ちゃんとした丁寧さ。距離を縮めたいときにも別の言い方があるよ。',
       afterEn: '“I’m with you on that.”',
       afterTip: '肩の力を抜いて「ほんとそれ！」と乗れる定番フレーズ。',
     },
     {
+      vibe: 'VIBE: QUICK ✦',
       beforeEn: '“Please wait a moment.”',
-      beforeSub: '丁寧だけど、友達同士だと急に改まった感じに。',
+      beforeSub: '丁寧だけど、友達同士だと少しだけ改まった感じに。',
       afterEn: '“Hold on a sec!”',
       afterTip: 'とっさの間つなぎはこれでバッチリ。テンポもよくなるよ。',
     },
     {
+      vibe: 'VIBE: LIGHT ✦',
       beforeEn: '“I cannot go because I am busy.”',
-      beforeSub: 'ちょっと固くて「嫌だったかな？」と感じさせるかも。',
+      beforeSub: 'はっきり伝えるにはOK。明るくまた今度にしたいときの一手。',
       afterEn: '“Rain check? I’m swamped.”',
       afterTip: '「また今度にして！」が明るく伝わる魔法のひとこと。',
     },
@@ -95,6 +99,7 @@
   const heroAfter = document.getElementById('hero-after');
   const heroAfterEn = document.getElementById('hero-after-en');
   const heroAfterTip = document.getElementById('hero-after-tip');
+  const heroVibeSticker = document.getElementById('hero-vibe-sticker');
 
   const triggerCardPop = (el) => {
     if (!el) return;
@@ -113,6 +118,12 @@
     beforeSubEl.textContent = item.beforeSub;
     heroAfterEn.textContent = item.afterEn;
     heroAfterTip.textContent = item.afterTip;
+    if (heroVibeSticker) {
+      heroVibeSticker.textContent = item.vibe;
+      heroVibeSticker.classList.remove('sticker-slap');
+      void heroVibeSticker.offsetWidth;
+      heroVibeSticker.classList.add('sticker-slap');
+    }
     triggerCardPop(heroBefore);
     triggerCardPop(heroAfter);
   });
@@ -655,6 +666,23 @@
    * ----------------------------- */
   const audioCache = new Map();
   let activeAudio = null;
+  let playbackRate = 1;
+
+  const speedBtns = Array.from(document.querySelectorAll('.speed-btn'));
+  speedBtns.forEach((sBtn) => {
+    sBtn.addEventListener('click', () => {
+      const nextRate = Number(sBtn.dataset.speed) || 1;
+      playbackRate = nextRate;
+      speedBtns.forEach((other) => {
+        const active = other === sBtn;
+        other.classList.toggle('is-active', active);
+        other.setAttribute('aria-pressed', String(active));
+      });
+      if (activeAudio) {
+        activeAudio.playbackRate = playbackRate;
+      }
+    });
+  });
 
   const showSpeechNotice = (msg) => {
     if (!speechNotice) return;
@@ -722,7 +750,7 @@
       window.speechSynthesis.cancel();
       const utterance = new SpeechSynthesisUtterance(text);
       utterance.lang = 'en-US';
-      utterance.rate = 0.96;
+      utterance.rate = playbackRate < 1 ? 0.8 : 0.96;
       const bestVoice = pickBestVoice(window.speechSynthesis.getVoices());
       if (bestVoice) utterance.voice = bestVoice;
       btn.classList.add('is-speaking');
@@ -770,6 +798,7 @@
       }
 
       audio.currentTime = 0;
+      audio.playbackRate = playbackRate;
       activeAudio = audio;
       btn.classList.add('is-speaking');
 

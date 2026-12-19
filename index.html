@@ -7,7 +7,7 @@
   <meta name="description" content="AIの友達と雑談しながら、つい出る教科書クセを見つけてその場で自然な言い回しにアップデートできるカジュアル英会話アプリ。先行アクセス受付中。">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Plus+Jakarta+Sans:ital,wght@0,600;0,700;0,800;1,700&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -25,6 +25,7 @@
           </svg>
         </span>
         <span class="brand-name">Offscript</span>
+        <span class="brand-beta">Beta</span>
       </a>
 
       <nav class="header-nav" aria-label="ページ内ナビゲーション">
@@ -42,9 +43,12 @@
     <section class="hero" aria-labelledby="hero-title">
       <div class="container hero-grid">
         <div class="hero-copy">
-          <div class="pill-badge pill-yellow">
-            <span class="pulse-dot" aria-hidden="true"></span>
-            先行アクセス受付中
+          <div class="hero-kicker-row">
+            <div class="pill-badge pill-lime">
+              <span class="pulse-dot" aria-hidden="true"></span>
+              Beta / 先行メンバー募集中
+            </div>
+            <span class="hero-en-kicker" lang="en">Go off script.</span>
           </div>
           <h1 id="hero-title" class="hero-title">
             意味は通じる。<br>
@@ -68,7 +72,7 @@
 
         <!-- Hero Interactive Card Visual -->
         <div class="hero-visual" aria-label="教科書英語から自然な言い換えへの変換イメージ">
-          <div class="sticker sticker-friends" aria-hidden="true">Friends vibe ✦</div>
+          <div class="sticker sticker-friends" id="hero-vibe-sticker" aria-hidden="true">VIBE: CHILL ✦</div>
           <div class="sticker sticker-streak" aria-hidden="true">
             <span class="sticker-dot"></span> こなれ +1
           </div>
@@ -123,8 +127,8 @@
     <section class="section pains" aria-labelledby="pains-title">
       <div class="container">
         <div class="section-head">
-          <span class="eyebrow eyebrow-purple">よくある悩み</span>
-          <h2 id="pains-title" class="section-title">文法はわかるのに、<br class="mobile-break">雑談だけぎこちない理由。</h2>
+          <span class="eyebrow eyebrow-cobalt">Sound like yourself.</span>
+          <h2 id="pains-title" class="section-title">言えるのに、<br class="mobile-break">なんか自分っぽくない。</h2>
         </div>
 
         <div class="pain-grid">
@@ -216,7 +220,7 @@
               <span class="tab-emoji" aria-hidden="true">
                 <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="16" height="10" rx="2.5"/><path d="M21 10.5v3"/><path d="M6 10.5v3"/></svg>
               </span>
-              <span class="tab-label">ぐったり帰宅</span>
+              <span class="tab-label">電池切れの夜</span>
               <span class="tab-done" aria-label="体験済み" hidden>✓</span>
             </button>
             <button
@@ -231,7 +235,7 @@
               <span class="tab-emoji" aria-hidden="true">
                 <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 10v11"/><path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z"/></svg>
               </span>
-              <span class="tab-label">めっちゃ共感</span>
+              <span class="tab-label">わかる、それ</span>
               <span class="tab-done" aria-label="体験済み" hidden>✓</span>
             </button>
             <button
@@ -246,7 +250,7 @@
               <span class="tab-emoji" aria-hidden="true">
                 <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M9.5 9.2a2.6 2.6 0 0 1 5 .8c0 1.7-2.5 2.2-2.5 3.8"/><path d="M12 17.2h.01"/></svg>
               </span>
-              <span class="tab-label">言葉が飛んだ</span>
+              <span class="tab-label">ど忘れした</span>
               <span class="tab-done" aria-label="体験済み" hidden>✓</span>
             </button>
             <button
@@ -261,7 +265,7 @@
               <span class="tab-emoji" aria-hidden="true">
                 <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 8h1a3.5 3.5 0 1 1 0 7h-1"/><path d="M4 8h13v8a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V8Z"/><path d="M7 2v3M11 2v3M15 2v3"/></svg>
               </span>
-              <span class="tab-label">お誘いにノる</span>
+              <span class="tab-label">コーヒー行こ</span>
               <span class="tab-done" aria-label="体験済み" hidden>✓</span>
             </button>
             <button
@@ -276,7 +280,7 @@
               <span class="tab-emoji" aria-hidden="true">
                 <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg>
               </span>
-              <span class="tab-label">軽く断る</span>
+              <span class="tab-label">今日はパス</span>
               <span class="tab-done" aria-label="体験済み" hidden>✓</span>
             </button>
           </div>
@@ -291,9 +295,15 @@
               </div>
               <div class="demo-steps-text" id="demo-step-indicator">ステップ 1 / 3：教科書英語で返してみよう</div>
             </div>
-            <div class="demo-progress-count">
-              <span class="dot-mint" aria-hidden="true"></span>
-              こなれログ体験：<strong id="demo-completed-count">0</strong> / 5
+            <div class="demo-bar-right">
+              <div class="speed-toggle" role="group" aria-label="音声の再生速度">
+                <button type="button" class="speed-btn" data-speed="0.8" aria-pressed="false">0.8x</button>
+                <button type="button" class="speed-btn is-active" data-speed="1" aria-pressed="true">1.0x</button>
+              </div>
+              <div class="demo-progress-count">
+                <span class="dot-mint" aria-hidden="true"></span>
+                こなれログ体験：<strong id="demo-completed-count">0</strong> / 5
+              </div>
             </div>
           </div>
 
@@ -384,7 +394,7 @@
               <!-- Step 1 action -->
               <div class="dock-state" id="dock-step-1">
                 <p class="dock-hint">
-                  よく言っちゃう表現をタップして送信
+                  まずは、いつものひとことから。
                   <svg class="inline-arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="m6 13 6 6 6-6"/></svg>
                 </p>
                 <button type="button" class="send-choice-btn" id="send-textbook-btn">
@@ -529,6 +539,7 @@
           <div class="story-milestone" id="story-milestone" aria-live="polite">
             <span class="story-milestone-star" aria-hidden="true">✦</span>
             <span>14日前に出会った表現を、今日はヒントなしで使えました。</span>
+            <span class="story-milestone-tag" lang="en">Go off script.</span>
           </div>
         </div>
 
@@ -790,6 +801,7 @@
           </svg>
         </span>
         <span class="brand-name">Offscript</span>
+        <span class="brand-beta">Beta</span>
       </div>
       <p class="footer-copy">コンセプト検証用プロトタイプ LP — カタい英語を、こなれた雑談に変える英会話アプリ</p>
     </div>

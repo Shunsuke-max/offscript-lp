@@ -20,6 +20,10 @@
   --purple: #7c5cfc;
   --purple-soft: #ece7ff;
 
+  --lime: #d8ff3f;
+  --cobalt: #3a5bff;
+  --cobalt-soft: #e6ebff;
+
   --error: #c92a2a;
   --error-bg: #fff0f0;
 
@@ -62,10 +66,12 @@ html {
 
 body {
   margin: 0;
-  background:
-    radial-gradient(circle at 8% 12%, rgba(255, 216, 77, 0.22), transparent 28%),
-    radial-gradient(circle at 92% 8%, rgba(255, 92, 53, 0.14), transparent 26%),
-    var(--bg);
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(circle at 8% 12%, rgba(255, 216, 77, 0.2), transparent 28%),
+    radial-gradient(circle at 92% 8%, rgba(58, 91, 255, 0.1), transparent 24%),
+    radial-gradient(rgba(23, 23, 28, 0.065) 1.15px, transparent 1.15px);
+  background-size: auto, auto, 22px 22px;
   overflow-x: clip;
 }
 
@@ -156,6 +162,25 @@ a {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+}
+
+.brand-name {
+  font-family: var(--font-display);
+}
+
+.brand-beta {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.14rem 0.5rem;
+  border-radius: var(--radius-pill);
+  background: var(--cobalt);
+  color: #fff;
+  font-family: var(--font-display);
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-left: 0.15rem;
 }
 
 .header-nav {
@@ -276,6 +301,37 @@ a {
   font-weight: 800;
   font-size: 0.85rem;
   box-shadow: 0 2px 0 var(--ink);
+}
+
+.hero-kicker-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.65rem 0.9rem;
+}
+
+.pill-lime {
+  background: var(--lime);
+  color: var(--ink);
+}
+
+.hero-en-kicker {
+  font-family: "Instrument Serif", Georgia, serif;
+  font-style: italic;
+  font-size: 1.35rem;
+  line-height: 1;
+  color: var(--cobalt);
+  letter-spacing: 0.01em;
+}
+
+.eyebrow-cobalt {
+  background: var(--cobalt-soft);
+  color: var(--cobalt);
+  font-family: "Instrument Serif", Georgia, serif;
+  font-style: italic;
+  font-size: 1.05rem;
+  letter-spacing: 0.01em;
+  padding: 0.28rem 0.9rem;
 }
 
 .pill-yellow {
@@ -437,9 +493,20 @@ a {
 .sticker-friends {
   top: 0;
   right: 0.5rem;
-  background: var(--purple);
+  background: var(--cobalt);
   color: #fff;
   transform: rotate(6deg);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .sticker-slap {
+    animation: stickerSlap 0.34s cubic-bezier(0.2, 0.95, 0.3, 1.25);
+  }
+}
+
+@keyframes stickerSlap {
+  0% { transform: scale(1.25) rotate(-8deg); opacity: 0.7; }
+  100% { transform: scale(1) rotate(6deg); opacity: 1; }
 }
 
 .sticker-streak {
@@ -628,13 +695,18 @@ a {
   display: none;
 }
 
-/* Phrase Sticker Ribbon */
+/* Phrase Sticker Ribbon (gently tilted Zine tape) */
 .phrase-ribbon {
+  position: relative;
+  z-index: 2;
   background: var(--ink);
   color: #fff;
-  padding: 0.9rem 0;
-  border-top: 2px solid var(--ink);
+  padding: 0.95rem 0;
+  margin-block: 0.4rem -0.5rem;
+  border-block: 2px solid var(--ink);
+  box-shadow: 0 6px 0 var(--cobalt);
   overflow: hidden;
+  transform: rotate(-0.9deg) scale(1.015);
 }
 
 .ribbon-track {
@@ -658,12 +730,12 @@ a {
 }
 
 .ribbon-item strong {
-  color: var(--yellow);
+  color: var(--lime);
   font-weight: 800;
 }
 
 .ribbon-sep {
-  color: var(--mint);
+  color: #82a0ff;
   font-size: 0.85rem;
 }
 
@@ -898,6 +970,39 @@ a {
 
 .demo-steps-text {
   color: var(--ink-muted);
+}
+
+.demo-bar-right {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem 1rem;
+}
+
+.speed-toggle {
+  display: inline-flex;
+  padding: 2px;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid var(--ink);
+  background: var(--surface);
+}
+
+.speed-btn {
+  border: none;
+  background: transparent;
+  padding: 0.16rem 0.55rem;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-display);
+  font-size: 0.74rem;
+  font-weight: 800;
+  color: var(--ink-muted);
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.speed-btn.is-active {
+  background: var(--cobalt);
+  color: #fff;
 }
 
 .demo-progress-count {
@@ -1802,7 +1907,8 @@ a {
   margin-top: 1.15rem;
   display: flex;
   align-items: center;
-  gap: 0.65rem;
+  flex-wrap: wrap;
+  gap: 0.55rem 0.7rem;
   padding: 0.85rem 1.1rem;
   border-radius: var(--radius-md);
   border: 2px solid var(--mint);
@@ -1815,6 +1921,20 @@ a {
 .story-milestone-star {
   color: var(--mint-dark);
   font-size: 1.1rem;
+}
+
+.story-milestone-tag {
+  margin-left: auto;
+  padding: 0.18rem 0.65rem;
+  border-radius: var(--radius-pill);
+  background: var(--lime);
+  border: 1.5px solid var(--ink);
+  color: var(--ink);
+  font-family: "Instrument Serif", Georgia, serif;
+  font-style: italic;
+  font-size: 0.95rem;
+  line-height: 1.1;
+  white-space: nowrap;
 }
 
 .north-star-note {
@@ -2272,7 +2392,26 @@ a {
 }
 
 @media (max-width: 680px) {
-  .header-nav {
+  .brand-name {
+  font-family: var(--font-display);
+}
+
+.brand-beta {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.14rem 0.5rem;
+  border-radius: var(--radius-pill);
+  background: var(--cobalt);
+  color: #fff;
+  font-family: var(--font-display);
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-left: 0.15rem;
+}
+
+.header-nav {
     display: none;
   }
 
