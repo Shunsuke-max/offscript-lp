@@ -142,7 +142,7 @@
       beforeEn: '“I am very tired today.”',
       beforeSub: 'ちゃんと通じる表現。別のニュアンスも選べるよ。',
       afterEn: '“I’m wiped today.”',
-      afterTip: '「もう電池切れ…」の感じがそのまま出るよ。',
+      afterTip: 'ヘトヘトな感じが、そのまま伝わるよ。',
     },
     {
       vibe: 'VIBE: HONEST ✦',
@@ -150,7 +150,7 @@
       beforeEn: '“I agree with your opinion.”',
       beforeSub: 'ちゃんとした丁寧さ。距離を縮めたいときにも別の言い方があるよ。',
       afterEn: '“I’m with you on that.”',
-      afterTip: '肩の力を抜いて「ほんとそれ！」と乗れる定番フレーズ。',
+      afterTip: '「ほんとそれ！」と気軽に返せる定番フレーズ。',
     },
     {
       vibe: 'VIBE: QUICK ✦',
@@ -166,7 +166,7 @@
       beforeEn: '“I cannot go because I am busy.”',
       beforeSub: 'はっきり伝えるにはOK。明るくまた今度にしたいときの一手。',
       afterEn: '“Rain check? I’m swamped.”',
-      afterTip: '「また今度にしよ！」を軽く明るく伝えるひとこと。',
+      afterTip: '「また今度にしよう」を、明るく軽く伝える表現。',
     },
   ];
 
@@ -234,8 +234,8 @@
         casual: {
           en: "I'm wiped. I just wanna crash.",
           logLabel: "I’m wiped",
-          ja: 'もうヘトヘト。帰ってそのまま倒れたい。',
-          note: 'いつもの表現でもちゃんと通じるよ。もっとヘトヘト感を出したいときは wiped（ヘトヘト）や crash（バタンと寝る）も使えるよ。',
+          ja: 'もうヘトヘト。帰ってすぐ寝たい。',
+          note: 'いつもの表現でもちゃんと通じるよ。もっと疲れを伝えたいときは wiped（ヘトヘト）や crash（すぐ寝落ちする）も使えるよ。',
           reply: 'Sam: Same here! Go get some rest.',
         },
         soft: {
@@ -260,7 +260,7 @@
           en: "Totally! I'm with you on that.",
           logLabel: "I’m with you on that",
           ja: 'わかる〜！ほんとそれ！',
-          note: 'I agree with you. も自然だけど、もっと気軽に乗るなら Totally! や I\'m with you on that. という引き出しもあるよ。',
+          note: 'I agree with you. も自然だけど、もっと気軽に同意するなら Totally! や I\'m with you on that. という言い方もあるよ。',
           reply: 'Sam: Right? Way better coffee too.',
         },
         soft: {
@@ -292,7 +292,7 @@
           en: 'Wait, my brain just blanked for a second.',
           logLabel: 'My brain just blanked',
           ja: '待って、一瞬だけ頭が真っ白になった。',
-          note: 'my brain just blanked なら、もっと直感的にパッと言えるよ。',
+          note: 'my brain just blanked なら、パッと思いつきやすいよ。',
           reply: 'Sam: Take your time, I’m listening!',
         },
       },
@@ -310,14 +310,14 @@
           en: "I'm down! Let's do it.",
           logLabel: "I’m down!",
           ja: 'いくいく！ぜひやろう。',
-          note: 'That is a good idea. も丁寧でOK。友達の誘いにラフにノるなら I\'m down! もあると便利だよ。',
+          note: 'That is a good idea. も丁寧でOK。気軽にOKするなら I\'m down! もあると便利だよ。',
           reply: 'Sam: Awesome! I know a chill spot nearby.',
         },
         soft: {
           en: 'Sounds good! Count me in.',
           logLabel: 'Sounds good!',
           ja: 'いいね！私も参加するよ。',
-          note: '少し落ち着いたノリにしたいなら Sounds good! や Count me in. が同僚にも友達にも使いやすいよ。',
+          note: '少し落ち着いて言いたいなら Sounds good! や Count me in. が同僚にも友達にも使いやすいよ。',
           reply: 'Sam: Sweet, see you at five!',
         },
       },
@@ -334,7 +334,7 @@
         casual: {
           en: "Rain check? I'm swamped tonight.",
           logLabel: 'Rain check?',
-          ja: 'また今度にして！今夜、予定パンパンなんだ。',
+          ja: 'また今度にして！今夜、予定がぎっしりなんだ。',
           note: 'はっきり伝えたいときは I cannot go. でOK。「本当は行きたいけど今回はムリ」と軽く伝えるなら Rain check? も選べるよ。',
           reply: 'Sam: No worries! Next week for sure.',
         },
@@ -480,7 +480,7 @@
       const chosen = scenario.rephrases[currentTone];
       userRetryEn.textContent = chosen.en;
       userRetryReply.textContent = chosen.reply;
-      stepIndicator.textContent = 'ステップ 3 / 3：ナイス！引き出しが1つ増えた';
+      stepIndicator.textContent = 'ステップ 3 / 3：使える表現が1つ増えた';
     }
 
     // Next scenario button label
