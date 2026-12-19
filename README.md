@@ -39,9 +39,9 @@ offscript-lp/
 - [x] Firebase プロジェクト作成（`offscript-jp`）・Firestore DB作成（`asia-northeast1`）・ルールデプロイ
 - [x] `app.js` の `FIREBASE_CONFIG` を設定して本番接続
 - [x] 「Googleで1タップ登録」（Firebase Auth Google Sign-In）を実装・有効化
-- [x] Firebase Analytics（GA4カスタムイベント）＆ Firebase App Check（reCAPTCHA v3）の組み込み
-- [ ] Firebase Console で Google Analytics を有効化し、`measurementId` を `app.js` に設定
-- [ ] Firebase Console（App Check）で reCAPTCHA v3 サイトキーを取得し、`APP_CHECK_SITE_KEY` を設定 → 動作確認後に強制（Enforce）をON
+- [x] Firebase Analytics（GA4：`G-D3T270Y2Z9`）を有効化・本番接続
+- [x] Firebase App Check（reCAPTCHA Enterprise / Fraud Defense）の組み込み
+- [ ] Firebase Console（App Check）で reCAPTCHA Enterprise（Google Cloud Fraud Defense）のサイトキーを取得し、`APP_CHECK_SITE_KEY` を設定 → 動作確認後に強制（Enforce）をON
 - [x] Firebase Console（Authentication → Settings → Authorized domains）に `shunsuke-max.github.io` を追加
 - [ ] 公開ページからテスト登録して Firestore コンソール（`waitlist`）で保存確認
 - [ ] アプリ本体（Auth・こなれログ同期・AI会話MVP）の開発

@@ -18,11 +18,10 @@
     storageBucket: 'offscript-jp.firebasestorage.app',
     messagingSenderId: '987299948978',
     appId: '1:987299948978:web:e2e3fcda644e9885b35cab',
-    // Firebase Console → Project Settings / Analytics を有効化後に measurementId を設定（例: 'G-XXXXXXXXXX'）
-    measurementId: '',
+    measurementId: 'G-D3T270Y2Z9',
   };
   const FIRESTORE_DATABASE_ID = '(default)';
-  // Firebase Console → App Check → アプリ登録（reCAPTCHA v3）で取得したサイトキーを設定
+  // Firebase Console → App Check → reCAPTCHA Enterprise（Google Cloud Fraud Defense）のサイトキーを設定
   const APP_CHECK_SITE_KEY = '';
 
   const isLiveWaitlist = Boolean(
@@ -43,14 +42,14 @@
         );
         const app = initializeApp(FIREBASE_CONFIG);
 
-        // Bot protection: initialize App Check before Auth/Firestore calls when configured
+        // Bot protection: initialize App Check (reCAPTCHA Enterprise) before Auth/Firestore calls when configured
         if (APP_CHECK_SITE_KEY.trim()) {
           try {
-            const { initializeAppCheck, ReCaptchaV3Provider } = await import(
+            const { initializeAppCheck, ReCaptchaEnterpriseProvider } = await import(
               `https://www.gstatic.com/firebasejs/${FIREBASE_SDK_VERSION}/firebase-app-check.js`
             );
             initializeAppCheck(app, {
-              provider: new ReCaptchaV3Provider(APP_CHECK_SITE_KEY.trim()),
+              provider: new ReCaptchaEnterpriseProvider(APP_CHECK_SITE_KEY.trim()),
               isTokenAutoRefreshEnabled: true,
             });
           } catch {
