@@ -825,6 +825,22 @@ a {
   border-block-end: 4px solid var(--coral);
 }
 
+.tab-emoji {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.tab-icon {
+  width: 17px;
+  height: 17px;
+}
+
+.demo-tab[aria-selected="true"] .tab-icon {
+  color: var(--coral);
+}
+
 .tab-done {
   display: inline-flex;
   align-items: center;
@@ -1119,9 +1135,18 @@ a {
 
 .dock-hint {
   margin: 0 0 0.7rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
   font-size: 0.88rem;
   font-weight: 700;
   color: var(--ink-muted);
+}
+
+.inline-arrow-icon {
+  width: 15px;
+  height: 15px;
+  color: var(--coral);
 }
 
 .send-choice-btn {
@@ -1188,7 +1213,21 @@ a {
 }
 
 .done-badge {
-  font-size: 1.75rem;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: var(--border);
+  background: var(--mint-soft);
+  color: var(--mint-dark);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.done-badge svg {
+  width: 20px;
+  height: 20px;
 }
 
 .done-message strong {
@@ -2058,7 +2097,20 @@ a {
 }
 
 .form-field:has(.email-input:is(:user-invalid, .user-invalid-fallback)) .error-msg {
-  display: block;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.error-icon {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.error-icon svg {
+  width: 17px;
+  height: 17px;
 }
 
 .waitlist-success {

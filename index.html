@@ -213,7 +213,9 @@
               data-scenario="tired"
               class="demo-tab"
             >
-              <span class="tab-emoji" aria-hidden="true">😮‍💨</span>
+              <span class="tab-emoji" aria-hidden="true">
+                <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="16" height="10" rx="2.5"/><path d="M21 10.5v3"/><path d="M6 10.5v3"/></svg>
+              </span>
               <span class="tab-label">ぐったり帰宅</span>
               <span class="tab-done" aria-label="体験済み" hidden>✓</span>
             </button>
@@ -226,7 +228,9 @@
               data-scenario="agree"
               class="demo-tab"
             >
-              <span class="tab-emoji" aria-hidden="true">🙌</span>
+              <span class="tab-emoji" aria-hidden="true">
+                <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 10v11"/><path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z"/></svg>
+              </span>
               <span class="tab-label">めっちゃ共感</span>
               <span class="tab-done" aria-label="体験済み" hidden>✓</span>
             </button>
@@ -239,7 +243,9 @@
               data-scenario="forgot"
               class="demo-tab"
             >
-              <span class="tab-emoji" aria-hidden="true">🤔</span>
+              <span class="tab-emoji" aria-hidden="true">
+                <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M9.5 9.2a2.6 2.6 0 0 1 5 .8c0 1.7-2.5 2.2-2.5 3.8"/><path d="M12 17.2h.01"/></svg>
+              </span>
               <span class="tab-label">言葉が飛んだ</span>
               <span class="tab-done" aria-label="体験済み" hidden>✓</span>
             </button>
@@ -252,7 +258,9 @@
               data-scenario="invite"
               class="demo-tab"
             >
-              <span class="tab-emoji" aria-hidden="true">☕</span>
+              <span class="tab-emoji" aria-hidden="true">
+                <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 8h1a3.5 3.5 0 1 1 0 7h-1"/><path d="M4 8h13v8a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V8Z"/><path d="M7 2v3M11 2v3M15 2v3"/></svg>
+              </span>
               <span class="tab-label">お誘いにノる</span>
               <span class="tab-done" aria-label="体験済み" hidden>✓</span>
             </button>
@@ -265,7 +273,9 @@
               data-scenario="decline"
               class="demo-tab"
             >
-              <span class="tab-emoji" aria-hidden="true">😅</span>
+              <span class="tab-emoji" aria-hidden="true">
+                <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg>
+              </span>
               <span class="tab-label">軽く断る</span>
               <span class="tab-done" aria-label="体験済み" hidden>✓</span>
             </button>
@@ -373,7 +383,10 @@
             <div class="demo-dock" id="demo-dock">
               <!-- Step 1 action -->
               <div class="dock-state" id="dock-step-1">
-                <p class="dock-hint">よく言っちゃう「教科書英語」をタップして送信👇</p>
+                <p class="dock-hint">
+                  よく言っちゃう表現をタップして送信
+                  <svg class="inline-arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="m6 13 6 6 6-6"/></svg>
+                </p>
                 <button type="button" class="send-choice-btn" id="send-textbook-btn">
                   <span class="send-choice-label">送信する</span>
                   <span class="send-choice-en" lang="en" id="choice-en">I am very tired today. I want to go home and sleep.</span>
@@ -393,7 +406,9 @@
               <!-- Step 3 action -->
               <div class="dock-state dock-done" id="dock-step-3" hidden>
                 <div class="done-message">
-                  <span class="done-badge" aria-hidden="true">🎉</span>
+                  <span class="done-badge" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.2L19 10l-5.1 1.8L12 17l-1.9-5.2L5 10l5.1-1.8L12 3z"/><path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16z"/></svg>
+                  </span>
                   <div>
                     <strong>ナイス！教科書クセを1回アップデートしました</strong>
                     <p>下の「こなれログ」にも反映されています。</p>
@@ -743,7 +758,7 @@
                 </button>
               </div>
               <div id="email-error" class="error-msg">
-                <span role="img" aria-label="エラー">⚠</span> you@example.com の形式でメールアドレスを入力してください。
+                <span class="error-icon" role="img" aria-label="エラー"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M12 7.5v5"/><path d="M12 16.2h.01"/></svg></span> you@example.com の形式でメールアドレスを入力してください。
               </div>
             </div>
           </form>
