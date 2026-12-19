@@ -111,8 +111,14 @@
             <div class="chat-card chat-card-after" id="hero-after" aria-live="polite">
               <div class="chat-card-meta">
                 <span class="avatar avatar-ai" aria-hidden="true">Sam</span>
-                <span class="meta-label">友達AIの言い換え</span>
-                <span class="tag tag-mint">自然！</span>
+                <span class="meta-label">別のノリで言うと</span>
+                <button type="button" class="speak-btn speak-btn-accent" id="hero-speak-btn" aria-label="この表現を音声で聞く">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M11 5L6 9H2V15H6L11 19V5Z" fill="currentColor"/>
+                    <path d="M15.5 8.5C16.5 9.5 17 10.7 17 12C17 13.3 16.5 14.5 15.5 15.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+                  </svg>
+                  聴く
+                </button>
               </div>
               <p class="chat-en chat-en-lg" lang="en" id="hero-after-en">“I’m wiped today.”</p>
               <p class="chat-tip" id="hero-after-tip">友達ならこれでOK。バタンキュー感もそのまま出るよ！</p>
@@ -173,34 +179,59 @@
               <span class="eyebrow eyebrow-mint">採点じゃなくて、引き出しを増やす</span>
               <h3 id="nuance-title">たとえば「今日疲れた」だけでも、5つの温度がある。</h3>
             </div>
-            <p>元の英語を否定する必要はありません。気分にぴったりの表現が選べるようになると、英語でも自分らしく話せます。</p>
+            <p>元の英語を否定する必要はありません。タップすると、<strong>声の温度差</strong>まで聴けます。</p>
           </div>
 
-          <div class="nuance-list" role="group" aria-label="疲れ具合のニュアンスを選択">
-            <button type="button" class="nuance-row" data-nuance-note="シンプルで一番わかりやすい基本表現。どんな場面でも安心して使えます。" aria-pressed="false">
+          <div class="nuance-list" role="group" aria-label="疲れ具合のニュアンスを選択して音声を再生">
+            <button type="button" class="nuance-row" data-nuance-audio="audio/nuance-1.mp3" data-nuance-note="シンプルで一番わかりやすい基本表現。どんな場面でも安心して使えます。" aria-pressed="false">
               <span class="nuance-level">Lv.1</span>
               <span class="nuance-feeling">普通に疲れた</span>
-              <span class="nuance-en" lang="en">I’m tired.</span>
+              <span class="nuance-en-wrap">
+                <span class="nuance-en" lang="en">I’m tired.</span>
+                <span class="nuance-play" aria-hidden="true">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M11 5L6 9H2V15H6L11 19V5Z" fill="currentColor"/><path d="M15.5 8.5C16.5 9.5 17 10.7 17 12C17 13.3 16.5 14.5 15.5 15.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+                </span>
+              </span>
             </button>
-            <button type="button" class="nuance-row" data-nuance-note="仕事や移動でどっと来た日の「かなり疲れた」。友達にも同僚にも自然！" aria-pressed="false">
+            <button type="button" class="nuance-row" data-nuance-audio="audio/nuance-2.mp3" data-nuance-note="仕事や移動でどっと来た日の「かなり疲れた」。友達にも同僚にも自然！" aria-pressed="false">
               <span class="nuance-level">Lv.2</span>
               <span class="nuance-feeling">かなり疲れた</span>
-              <span class="nuance-en" lang="en">I’m pretty beat.</span>
+              <span class="nuance-en-wrap">
+                <span class="nuance-en" lang="en">I’m pretty beat.</span>
+                <span class="nuance-play" aria-hidden="true">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M11 5L6 9H2V15H6L11 19V5Z" fill="currentColor"/><path d="M15.5 8.5C16.5 9.5 17 10.7 17 12C17 13.3 16.5 14.5 15.5 15.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+                </span>
+              </span>
             </button>
-            <button type="button" class="nuance-row is-active" data-nuance-note="「もうヘトヘトで動けない！」というリアルな疲れ感。友達の雑談で定番です。" aria-pressed="true">
+            <button type="button" class="nuance-row is-active" data-nuance-audio="audio/nuance-3.mp3" data-nuance-note="「もうヘトヘトで動けない！」というリアルな疲れ感。友達の雑談で定番です。" aria-pressed="true">
               <span class="nuance-level">Lv.3</span>
               <span class="nuance-feeling">もうヘトヘト</span>
-              <span class="nuance-en" lang="en">I’m wiped.</span>
+              <span class="nuance-en-wrap">
+                <span class="nuance-en" lang="en">I’m wiped.</span>
+                <span class="nuance-play" aria-hidden="true">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M11 5L6 9H2V15H6L11 19V5Z" fill="currentColor"/><path d="M15.5 8.5C16.5 9.5 17 10.7 17 12C17 13.3 16.5 14.5 15.5 15.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+                </span>
+              </span>
             </button>
-            <button type="button" class="nuance-row" data-nuance-note="体力だけでなく「今日の集中力はここまで！」と区切りたいときの一言。" aria-pressed="false">
+            <button type="button" class="nuance-row" data-nuance-audio="audio/nuance-4.mp3" data-nuance-note="体力だけでなく「今日の集中力はここまで！」と区切りたいときの一言。" aria-pressed="false">
               <span class="nuance-level">Lv.4</span>
               <span class="nuance-feeling">今日はもう何もしたくない</span>
-              <span class="nuance-en" lang="en">I’m done for the day.</span>
+              <span class="nuance-en-wrap">
+                <span class="nuance-en" lang="en">I’m done for the day.</span>
+                <span class="nuance-play" aria-hidden="true">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M11 5L6 9H2V15H6L11 19V5Z" fill="currentColor"/><path d="M15.5 8.5C16.5 9.5 17 10.7 17 12C17 13.3 16.5 14.5 15.5 15.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+                </span>
+              </span>
             </button>
-            <button type="button" class="nuance-row" data-nuance-note="気持ちやエネルギーまで出し切ったときの表現。感情の温度がそのまま伝わります。" aria-pressed="false">
+            <button type="button" class="nuance-row" data-nuance-audio="audio/nuance-5.mp3" data-nuance-note="気持ちやエネルギーまで出し切ったときの表現。感情の温度がそのまま伝わります。" aria-pressed="false">
               <span class="nuance-level">Lv.5</span>
               <span class="nuance-feeling">気力まで使い果たした</span>
-              <span class="nuance-en" lang="en">I’m completely drained.</span>
+              <span class="nuance-en-wrap">
+                <span class="nuance-en" lang="en">I’m completely drained.</span>
+                <span class="nuance-play" aria-hidden="true">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M11 5L6 9H2V15H6L11 19V5Z" fill="currentColor"/><path d="M15.5 8.5C16.5 9.5 17 10.7 17 12C17 13.3 16.5 14.5 15.5 15.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+                </span>
+              </span>
             </button>
           </div>
           <p class="nuance-caption" id="nuance-caption" aria-live="polite">「もうヘトヘトで動けない！」というリアルな疲れ感。友達の雑談で定番です。</p>
@@ -212,7 +243,7 @@
     <section class="section demo-section" id="demo" aria-labelledby="demo-title">
       <div class="container">
         <div class="section-head center">
-          <span class="eyebrow eyebrow-coral">インタラクティブ・ミニデモ</span>
+          <span class="eyebrow eyebrow-cobalt">Try it on.</span>
           <h2 id="demo-title" class="section-title">まずは1往復、話しかけてみよう。</h2>
           <p class="section-desc">気になる場面を選んで、言い換えから言い直しまで体験できます（マイクなし・ボタン操作だけでOK）。</p>
         </div>
@@ -454,8 +485,8 @@
     <section class="section how-section" aria-labelledby="how-title">
       <div class="container">
         <div class="section-head center">
-          <span class="eyebrow eyebrow-mint">つづきやすい仕組み</span>
-          <h2 id="how-title" class="section-title">1日3分。雑談しながら、<br class="mobile-break">少しずつ言い換えるだけ。</h2>
+          <span class="eyebrow eyebrow-cobalt">How it works.</span>
+          <h2 id="how-title" class="section-title">3分、それだけ。</h2>
         </div>
 
         <ol class="steps-grid">
@@ -469,18 +500,18 @@
           </li>
           <li class="step-card">
             <div class="step-num bg-coral">2</div>
-            <h3>軽くツッコミが入る</h3>
-            <p>会話を止めずに「今の、こっちの方が自然だよ」と友達感覚でヒントが届く。</p>
+            <h3>別のノリが届く</h3>
+            <p>会話を止めずに「こういう言い方もあるよ」と友達感覚でヒントが届く。</p>
             <div class="step-mini-ui" aria-hidden="true">
-              <span class="mini-pill mini-pill-coral">Hold on a sec の方が自然！</span>
+              <span class="mini-pill mini-pill-coral">Hold on a sec もあるよ！</span>
             </div>
           </li>
           <li class="step-card">
             <div class="step-num bg-mint">3</div>
-            <h3>その場で言い直す</h3>
+            <h3>声に出して自分のものに</h3>
             <p>声に出して試したら完了。気づいたら、気分で選べる表現がひとつ増えている。</p>
             <div class="step-mini-ui" aria-hidden="true">
-              <span class="mini-pill mini-pill-mint">✓ あと1回でこなれる！</span>
+              <span class="mini-pill mini-pill-mint">✓ こなれログ +1</span>
             </div>
           </li>
         </ol>
@@ -491,7 +522,7 @@
     <section class="section log-section" id="graduation-log" aria-labelledby="log-title">
       <div class="container">
         <div class="section-head center">
-          <span class="eyebrow eyebrow-yellow">Offscriptのいちばんの主役</span>
+          <span class="eyebrow eyebrow-cobalt">Day 01 — 14</span>
           <h2 id="log-title" class="section-title">14日前の表現が、<br class="mobile-break">今日はヒントなしで口から出る。</h2>
           <p class="section-desc">
             目指したいのは、<strong>「日本語で話しているときと同じくらい、英語でも自分らしくいられる」</strong>こと。<br>
@@ -690,7 +721,7 @@
       <div class="container faq-container">
         <div class="section-head center">
           <span class="eyebrow eyebrow-cobalt">FAQ</span>
-          <h2 id="faq-heading" class="section-title">気になること、まとめました。</h2>
+          <h2 id="faq-heading" class="section-title">気になること。</h2>
         </div>
 
         <div class="accordion">
@@ -721,6 +752,30 @@
               <p>1セッション3〜5分を想定しています。通勤前や寝る前に1往復だけでもこなれログは進みます。</p>
             </div>
           </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Studio Note -->
+    <section class="section note-section" aria-labelledby="note-heading">
+      <div class="container note-container">
+        <div class="note-card">
+          <div class="note-meta">
+            <span class="note-wave" aria-hidden="true">
+              <svg width="28" height="14" viewBox="0 0 28 14" fill="none">
+                <path d="M2 8C5.5 2 9.5 2 14 7C18.5 12 22.5 12 26 6" stroke="#FF5C35" stroke-width="3" stroke-linecap="round"/>
+              </svg>
+            </span>
+            <span class="note-label" id="note-heading" lang="en">Maker’s note</span>
+          </div>
+          <p class="note-body">
+            英語のテストで点は取れても、いざ雑談になると「いつもの自分のテンション」が出ない。<br>
+            そんな小さなもどかしさから、Offscript を作りはじめました。<br>
+            完璧な英語より、<strong>「あ、今の自分っぽいな」</strong>と思えるひとことが増える場所を目指しています。
+          </p>
+          <a class="note-link" href="https://github.com/Shunsuke-max/offscript-lp" target="_blank" rel="noopener noreferrer">
+            開発ログを見る（GitHub） →
+          </a>
         </div>
       </div>
     </section>
@@ -797,6 +852,13 @@
           <p class="speech-notice" id="waitlist-network-error" role="alert" hidden></p>
 
           <p class="waitlist-safe">無料・スパムなし・いつでも解除できます</p>
+          <p class="recaptcha-note">
+            This site is protected by reCAPTCHA and the Google
+            <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Privacy Policy</a>
+            and
+            <a href="https://policies.google.com/terms" target="_blank" rel="noopener noreferrer">Terms of Service</a>
+            apply.
+          </p>
         </div>
       </div>
     </section>

@@ -138,6 +138,7 @@
   const heroExamples = [
     {
       vibe: 'VIBE: CHILL ✦',
+      audio: 'audio/tired-casual.mp3',
       beforeEn: '“I am very tired today.”',
       beforeSub: 'ちゃんと通じる表現。別のニュアンスも選べるよ。',
       afterEn: '“I’m wiped today.”',
@@ -145,6 +146,7 @@
     },
     {
       vibe: 'VIBE: HONEST ✦',
+      audio: 'audio/agree-casual.mp3',
       beforeEn: '“I agree with your opinion.”',
       beforeSub: 'ちゃんとした丁寧さ。距離を縮めたいときにも別の言い方があるよ。',
       afterEn: '“I’m with you on that.”',
@@ -152,6 +154,7 @@
     },
     {
       vibe: 'VIBE: QUICK ✦',
+      audio: 'audio/forgot-casual.mp3',
       beforeEn: '“Please wait a moment.”',
       beforeSub: '丁寧だけど、友達同士だと少しだけ改まった感じに。',
       afterEn: '“Hold on a sec!”',
@@ -159,6 +162,7 @@
     },
     {
       vibe: 'VIBE: LIGHT ✦',
+      audio: 'audio/decline-casual.mp3',
       beforeEn: '“I cannot go because I am busy.”',
       beforeSub: 'はっきり伝えるにはOK。明るくまた今度にしたいときの一手。',
       afterEn: '“Rain check? I’m swamped.”',
@@ -168,6 +172,7 @@
 
   let heroIdx = 0;
   const heroSwapBtn = document.getElementById('hero-swap-btn');
+  const heroSpeakBtn = document.getElementById('hero-speak-btn');
   const heroBefore = document.getElementById('hero-before');
   const heroAfter = document.getElementById('hero-after');
   const heroAfterEn = document.getElementById('hero-after-en');
@@ -197,8 +202,22 @@
       void heroVibeSticker.offsetWidth;
       heroVibeSticker.classList.add('sticker-slap');
     }
+    if (heroSpeakBtn?.classList.contains('is-speaking')) {
+      stopCurrentAudio();
+    }
     triggerCardPop(heroBefore);
     triggerCardPop(heroAfter);
+  });
+
+  heroSpeakBtn?.addEventListener('click', () => {
+    const item = heroExamples[heroIdx];
+    const wasSpeaking = heroSpeakBtn.classList.contains('is-speaking');
+    stopCurrentAudio();
+    if (wasSpeaking || !item) return;
+    playAudioFile(item.audio, heroSpeakBtn, {
+      fallbackText: item.afterEn.replace(/[“”]/g, ''),
+      eventParams: { scenario_id: 'hero', target: item.vibe, speed: playbackRate },
+    });
   });
 
   /* -----------------------------
@@ -694,6 +713,15 @@
         nuanceCaption.textContent = row.dataset.nuanceNote;
       }
       const lvl = row.querySelector('.nuance-level')?.textContent?.trim() || '';
+      const audioSrc = row.dataset.nuanceAudio;
+      if (audioSrc) {
+        stopCurrentAudio();
+        playAudioFile(audioSrc, row, {
+          activeClass: 'is-playing',
+          fallbackText: row.querySelector('.nuance-en')?.textContent?.trim() || '',
+          eventParams: { scenario_id: 'nuance_ladder', target: lvl, speed: playbackRate },
+        });
+      }
       trackEvent('nuance_select', { level: lvl });
     });
   });
@@ -777,6 +805,45 @@
     document.querySelectorAll('.speak-btn.is-speaking').forEach((other) => {
       other.classList.remove('is-speaking');
     });
+    document.querySelectorAll('.nuance-row.is-playing').forEach((other) => {
+      other.classList.remove('is-playing');
+    });
+  }
+
+  async function playAudioFile(clipPath, controlEl, opts = {}) {
+    const activeClass = opts.activeClass || 'is-speaking';
+    let audio = audioCache.get(clipPath);
+    if (!audio) {
+      audio = new Audio(clipPath);
+      audio.preload = 'auto';
+      audioCache.set(clipPath, audio);
+    }
+
+    audio.currentTime = 0;
+    audio.playbackRate = playbackRate;
+    activeAudio = audio;
+    controlEl?.classList.add(activeClass);
+
+    audio.onended = () => {
+      if (activeAudio === audio) activeAudio = null;
+      controlEl?.classList.remove(activeClass);
+    };
+    audio.onerror = () => {
+      if (activeAudio === audio) activeAudio = null;
+      controlEl?.classList.remove(activeClass);
+      if (opts.fallbackText && controlEl) playSpeechFallback(opts.fallbackText, controlEl);
+    };
+
+    try {
+      await audio.play();
+      if (opts.eventParams) {
+        trackEvent('audio_play', opts.eventParams);
+      }
+    } catch {
+      if (activeAudio === audio) activeAudio = null;
+      controlEl?.classList.remove(activeClass);
+      if (opts.fallbackText && controlEl) playSpeechFallback(opts.fallbackText, controlEl);
+    }
   }
 
   function stopCurrentAudio() {
@@ -850,7 +917,7 @@
     }
   };
 
-  document.querySelectorAll('.speak-btn').forEach((btn) => {
+  document.querySelectorAll('.speak-btn[data-speak-target]').forEach((btn) => {
     btn.addEventListener('click', async () => {
       const targetId = btn.dataset.speakTarget;
       const targetEl = document.getElementById(targetId);
@@ -873,40 +940,10 @@
         return;
       }
 
-      let audio = audioCache.get(clipPath);
-      if (!audio) {
-        audio = new Audio(clipPath);
-        audio.preload = 'auto';
-        audioCache.set(clipPath, audio);
-      }
-
-      audio.currentTime = 0;
-      audio.playbackRate = playbackRate;
-      activeAudio = audio;
-      btn.classList.add('is-speaking');
-
-      audio.onended = () => {
-        if (activeAudio === audio) activeAudio = null;
-        btn.classList.remove('is-speaking');
-      };
-      audio.onerror = () => {
-        if (activeAudio === audio) activeAudio = null;
-        btn.classList.remove('is-speaking');
-        playSpeechFallback(text, btn);
-      };
-
-      try {
-        await audio.play();
-        trackEvent('audio_play', {
-          scenario_id: currentScenarioId,
-          target: targetId,
-          speed: playbackRate,
-        });
-      } catch {
-        if (activeAudio === audio) activeAudio = null;
-        btn.classList.remove('is-speaking');
-        playSpeechFallback(text, btn);
-      }
+      playAudioFile(clipPath, btn, {
+        fallbackText: text,
+        eventParams: { scenario_id: currentScenarioId, target: targetId, speed: playbackRate },
+      });
     });
   });
 
@@ -1223,4 +1260,28 @@
   }
   renderDemo();
   syncGraduationLog();
+
+  /* -----------------------------
+   * 8. Subtle Scroll Reveal (reduced-motion safe)
+   * ----------------------------- */
+  if ('IntersectionObserver' in window && !prefersReducedMotion.matches) {
+    const targets = document.querySelectorAll(
+      '.pain-card, .nuance-card, .demo-shell, .step-card, .story-card, .log-board, .note-card'
+    );
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12, rootMargin: '0px 0px -24px 0px' }
+    );
+    targets.forEach((el) => {
+      el.classList.add('reveal-ready');
+      observer.observe(el);
+    });
+  }
 })();
