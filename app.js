@@ -913,7 +913,7 @@
       }
     } catch {
       btn.classList.remove('is-speaking');
-      showSpeechNotice('音声を再生できませんでした。端末のサウンド設定を確認してください。');
+      showSpeechNotice('音声を再生できませんでした。音量やマナーモードを確認して、もう一度お試しください。');
     }
   };
 
@@ -1154,15 +1154,15 @@
         return;
       }
       if (code === 'auth/unauthorized-domain') {
-        showWaitlistNetworkError('このドメインはまだGoogleログイン用に承認されていません。下のメール欄からご登録ください。');
+        showWaitlistNetworkError('ただいまGoogleでの登録を調整中です。下のメール欄からご登録ください。');
         return;
       }
       if (code === 'auth/operation-not-allowed') {
-        showWaitlistNetworkError('Googleログインの設定を準備中です。下のメール欄からご登録ください。');
+        showWaitlistNetworkError('ただいまGoogleでの登録を準備中です。下のメール欄からご登録ください。');
         return;
       }
       if (code === 'auth/popup-blocked') {
-        showWaitlistNetworkError('ポップアップがブロックされました。ブラウザで許可するか、下のメール欄からご登録ください。');
+        showWaitlistNetworkError('ログイン画面を開けませんでした。下のメール欄からご登録ください。');
         return;
       }
       firebaseClientsPromise = null;
@@ -1249,8 +1249,8 @@
   const waitlistStatusNote = document.getElementById('waitlist-status-note');
   if (waitlistStatusNote) {
     waitlistStatusNote.textContent = isLiveWaitlist
-      ? '現在開発中です。ご登録のメールアドレスは国内サーバー（東京）に安全に保存し、公開準備が整い次第ご案内をお送りします。'
-      : '現在はモック動作のため、入力内容の送信や保存は行われません。';
+      ? 'ただいま準備中です。ご登録のメールアドレスは先行案内のご連絡にのみ使い、大切に保管します。'
+      : '現在はテスト表示のため、入力内容は送信・保存されません。';
   }
 
   // Initial render
