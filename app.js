@@ -381,14 +381,14 @@
     });
 
     if (currentStep === 1) {
-      stepIndicator.textContent = 'ステップ 1 / 3：教科書英語で返してみよう';
+      stepIndicator.textContent = 'ステップ 1 / 3：まずはいつものひとことから';
     } else if (currentStep === 2) {
       stepIndicator.textContent = 'ステップ 2 / 3：好きなトーンを選んで言い直そう';
     } else {
       const chosen = scenario.rephrases[currentTone];
       userRetryEn.textContent = chosen.en;
       userRetryReply.textContent = chosen.reply;
-      stepIndicator.textContent = 'ステップ 3 / 3：ナイス！言い直し完了';
+      stepIndicator.textContent = 'ステップ 3 / 3：ナイス！引き出しが1つ増えた';
     }
 
     // Next scenario button label
@@ -466,7 +466,7 @@
       if (countLabel) {
         countLabel.textContent = isGraduated
           ? `${count} / ${scenario.maxCount} 回 クリア・定着済み`
-          : `${count} / ${scenario.maxCount} 回 自然に言い直し`;
+          : `${count} / ${scenario.maxCount} 回 会話で試せた`;
       }
     });
 
