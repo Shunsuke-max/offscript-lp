@@ -35,19 +35,30 @@ offscript-lp/
 
 ## 次のステップ（ロードマップ）
 
-- [x] Googleフォーム → スプレッドシート連携用の設定枠を実装（`WAITLIST_CONFIG`）
-- [ ] Googleフォームを作成し、`app.js` の `WAITLIST_CONFIG` に送信URL・`entry` IDを設定して本番化
+- [x] Firebase（Firestore）先行アクセス連携用のSDK組み込みと `firestore.rules` 設計
+- [ ] Firebase プロジェクト作成／選択・Firestore DB作成・ルールデプロイ
+- [ ] `app.js` の `FIREBASE_CONFIG` を設定して本番接続・疎通確認
 - [ ] 実計測の導入（アクセス数・ミニデモ完了数）
 - [ ] モバイル実機での表示・読み上げ音声の微調整
-- [ ] アプリ本体（MVP）の設計・開発
+- [ ] アプリ本体（Auth・卒業ログ同期・AI会話MVP）の開発
 
-## Googleフォーム → スプレッドシート連携手順
+## Firebase（Firestore）連携手順
 
-1. Googleフォームを作成し、次の質問を追加する
-   - `メールアドレス`（記述式・必須）
-   - `ミニデモ体験数`（記述式・任意 ※何シナリオ試したか記録したい場合）
-2. フォーム右上の **「⋮」→「事前入力したリンクを取得」** で仮の値を入力してリンクを作成し、URLから次を取得する
-   - 送信URL：`https://docs.google.com/forms/d/e/<FORM_ID>/formResponse`
-   - 質問ID：`entry.xxxxxxxxx`
-3. フォームの **「回答」タブ →「スプレッドシートにリンク」** で集計シートを作成する
-4. [app.js](app.js) 冒頭の `WAITLIST_CONFIG` にURLと `entry` IDを設定して `main` に push する
+1. Firebase CLI に再ログインする（トークン切れの場合）：
+   ```bash
+   npx -y firebase-tools@latest login --reauth
+   ```
+2. プロジェクトを作成（または既存を選択）し、Webアプリを登録して設定値を取得する：
+   ```bash
+   npx -y firebase-tools@latest projects:create <PROJECT_ID> --display-name "Offscript"
+   npx -y firebase-tools@latest use <PROJECT_ID>
+   npx -y firebase-tools@latest apps:create web offscript-lp
+   npx -y firebase-tools@latest apps:sdkconfig web <APP_ID>
+   ```
+3. Firestore データベースを作成し、セキュリティルールをデプロイする：
+   ```bash
+   npx -y firebase-tools@latest deploy --only firestore:rules
+   ```
+4. 取得した `firebaseConfig` の値を [app.js](app.js) 冒頭の `FIREBASE_CONFIG` に設定して `main` に push する
+
+> 補足：`firestore.rules` では `/waitlist` に対して未ログインからの **作成（`create`）のみ許可** し、`read` / `update` / `delete` はすべて拒否してメールアドレスを保護します。

@@ -5,19 +5,48 @@
   const STORAGE_KEY_EMAIL = 'offscript_lp_waitlist_email_v1';
 
   /*
-   * Googleフォーム → スプレッドシート連携設定
-   * formActionUrl と emailEntryId を設定すると本番送信に切り替わります。
+   * Firebase（Firestore）先行アクセス連携設定
+   * firebaseConfig の apiKey / projectId / appId を入れると本番送信に切り替わります。
    * 未設定（空文字）のあいだはローカルのモック動作になります。
    */
-  const WAITLIST_CONFIG = {
-    formActionUrl: '',     // 例: 'https://docs.google.com/forms/d/e/1FAIpQL.../formResponse'
-    emailEntryId: '',      // 例: 'entry.123456789'
-    demoCountEntryId: '',  // 任意: ミニデモ体験数（0〜3）も記録する場合 例: 'entry.987654321'
+  const FIREBASE_SDK_VERSION = '13.5.1';
+  const FIREBASE_CONFIG = {
+    apiKey: '',
+    authDomain: '',
+    projectId: '',
+    storageBucket: '',
+    messagingSenderId: '',
+    appId: '',
   };
+  const FIRESTORE_DATABASE_ID = '(default)';
 
   const isLiveWaitlist = Boolean(
-    WAITLIST_CONFIG.formActionUrl.trim() && WAITLIST_CONFIG.emailEntryId.trim()
+    FIREBASE_CONFIG.apiKey.trim() &&
+      FIREBASE_CONFIG.projectId.trim() &&
+      FIREBASE_CONFIG.appId.trim()
   );
+
+  let firestoreClientPromise = null;
+
+  const getFirestoreClient = async () => {
+    if (!firestoreClientPromise) {
+      firestoreClientPromise = (async () => {
+        const [{ initializeApp }, firestoreMod] = await Promise.all([
+          import(`https://www.gstatic.com/firebasejs/${FIREBASE_SDK_VERSION}/firebase-app.js`),
+          import(`https://www.gstatic.com/firebasejs/${FIREBASE_SDK_VERSION}/firebase-firestore.js`),
+        ]);
+        const app = initializeApp(FIREBASE_CONFIG);
+        const db = firestoreMod.getFirestore(app, FIRESTORE_DATABASE_ID);
+        return {
+          db,
+          collection: firestoreMod.collection,
+          addDoc: firestoreMod.addDoc,
+          serverTimestamp: firestoreMod.serverTimestamp,
+        };
+      })();
+    }
+    return firestoreClientPromise;
+  };
 
   /* -----------------------------
    * 1. Hero Card Swap
@@ -637,20 +666,16 @@
       }
 
       try {
-        const formData = new FormData();
-        formData.append(WAITLIST_CONFIG.emailEntryId.trim(), email);
-        if (WAITLIST_CONFIG.demoCountEntryId.trim()) {
-          formData.append(WAITLIST_CONFIG.demoCountEntryId.trim(), String(completedSet.size));
-        }
-
-        // Google Forms は CORS ヘッダーを返さないため mode: 'no-cors' で送信する
-        await fetch(WAITLIST_CONFIG.formActionUrl.trim(), {
-          method: 'POST',
-          mode: 'no-cors',
-          body: formData,
+        const { db, collection, addDoc, serverTimestamp } = await getFirestoreClient();
+        await addDoc(collection(db, 'waitlist'), {
+          email: email.toLowerCase(),
+          demoCompletedCount: Math.min(3, Math.max(0, Math.trunc(completedSet.size))),
+          source: 'offscript-lp',
+          createdAt: serverTimestamp(),
         });
       } catch {
-        showWaitlistNetworkError('通信エラーで登録できませんでした。ネット接続を確認してもう一度お試しください。');
+        firestoreClientPromise = null;
+        showWaitlistNetworkError('登録できませんでした。ネット接続やFirebase設定を確認してもう一度お試しください。');
         return;
       } finally {
         if (waitlistSubmitBtn) {

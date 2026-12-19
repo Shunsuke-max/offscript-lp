@@ -1,0 +1,112 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ===============================================================
+    // Assumed Data Model
+    // ===============================================================
+    //
+    // Collection: waitlist
+    // Document ID: auto-generated via addDoc()
+    // Access: unauthenticated create-only dropbox (no read/update/delete)
+    // Fields:
+    //   - email: string (required, trimmed, 5..254 chars, valid email format)
+    //   - demoCompletedCount: int (required, integer only, 0..3 inclusive)
+    //   - source: string (required, must equal 'offscript-lp')
+    //   - createdAt: timestamp (required, must equal request.time / serverTimestamp())
+    //
+    // ===============================================================
+    // Future Authenticated Collections (add when Firebase Auth launches)
+    // ===============================================================
+    //
+    // Example paths to add below `/waitlist/{entryId}` once Auth is enabled:
+    //   - /users/{uid}                      (owner-only read/write, PII protected)
+    //   - /users/{uid}/graduationLogs/{id}  (owner-only CRUD with strict schema validator)
+    //
+    // Reuse `isAuthenticated()`, `isOwner(uid)`, and `areImmutableFieldsUnchanged()`
+    // alongside per-collection domain validators on both `create` and `update`.
+    // ===============================================================
+
+    // ===============================================================
+    // Helper Functions
+    // ===============================================================
+
+    function hasRequiredFields(data, fields) {
+      return data.keys().hasAll(fields);
+    }
+
+    function hasOnlyAllowedFields(data, fields) {
+      return data.keys().hasOnly(fields);
+    }
+
+    function isValidEmail(email) {
+      return email is string
+        && email == email.trim()
+        && email.size() >= 5
+        && email.size() <= 254
+        && email.matches('^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9-]+(\\.[a-zA-Z0-9-]+)*\\.[a-zA-Z]{2,}$');
+    }
+
+    // Prepared for future authenticated collections (see section above)
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    function uidUnchanged() {
+      return !('uid' in request.resource.data)
+        || request.resource.data.uid == request.auth.uid;
+    }
+
+    function uidNotModified() {
+      return !('uid' in request.resource.data)
+        || request.resource.data.uid == resource.data.uid;
+    }
+
+    function areImmutableFieldsUnchanged(fields) {
+      return !request.resource.data.diff(resource.data).affectedKeys().hasAny(fields);
+    }
+
+    // ===============================================================
+    // Domain Validators
+    // ===============================================================
+
+    function isValidWaitlistEntry(data) {
+      let allowedFields = ['email', 'demoCompletedCount', 'source', 'createdAt'];
+      return hasOnlyAllowedFields(data, allowedFields)
+        && hasRequiredFields(data, allowedFields)
+        && isValidEmail(data.email)
+        && data.demoCompletedCount is int
+        && data.demoCompletedCount >= 0
+        && data.demoCompletedCount <= 3
+        && data.source is string
+        && data.source == 'offscript-lp'
+        && data.createdAt is timestamp
+        && data.createdAt == request.time;
+    }
+
+    // ===============================================================
+    // Collection Rules
+    // ===============================================================
+
+    // Waitlist submissions from unauthenticated LP visitors (addDoc with auto-ID).
+    // - read (get/list): denied to prevent scraping or enumerating subscriber emails (PII).
+    // - update/delete: denied so visitors cannot alter or erase existing submissions;
+    //   management/export is restricted to Firebase Console or Admin SDK.
+    match /waitlist/{entryId} {
+      allow read: if false;
+      allow create: if isValidWaitlistEntry(request.resource.data);
+      allow update: if false;
+      allow delete: if false;
+    }
+
+    // Default deny: block all reads and writes to any path not explicitly matched above.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
