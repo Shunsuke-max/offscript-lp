@@ -36,7 +36,6 @@
   --shadow-sm: 0 3px 0 var(--ink);
   --shadow-md: 0 6px 0 var(--ink);
   --shadow-lg: 0 10px 0 var(--ink);
-  --shadow-soft: 0 18px 40px -22px rgba(23, 23, 28, 0.2);
 
   --font-display: "Plus Jakarta Sans", "Zen Kaku Gothic New", sans-serif;
   --font-body: "Zen Kaku Gothic New", "Hiragino Sans", "Noto Sans JP", sans-serif;
@@ -57,11 +56,23 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 76px;
   color: var(--ink);
   background: var(--bg);
   font-family: var(--font-body);
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: rgba(255, 92, 53, 0.16);
+  scrollbar-color: rgba(23, 23, 28, 0.22) transparent;
+}
+
+section[id] {
+  scroll-margin-top: 76px;
+}
+
+::selection {
+  background: var(--lime);
+  color: var(--ink);
 }
 
 body {
@@ -194,10 +205,14 @@ a {
 
 .header-nav a {
   transition: color 0.18s ease;
+  text-underline-offset: 5px;
 }
 
 .header-nav a:hover {
   color: var(--ink);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-decoration-color: var(--coral);
 }
 
 /* Buttons */
@@ -1546,6 +1561,21 @@ a {
   display: flex;
   gap: 0.9rem;
   flex-wrap: wrap;
+  margin-top: 1.4rem;
+}
+
+.log-subtitle {
+  font-size: clamp(1.55rem, 2.8vw, 2.1rem);
+}
+
+.stat-value,
+.demo-progress-count,
+.log-count,
+.speed-btn,
+.nuance-level,
+.pain-badge,
+.step-num {
+  font-variant-numeric: tabular-nums;
 }
 
 .stat-chip {
@@ -2291,7 +2321,9 @@ a {
 }
 
 .privacy-details summary {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
   font-size: 0.8rem;
   font-weight: 700;
   color: rgba(255, 255, 255, 0.92);
@@ -2299,6 +2331,20 @@ a {
   text-underline-offset: 3px;
   cursor: pointer;
   list-style: none;
+}
+
+.privacy-details summary::after {
+  content: "";
+  width: 0.55em;
+  height: 0.55em;
+  border-right: 1.8px solid currentColor;
+  border-bottom: 1.8px solid currentColor;
+  transform: rotate(45deg) translateY(-1px);
+  transition: transform 0.2s ease;
+}
+
+.privacy-details[open] summary::after {
+  transform: rotate(225deg) translateY(-1px);
 }
 
 .privacy-details summary::-webkit-details-marker {

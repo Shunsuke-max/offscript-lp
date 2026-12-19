@@ -1326,6 +1326,11 @@
   /* -----------------------------
    * 9. Subtle Scroll Reveal (reduced-motion safe)
    * ----------------------------- */
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      stopCurrentAudio();
+    }
+  });
   if ('IntersectionObserver' in window && !prefersReducedMotion.matches) {
     const targets = document.querySelectorAll(
       '.pain-card, .nuance-card, .demo-shell, .step-card, .story-card, .log-board, .note-card'
