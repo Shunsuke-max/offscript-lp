@@ -2254,6 +2254,107 @@ a {
   color: #fff;
 }
 
+/* Decorative die-cut lifestyle stickers */
+.demo-stage-wrap {
+  position: relative;
+  max-width: 860px;
+  margin-inline: auto;
+  margin-top: 2rem;
+}
+
+.nuance-card.has-sticker {
+  margin-top: 3rem;
+}
+
+.story-card.has-sticker {
+  margin-top: 1.5rem;
+}
+
+.has-sticker {
+  position: relative;
+}
+
+.deco-sticker {
+  position: absolute;
+  z-index: 4;
+  height: auto;
+  pointer-events: auto;
+  user-select: none;
+  filter: drop-shadow(0 6px 10px rgba(23, 23, 28, 0.14));
+  transition: transform 0.24s cubic-bezier(0.2, 0.95, 0.3, 1.25);
+}
+
+.deco-coffee {
+  width: 78px;
+  top: -54px;
+  right: 28px;
+  transform: rotate(8deg);
+}
+
+.deco-headphones {
+  width: 118px;
+  top: -66px;
+  left: -46px;
+  transform: rotate(-10deg);
+}
+
+.deco-camera {
+  width: 114px;
+  top: -48px;
+  right: 22px;
+  transform: rotate(7deg);
+}
+
+.deco-cassette {
+  width: 126px;
+  bottom: -42px;
+  right: -34px;
+  transform: rotate(-6deg);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .deco-coffee:hover { transform: rotate(2deg) scale(1.07); }
+  .deco-headphones:hover { transform: rotate(-3deg) scale(1.07); }
+  .deco-camera:hover { transform: rotate(1deg) scale(1.07); }
+  .deco-cassette:hover { transform: rotate(2deg) scale(1.07); }
+}
+
+@media (max-width: 980px) {
+  .deco-headphones {
+    width: 82px;
+    top: -46px;
+    left: -8px;
+  }
+  .deco-cassette {
+    width: 96px;
+    bottom: -34px;
+    right: 12px;
+  }
+}
+
+@media (max-width: 680px) {
+  .deco-coffee {
+    width: 56px;
+    top: -36px;
+    right: 14px;
+  }
+  .deco-headphones {
+    width: 66px;
+    top: -40px;
+    left: 10px;
+  }
+  .deco-camera {
+    width: 76px;
+    top: -34px;
+    right: 12px;
+  }
+  .deco-cassette {
+    width: 82px;
+    bottom: -26px;
+    right: 12px;
+  }
+}
+
 /* Gentle scroll reveal (opt-in only when JS activates it and motion is allowed) */
 @media (prefers-reduced-motion: no-preference) {
   .reveal-ready {
