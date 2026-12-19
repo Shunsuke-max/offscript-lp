@@ -54,6 +54,7 @@ offscript-lp/
 - `demo_tone_switch`（`scenario_id`, `tone`）
 - `demo_complete`（`scenario_id`, `tone`, `completed_total`）
 - `audio_play`（`scenario_id`, `target`, `speed`）
+- `phrase_copy`（`source`, `phrase`）
 - `nuance_select`（`level`）
 - `story_day_select`（`day`）
 - `waitlist_submit`（`method`: `google` / `email`, `demo_completed_count`）

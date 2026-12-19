@@ -112,13 +112,25 @@
               <div class="chat-card-meta">
                 <span class="avatar avatar-ai" aria-hidden="true">Sam</span>
                 <span class="meta-label">別のノリで言うと</span>
-                <button type="button" class="speak-btn speak-btn-accent" id="hero-speak-btn" aria-label="この表現を音声で聞く">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                    <path d="M11 5L6 9H2V15H6L11 19V5Z" fill="currentColor"/>
-                    <path d="M15.5 8.5C16.5 9.5 17 10.7 17 12C17 13.3 16.5 14.5 15.5 15.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
-                  </svg>
-                  聴く
-                </button>
+                <div class="inline-actions">
+                  <button type="button" class="copy-btn" data-copy-target="hero-after-en" data-copy-source="hero" aria-label="この表現をコピー">
+                    <svg class="icon-copy" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <rect x="9" y="9" width="13" height="13" rx="3"/>
+                      <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                    </svg>
+                    <svg class="icon-check" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M20 6 9 17l-5-5"/>
+                    </svg>
+                    <span class="copy-label">コピー</span>
+                  </button>
+                  <button type="button" class="speak-btn speak-btn-accent" id="hero-speak-btn" aria-label="この表現を音声で聞く">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                      <path d="M11 5L6 9H2V15H6L11 19V5Z" fill="currentColor"/>
+                      <path d="M15.5 8.5C16.5 9.5 17 10.7 17 12C17 13.3 16.5 14.5 15.5 15.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+                    </svg>
+                    聴く
+                  </button>
+                </div>
               </div>
               <p class="chat-en chat-en-lg" lang="en" id="hero-after-en">“I’m wiped today.”</p>
               <p class="chat-tip" id="hero-after-tip">友達ならこれでOK。バタンキュー感もそのまま出るよ！</p>
@@ -404,13 +416,25 @@
                   <div class="rephrase-box">
                     <div class="rephrase-en-row">
                       <p class="rephrase-en" lang="en" id="rephrase-en"></p>
-                      <button type="button" class="speak-btn speak-btn-accent" data-speak-target="rephrase-en" aria-label="言い換え表現を音声で聞く">
-                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                          <path d="M11 5L6 9H2V15H6L11 19V5Z" fill="currentColor"/>
-                          <path d="M15.5 8.5C16.5 9.5 17 10.7 17 12C17 13.3 16.5 14.5 15.5 15.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
-                        </svg>
-                        聞く
-                      </button>
+                      <div class="inline-actions">
+                        <button type="button" class="copy-btn" data-copy-target="rephrase-en" data-copy-source="demo" aria-label="言い換え表現をコピー">
+                          <svg class="icon-copy" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <rect x="9" y="9" width="13" height="13" rx="3"/>
+                            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                          </svg>
+                          <svg class="icon-check" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M20 6 9 17l-5-5"/>
+                          </svg>
+                          <span class="copy-label">コピー</span>
+                        </button>
+                        <button type="button" class="speak-btn speak-btn-accent" data-speak-target="rephrase-en" aria-label="言い換え表現を音声で聴く">
+                          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                            <path d="M11 5L6 9H2V15H6L11 19V5Z" fill="currentColor"/>
+                            <path d="M15.5 8.5C16.5 9.5 17 10.7 17 12C17 13.3 16.5 14.5 15.5 15.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+                          </svg>
+                          聴く
+                        </button>
+                      </div>
                     </div>
                     <p class="rephrase-ja" id="rephrase-ja"></p>
                   </div>

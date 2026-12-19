@@ -1262,7 +1262,69 @@
   syncGraduationLog();
 
   /* -----------------------------
-   * 8. Subtle Scroll Reveal (reduced-motion safe)
+   * 8. One-Tap Phrase Copy ("Copied!")
+   * ----------------------------- */
+  const copyTextSafely = async (text) => {
+    if (navigator.clipboard?.writeText) {
+      try {
+        await navigator.clipboard.writeText(text);
+        return true;
+      } catch {
+        // fall back to execCommand below
+      }
+    }
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.left = '-9999px';
+    document.body.appendChild(ta);
+    ta.select();
+    let ok = false;
+    try {
+      ok = document.execCommand('copy');
+    } catch {
+      ok = false;
+    }
+    ta.remove();
+    return ok;
+  };
+
+  const copyTimers = new WeakMap();
+
+  document.querySelectorAll('.copy-btn').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const targetId = btn.dataset.copyTarget;
+      const targetEl = document.getElementById(targetId);
+      const raw = targetEl?.textContent?.trim() || '';
+      const clean = raw.replace(/^[“"]+|[”"]+$/g, '');
+      if (!clean) return;
+
+      const labelEl = btn.querySelector('.copy-label');
+      const ok = await copyTextSafely(clean);
+      if (!ok) return;
+
+      clearTimeout(copyTimers.get(btn));
+      btn.classList.remove('is-copied');
+      void btn.offsetWidth;
+      btn.classList.add('is-copied');
+      if (labelEl) labelEl.textContent = 'Copied!';
+
+      trackEvent('phrase_copy', {
+        source: btn.dataset.copySource || 'lp',
+        phrase: clean,
+      });
+
+      const timer = window.setTimeout(() => {
+        btn.classList.remove('is-copied');
+        if (labelEl) labelEl.textContent = 'コピー';
+      }, 1600);
+      copyTimers.set(btn, timer);
+    });
+  });
+
+  /* -----------------------------
+   * 9. Subtle Scroll Reveal (reduced-motion safe)
    * ----------------------------- */
   if ('IntersectionObserver' in window && !prefersReducedMotion.matches) {
     const targets = document.querySelectorAll(

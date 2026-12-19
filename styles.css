@@ -1095,6 +1095,65 @@ a {
   color: var(--ink-muted);
 }
 
+.inline-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-shrink: 0;
+}
+
+.copy-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.25rem 0.65rem;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid rgba(23, 23, 28, 0.2);
+  background: var(--surface);
+  font-size: 0.76rem;
+  font-weight: 800;
+  color: var(--ink);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.14s ease, border-color 0.14s ease, transform 0.14s ease;
+}
+
+.copy-btn:hover {
+  border-color: var(--ink);
+  background: var(--bg-soft);
+}
+
+.copy-btn .icon-check {
+  display: none;
+}
+
+.copy-btn.is-copied {
+  background: var(--lime);
+  border-color: var(--ink);
+  color: var(--ink);
+  font-family: var(--font-display);
+}
+
+.copy-btn.is-copied .icon-copy {
+  display: none;
+}
+
+.copy-btn.is-copied .icon-check {
+  display: block;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .copy-btn.is-copied {
+    animation: copyPop 0.28s cubic-bezier(0.2, 0.95, 0.3, 1.35);
+  }
+}
+
+@keyframes copyPop {
+  0% { transform: scale(0.9); }
+  55% { transform: scale(1.08); }
+  100% { transform: scale(1); }
+}
+
 .speak-btn {
   display: inline-flex;
   align-items: center;
