@@ -22,7 +22,7 @@
   };
   const FIRESTORE_DATABASE_ID = '(default)';
   // Firebase Console → App Check → reCAPTCHA Enterprise（Google Cloud Fraud Defense）のサイトキーを設定
-  const APP_CHECK_SITE_KEY = '';
+  const APP_CHECK_SITE_KEY = '6LeEkksuAAAAAA5whBRtW9a6VUIJOcJEzOqen8r1';
 
   const isLiveWaitlist = Boolean(
     FIREBASE_CONFIG.apiKey.trim() &&
