@@ -2,6 +2,7 @@
   'use strict';
 
   const STORAGE_KEY_DEMO = 'offscript_lp_demo_completed_v1';
+  const STORAGE_KEY_TONES = 'offscript_lp_demo_tones_v1';
   const STORAGE_KEY_EMAIL = 'offscript_lp_waitlist_email_v1';
 
   /*
@@ -129,12 +130,14 @@
       rephrases: {
         casual: {
           en: "I'm wiped. I just wanna crash.",
+          logLabel: "I’m wiped",
           ja: 'もうヘトヘト。帰ってバタンキューしたい。',
-          note: '意味はバッチリ！でも友達なら wiped や crash を使うと一気にリアルな疲れ感が出るよ。',
+          note: '元の表現もちゃんと通じるよ！友達との雑談でもっとヘトヘト感を出したいときは wiped や crash も使えるよ。',
           reply: 'Sam: Same here! Go get some rest.',
         },
         soft: {
           en: "I'm pretty beat today. Gonna head home early.",
+          logLabel: "I’m pretty beat",
           ja: '今日はかなり疲れたから、早めに帰るね。',
           note: '少し柔らかめにしたいなら pretty beat が使いやすいよ。職場の同僚にも自然！',
           reply: 'Sam: Smart move. Take it easy tonight!',
@@ -152,12 +155,14 @@
       rephrases: {
         casual: {
           en: "Totally! I'm with you on that.",
+          logLabel: "I’m with you on that",
           ja: 'わかる〜！ほんとそれ！',
-          note: 'your opinion はちょっと討論っぽいかも。雑談なら Totally! と一言そえるだけで十分だよ。',
+          note: 'I agree with you. も自然だけど、もっと気軽に乗るなら Totally! や I\'m with you on that. という引き出しもあるよ。',
           reply: 'Sam: Right? Way better coffee too.',
         },
         soft: {
           en: 'So true, honestly. It just feels nicer.',
+          logLabel: 'So true, honestly.',
           ja: 'ほんとにそうだよね。なんか気分いいし。',
           note: '相手の発言にゆるく共感するなら So true, honestly. がすごく自然！',
           reply: 'Sam: Yeah, total vibe upgrade.',
@@ -175,12 +180,14 @@
       rephrases: {
         casual: {
           en: 'Hold on a sec—I lost my train of thought.',
+          logLabel: 'Hold on a sec',
           ja: 'ちょっと待って、何言おうとしたか飛んだ！',
           note: 'ど忘れしたときはそのまま言ってOK。lost my train of thought はネイティブが超よく使う定番！',
           reply: 'Sam: Haha, happens to me all the time.',
         },
         soft: {
           en: 'Wait, my brain just blanked for a second.',
+          logLabel: 'My brain just blanked',
           ja: '待って、一瞬だけ頭が真っ白になった。',
           note: 'もう少し短くカジュアルに言うなら my brain just blanked も覚えやすくておすすめ！',
           reply: 'Sam: Take your time, I’m listening!',
@@ -198,12 +205,14 @@
       rephrases: {
         casual: {
           en: "I'm down! Let's do it.",
+          logLabel: "I’m down!",
           ja: 'いくいく！ぜひやろう。',
-          note: 'that is a good idea はちょっとスピーチっぽい！誘いにノるときは I\'m down! だけで一気に友達の距離になるよ。',
+          note: 'That is a good idea. も丁寧でOK。友達の誘いにラフにノるなら I\'m down! もあると便利だよ。',
           reply: 'Sam: Awesome! I know a chill spot nearby.',
         },
         soft: {
           en: 'Sounds good! Count me in.',
+          logLabel: 'Sounds good!',
           ja: 'いいね！私も参加するよ。',
           note: '少し落ち着いたノリにしたいなら Sounds good! や Count me in. が同僚にも友達にも使いやすいよ。',
           reply: 'Sam: Sweet, see you at five!',
@@ -221,12 +230,14 @@
       rephrases: {
         casual: {
           en: "Rain check? I'm swamped tonight.",
+          logLabel: 'Rain check?',
           ja: 'また今度にして！今夜パンパンなんだ。',
-          note: 'I am sorry, I cannot... はちょっと固め。Rain check? なら「本当は行きたいけど今回はムリ」が明るく伝わるよ！',
+          note: 'はっきり伝えたいときは I cannot go. でOK。「本当は行きたいけど今回はムリ」と軽く伝えるなら Rain check? も選べるよ。',
           reply: 'Sam: No worries! Next week for sure.',
         },
         soft: {
           en: 'Maybe next time! Got a lot on my plate tonight.',
+          logLabel: 'Maybe next time!',
           ja: 'また今度で！今夜ちょっとバタバタしてて。',
           note: 'got a lot on my plate は「手がいっぱい」の定番。嫌味なくスマートに断れるよ。',
           reply: 'Sam: Totally get it. Catch you next time!',
@@ -240,14 +251,28 @@
   const scenarioOrder = ['tired', 'agree', 'forgot', 'invite', 'decline'];
 
   let completedSet = new Set();
+  let chosenTones = {};
   try {
     const saved = JSON.parse(localStorage.getItem(STORAGE_KEY_DEMO) || '[]');
     if (Array.isArray(saved)) {
       completedSet = new Set(saved.filter((id) => scenarios[id]));
     }
+    const savedTones = JSON.parse(localStorage.getItem(STORAGE_KEY_TONES) || '{}');
+    if (savedTones && typeof savedTones === 'object') {
+      chosenTones = savedTones;
+    }
   } catch {
     completedSet = new Set();
+    chosenTones = {};
   }
+
+  const persistTones = () => {
+    try {
+      localStorage.setItem(STORAGE_KEY_TONES, JSON.stringify(chosenTones));
+    } catch {
+      // ignore storage errors
+    }
+  };
 
   let currentScenarioId = 'tired';
   let currentStep = 1; // 1 = ready to send, 2 = feedback shown, 3 = graduated
@@ -392,6 +417,13 @@
 
       itemEl.classList.toggle('is-graduated', isGraduated);
 
+      // Update displayed target phrase to match the exact nuance the user picked
+      const chosenToneKey = chosenTones[id] === 'soft' ? 'soft' : 'casual';
+      const logToEl = itemEl.querySelector('.log-to');
+      if (logToEl && scenario.rephrases[chosenToneKey]?.logLabel) {
+        logToEl.textContent = scenario.rephrases[chosenToneKey].logLabel;
+      }
+
       const badge = itemEl.querySelector('[data-status-badge]');
       const progressTrack = itemEl.querySelector('[role="progressbar"]');
       const progressFill = itemEl.querySelector('.progress-fill');
@@ -469,7 +501,7 @@
   const selectScenario = (id, focusTab = false) => {
     if (!scenarios[id]) return;
     currentScenarioId = id;
-    currentTone = 'casual';
+    currentTone = completedSet.has(id) && chosenTones[id] === 'soft' ? 'soft' : 'casual';
     currentStep = completedSet.has(id) ? 3 : 1;
     renderDemo();
     if (focusTab) {
@@ -495,10 +527,21 @@
     });
   });
 
+  // Also allow switching tone even on Step 3 and immediately reflect it in the log
   toneBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
       stopCurrentAudio();
       currentTone = btn.dataset.tone;
+      if (completedSet.has(currentScenarioId)) {
+        chosenTones[currentScenarioId] = currentTone;
+        persistTones();
+        if (currentStep === 3) {
+          const chosen = scenarios[currentScenarioId].rephrases[currentTone];
+          userRetryEn.textContent = chosen.en;
+          userRetryReply.textContent = chosen.reply;
+        }
+        syncGraduationLog();
+      }
       renderRephrase();
     });
   });
@@ -510,7 +553,9 @@
 
   retryBtn?.addEventListener('click', () => {
     completedSet.add(currentScenarioId);
+    chosenTones[currentScenarioId] = currentTone;
     persistCompleted();
+    persistTones();
     currentStep = 3;
     renderDemo();
     syncGraduationLog();
@@ -533,11 +578,77 @@
 
   resetLogBtn?.addEventListener('click', () => {
     completedSet.clear();
+    chosenTones = {};
     persistCompleted();
+    persistTones();
+    currentTone = 'casual';
     currentStep = 1;
     renderDemo();
     syncGraduationLog();
   });
+
+  /* -----------------------------
+   * 5b. Nuance Ladder Interaction
+   * ----------------------------- */
+  const nuanceRows = Array.from(document.querySelectorAll('.nuance-row'));
+  const nuanceCaption = document.getElementById('nuance-caption');
+  nuanceRows.forEach((row) => {
+    row.addEventListener('click', () => {
+      nuanceRows.forEach((other) => {
+        const active = other === row;
+        other.classList.toggle('is-active', active);
+        other.setAttribute('aria-pressed', String(active));
+      });
+      if (nuanceCaption && row.dataset.nuanceNote) {
+        nuanceCaption.textContent = row.dataset.nuanceNote;
+      }
+    });
+  });
+
+  /* -----------------------------
+   * 5c. Day 1 -> Day 3 -> Day 14 Story Timeline
+   * ----------------------------- */
+  const storyDays = ['1', '3', '14'];
+  const storyTabs = Array.from(document.querySelectorAll('[data-story-select]'));
+  const storySteps = Array.from(document.querySelectorAll('[data-story-day]'));
+  const storyMilestone = document.getElementById('story-milestone');
+  const storyReplayBtn = document.getElementById('story-replay-btn');
+  let storyTimerIds = [];
+
+  const setStoryDay = (targetDay) => {
+    const targetIdx = storyDays.indexOf(String(targetDay));
+    storyTabs.forEach((tab) => {
+      tab.setAttribute('aria-pressed', String(tab.dataset.storySelect === String(targetDay)));
+    });
+    storySteps.forEach((step) => {
+      const idx = storyDays.indexOf(step.dataset.storyDay);
+      step.classList.toggle('is-reached', idx <= targetIdx);
+      step.classList.toggle('is-current', idx === targetIdx);
+    });
+    if (storyMilestone) {
+      storyMilestone.hidden = String(targetDay) !== '14';
+    }
+  };
+
+  storyTabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      storyTimerIds.forEach((id) => clearTimeout(id));
+      storyTimerIds = [];
+      setStoryDay(tab.dataset.storySelect);
+    });
+  });
+
+  storyReplayBtn?.addEventListener('click', () => {
+    storyTimerIds.forEach((id) => clearTimeout(id));
+    storyTimerIds = [];
+    setStoryDay('1');
+    storyTimerIds.push(
+      window.setTimeout(() => setStoryDay('3'), 1200),
+      window.setTimeout(() => setStoryDay('14'), 2500)
+    );
+  });
+
+  setStoryDay('14');
 
   /* -----------------------------
    * 6. Natural Audio Playback (Pre-generated Neural MP3 + Web Speech Fallback)
@@ -976,8 +1087,16 @@
     // ignore storage errors
   }
 
+  const waitlistStatusNote = document.getElementById('waitlist-status-note');
+  if (waitlistStatusNote) {
+    waitlistStatusNote.textContent = isLiveWaitlist
+      ? '現在プロトタイプ開発中：ご登録内容は Firebase（東京）に安全に保存され、メールでのご案内は公開準備が整い次第お送りします。'
+      : '現在はモック動作のため、入力内容の送信や保存は行われません。';
+  }
+
   // Initial render
   if (completedSet.has(currentScenarioId)) {
+    currentTone = chosenTones[currentScenarioId] === 'soft' ? 'soft' : 'casual';
     currentStep = 3;
   }
   renderDemo();

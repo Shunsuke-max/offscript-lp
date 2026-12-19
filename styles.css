@@ -46,6 +46,11 @@
   box-sizing: border-box;
 }
 
+/* Guarantee HTML [hidden] always wins over author display utilities (.bubble-row, .dock-done, etc.) */
+[hidden] {
+  display: none !important;
+}
+
 html {
   scroll-behavior: smooth;
   color: var(--ink);
@@ -359,10 +364,16 @@ a {
 
 .hero-title {
   margin: 1.15rem 0 1.25rem;
-  font-size: clamp(2.25rem, 4.7vw, 3.65rem);
+  font-size: clamp(2.05rem, 4.1vw, 3.35rem);
   font-weight: 900;
-  line-height: 1.18;
+  line-height: 1.22;
   letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.hero-nowrap {
+  display: inline-block;
+  white-space: nowrap;
 }
 
 .marker-coral {
@@ -642,10 +653,8 @@ a {
 }
 
 .ribbon-from {
-  color: rgba(255, 255, 255, 0.58);
-  text-decoration: line-through;
-  text-decoration-color: var(--coral);
-  text-decoration-thickness: 2px;
+  color: rgba(255, 255, 255, 0.72);
+  font-weight: 600;
 }
 
 .ribbon-item strong {
@@ -1448,9 +1457,10 @@ a {
 
 .log-from {
   color: var(--ink-muted);
-  text-decoration: line-through;
-  text-decoration-thickness: 2px;
-  text-decoration-color: rgba(255, 92, 53, 0.65);
+  font-weight: 600;
+  background: rgba(23, 23, 28, 0.05);
+  padding: 0.1rem 0.45rem;
+  border-radius: 6px;
 }
 
 .log-arrow {
@@ -1503,6 +1513,306 @@ a {
   font-size: 0.78rem;
   font-weight: 700;
   color: var(--ink-muted);
+}
+
+/* Nuance Ladder (S2 supplement) */
+.nuance-card {
+  margin-top: 2.2rem;
+  background: var(--surface);
+  border: var(--border);
+  border-radius: 28px;
+  padding: clamp(1.35rem, 3vw, 2rem);
+  box-shadow: var(--shadow-md);
+}
+
+.nuance-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.5rem;
+  margin-bottom: 1.2rem;
+}
+
+.nuance-head h3 {
+  margin: 0.4rem 0 0;
+  font-size: clamp(1.2rem, 2.3vw, 1.55rem);
+  font-weight: 900;
+  line-height: 1.3;
+}
+
+.nuance-head p {
+  margin: 0;
+  max-width: 28rem;
+  color: var(--ink-muted);
+  font-size: 0.92rem;
+  font-weight: 500;
+}
+
+.nuance-list {
+  display: grid;
+  gap: 0.55rem;
+}
+
+.nuance-row {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.78rem 1rem;
+  border: 1.5px solid rgba(23, 23, 28, 0.14);
+  border-radius: 16px;
+  background: var(--bg);
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.14s ease;
+}
+
+.nuance-row:hover {
+  border-color: var(--ink);
+  background: var(--yellow-soft);
+}
+
+.nuance-row.is-active {
+  border-color: var(--ink);
+  background: var(--coral-soft);
+  box-shadow: 0 3px 0 var(--ink);
+}
+
+.nuance-level {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 28px;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid var(--ink);
+  background: var(--surface);
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  font-weight: 800;
+}
+
+.nuance-row.is-active .nuance-level {
+  background: var(--coral);
+  color: #fff;
+}
+
+.nuance-feeling {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.nuance-en {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.nuance-caption {
+  margin: 0.95rem 0 0;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--ink);
+  background: var(--mint-soft);
+  border-radius: var(--radius-sm);
+  padding: 0.6rem 0.9rem;
+}
+
+/* Day 1 -> Day 3 -> Day 14 Story Timeline */
+.story-card {
+  margin-bottom: clamp(2.25rem, 4vw, 3rem);
+  background: var(--surface);
+  border: var(--border);
+  border-radius: 32px;
+  padding: clamp(1.4rem, 3.5vw, 2.2rem);
+  box-shadow: var(--shadow-lg);
+}
+
+.story-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  margin-bottom: 1.25rem;
+}
+
+.story-tabs {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.story-tab {
+  padding: 0.45rem 1.05rem;
+  border: var(--border);
+  border-radius: var(--radius-pill);
+  background: var(--bg-soft);
+  font-family: var(--font-display);
+  font-size: 0.88rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background-color 0.16s ease, transform 0.14s ease;
+}
+
+.story-tab:hover {
+  background: var(--yellow-soft);
+}
+
+.story-tab[aria-pressed="true"] {
+  background: var(--ink);
+  color: #fff;
+}
+
+.story-replay-btn {
+  padding: 0.42rem 0.95rem;
+  border: 1.5px solid rgba(23, 23, 28, 0.25);
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  font-size: 0.82rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+.story-replay-btn:hover {
+  border-color: var(--ink);
+  background: var(--yellow-soft);
+}
+
+.story-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+
+.story-step {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  padding: 1.15rem;
+  border: 2px solid rgba(23, 23, 28, 0.12);
+  border-radius: 22px;
+  background: var(--bg);
+  opacity: 0.48;
+  transition: opacity 0.28s ease, border-color 0.28s ease, background-color 0.28s ease, transform 0.28s ease;
+}
+
+.story-step.is-reached {
+  opacity: 1;
+  border-color: var(--ink);
+  background: var(--surface);
+}
+
+.story-step.is-current {
+  box-shadow: 0 5px 0 var(--coral);
+}
+
+.story-step[data-story-day="14"].is-current {
+  background: #f3fdf8;
+  border-color: var(--mint);
+  box-shadow: 0 5px 0 var(--mint);
+}
+
+.story-day-label {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  padding: 0.2rem 0.65rem;
+  border-radius: var(--radius-pill);
+  background: var(--yellow);
+  border: 1.5px solid var(--ink);
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+.story-step[data-story-day="3"] .story-day-label {
+  background: var(--purple-soft);
+}
+
+.story-step[data-story-day="14"] .story-day-label {
+  background: var(--mint);
+  color: #fff;
+}
+
+.story-line {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  font-size: 0.92rem;
+}
+
+.story-speaker {
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  font-weight: 800;
+  color: var(--ink-subtle);
+}
+
+.story-utterance {
+  font-family: var(--font-display);
+  font-weight: 800;
+  line-height: 1.35;
+  color: var(--ink);
+}
+
+.story-milestone {
+  margin-top: 1.15rem;
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.85rem 1.1rem;
+  border-radius: var(--radius-md);
+  border: 2px solid var(--mint);
+  background: var(--mint-soft);
+  color: #095d3e;
+  font-weight: 800;
+  font-size: 0.95rem;
+}
+
+.story-milestone-star {
+  color: var(--mint-dark);
+  font-size: 1.1rem;
+}
+
+.north-star-note {
+  margin: 0.9rem 0 0;
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+/* Pre-input honest status note in Waitlist */
+.waitlist-status-note {
+  display: inline-block;
+  margin: 0 auto 1.25rem;
+  max-width: 580px;
+  padding: 0.5rem 0.95rem;
+  border-radius: var(--radius-sm);
+  background: rgba(23, 23, 28, 0.22);
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #fff;
+  line-height: 1.5;
+}
+
+@media (max-width: 920px) {
+  .story-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 680px) {
+  .nuance-row {
+    grid-template-columns: 40px 1fr;
+  }
+  .nuance-en {
+    grid-column: 2 / -1;
+    white-space: normal;
+  }
 }
 
 /* S6: FAQ Accordion (Modern <details> pattern) */
