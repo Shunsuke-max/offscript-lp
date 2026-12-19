@@ -2216,7 +2216,7 @@ a {
 }
 
 .note-body {
-  margin: 0 0 1.15rem;
+  margin: 0 0 1.25rem;
   font-size: 0.98rem;
   line-height: 1.9;
   color: var(--ink-muted);
@@ -2224,6 +2224,105 @@ a {
 
 .note-body strong {
   color: var(--ink);
+}
+
+.roadmap-strip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.7rem;
+  margin-bottom: 1.3rem;
+}
+
+.roadmap-col {
+  padding: 0.85rem 0.95rem;
+  border-radius: 16px;
+  border: 1.5px solid rgba(23, 23, 28, 0.14);
+  background: var(--surface);
+}
+
+.roadmap-col.is-now {
+  border-color: var(--ink);
+  background: var(--yellow-soft);
+}
+
+.roadmap-tag {
+  display: inline-block;
+  padding: 0.12rem 0.55rem;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid var(--ink);
+  background: var(--bg-soft);
+  font-family: var(--font-display);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 0.45rem;
+}
+
+.roadmap-col.is-now .roadmap-tag {
+  background: var(--lime);
+}
+
+.roadmap-col p {
+  margin: 0;
+  font-size: 0.84rem;
+  font-weight: 700;
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+@media (max-width: 680px) {
+  .roadmap-strip {
+    grid-template-columns: 1fr;
+  }
+}
+
+.auth-scope-note {
+  margin: 0.55rem 0 0;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.privacy-details {
+  margin: 0.85rem auto 0;
+  max-width: 540px;
+  text-align: center;
+}
+
+.privacy-details summary {
+  display: inline-block;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.92);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+  list-style: none;
+}
+
+.privacy-details summary::-webkit-details-marker {
+  display: none;
+}
+
+.privacy-body {
+  margin-top: 0.65rem;
+  padding: 0.9rem 1.05rem;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--ink);
+  background: var(--surface);
+  color: var(--ink);
+  text-align: left;
+  font-size: 0.82rem;
+  line-height: 1.65;
+}
+
+.privacy-body p {
+  margin: 0;
+}
+
+.privacy-body p + p {
+  margin-top: 0.4rem;
 }
 
 .note-link {

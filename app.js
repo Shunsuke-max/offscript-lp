@@ -1249,7 +1249,7 @@
   const waitlistStatusNote = document.getElementById('waitlist-status-note');
   if (waitlistStatusNote) {
     waitlistStatusNote.textContent = isLiveWaitlist
-      ? 'ただいま準備中です。ご登録のメールアドレスは先行案内のご連絡にのみ使い、大切に保管します。'
+      ? '公開日に、そのままブラウザで使える招待リンクをお送りします。'
       : '現在はテスト表示のため、入力内容は送信・保存されません。';
   }
 
