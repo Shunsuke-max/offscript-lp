@@ -497,6 +497,7 @@
 
   toneBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
+      stopCurrentAudio();
       currentTone = btn.dataset.tone;
       renderRephrase();
     });
@@ -539,51 +540,144 @@
   });
 
   /* -----------------------------
-   * 6. Web Speech API Playback
+   * 6. Natural Audio Playback (Pre-generated Neural MP3 + Web Speech Fallback)
    * ----------------------------- */
+  const audioCache = new Map();
+  let activeAudio = null;
+
   const showSpeechNotice = (msg) => {
     if (!speechNotice) return;
     speechNotice.textContent = msg;
     speechNotice.hidden = false;
   };
 
+  function clearSpeakingState() {
+    document.querySelectorAll('.speak-btn.is-speaking').forEach((other) => {
+      other.classList.remove('is-speaking');
+    });
+  }
+
+  function stopCurrentAudio() {
+    if (activeAudio) {
+      activeAudio.pause();
+      activeAudio.currentTime = 0;
+      activeAudio = null;
+    }
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.cancel();
+    }
+    clearSpeakingState();
+  }
+
   function hideSpeechNotice() {
+    stopCurrentAudio();
     if (!speechNotice) return;
     speechNotice.hidden = true;
     speechNotice.textContent = '';
   }
 
+  const getClipPath = (targetId) => {
+    if (targetId === 'ai-opening') {
+      return `audio/${currentScenarioId}-opening.mp3`;
+    }
+    if (targetId === 'rephrase-en') {
+      return `audio/${currentScenarioId}-${currentTone}.mp3`;
+    }
+    return null;
+  };
+
+  const pickBestVoice = (voices) => {
+    const preferredPatterns = [
+      /natural/i,
+      /neural/i,
+      /aria|ava|andrew|brian|emma/i,
+      /samantha|alex|daniel/i,
+      /google us english/i,
+    ];
+    const enUS = voices.filter((v) => v.lang.startsWith('en-US'));
+    for (const pattern of preferredPatterns) {
+      const match = enUS.find((v) => pattern.test(v.name));
+      if (match) return match;
+    }
+    return enUS[0] || voices.find((v) => v.lang.startsWith('en')) || null;
+  };
+
+  const playSpeechFallback = (text, btn) => {
+    if (!('speechSynthesis' in window)) {
+      showSpeechNotice('音声を再生できませんでした。声に出して読んでみてください！');
+      return;
+    }
+    try {
+      window.speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = 'en-US';
+      utterance.rate = 0.96;
+      const bestVoice = pickBestVoice(window.speechSynthesis.getVoices());
+      if (bestVoice) utterance.voice = bestVoice;
+      btn.classList.add('is-speaking');
+      utterance.addEventListener('end', () => btn.classList.remove('is-speaking'), { once: true });
+      utterance.addEventListener('error', () => btn.classList.remove('is-speaking'), { once: true });
+      window.speechSynthesis.speak(utterance);
+      if (speechNotice) {
+        speechNotice.hidden = true;
+        speechNotice.textContent = '';
+      }
+    } catch {
+      btn.classList.remove('is-speaking');
+      showSpeechNotice('音声を再生できませんでした。端末のサウンド設定を確認してください。');
+    }
+  };
+
   document.querySelectorAll('.speak-btn').forEach((btn) => {
-    btn.addEventListener('click', () => {
+    btn.addEventListener('click', async () => {
       const targetId = btn.dataset.speakTarget;
       const targetEl = document.getElementById(targetId);
       const text = targetEl?.textContent?.trim();
       if (!text) return;
 
-      if (!('speechSynthesis' in window)) {
-        showSpeechNotice('お使いのブラウザは音声読み上げに非対応です。声に出して読んでみてください！');
+      // Toggle off if the same button is already playing
+      const wasSpeaking = btn.classList.contains('is-speaking');
+      stopCurrentAudio();
+      if (wasSpeaking) return;
+
+      if (speechNotice) {
+        speechNotice.hidden = true;
+        speechNotice.textContent = '';
+      }
+
+      const clipPath = getClipPath(targetId);
+      if (!clipPath) {
+        playSpeechFallback(text, btn);
         return;
       }
 
-      try {
-        window.speechSynthesis.cancel();
-        document.querySelectorAll('.speak-btn.is-speaking').forEach((other) => {
-          other.classList.remove('is-speaking');
-        });
-        const utterance = new SpeechSynthesisUtterance(text);
-        utterance.lang = 'en-US';
-        utterance.rate = 0.96;
-        const voices = window.speechSynthesis.getVoices();
-        const preferred = voices.find((v) => v.lang.startsWith('en-US'));
-        if (preferred) utterance.voice = preferred;
-        btn.classList.add('is-speaking');
-        utterance.addEventListener('end', () => btn.classList.remove('is-speaking'), { once: true });
-        utterance.addEventListener('error', () => btn.classList.remove('is-speaking'), { once: true });
-        window.speechSynthesis.speak(utterance);
-        hideSpeechNotice();
-      } catch {
+      let audio = audioCache.get(clipPath);
+      if (!audio) {
+        audio = new Audio(clipPath);
+        audio.preload = 'auto';
+        audioCache.set(clipPath, audio);
+      }
+
+      audio.currentTime = 0;
+      activeAudio = audio;
+      btn.classList.add('is-speaking');
+
+      audio.onended = () => {
+        if (activeAudio === audio) activeAudio = null;
         btn.classList.remove('is-speaking');
-        showSpeechNotice('音声を再生できませんでした。端末のサウンド設定を確認してください。');
+      };
+      audio.onerror = () => {
+        if (activeAudio === audio) activeAudio = null;
+        btn.classList.remove('is-speaking');
+        playSpeechFallback(text, btn);
+      };
+
+      try {
+        await audio.play();
+      } catch {
+        if (activeAudio === audio) activeAudio = null;
+        btn.classList.remove('is-speaking');
+        playSpeechFallback(text, btn);
       }
     });
   });
