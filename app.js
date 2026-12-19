@@ -26,26 +26,36 @@
       FIREBASE_CONFIG.appId.trim()
   );
 
-  let firestoreClientPromise = null;
+  let firebaseClientsPromise = null;
 
-  const getFirestoreClient = async () => {
-    if (!firestoreClientPromise) {
-      firestoreClientPromise = (async () => {
-        const [{ initializeApp }, firestoreMod] = await Promise.all([
+  const getFirebaseClients = async () => {
+    if (!firebaseClientsPromise) {
+      firebaseClientsPromise = (async () => {
+        const [{ initializeApp }, firestoreMod, authMod] = await Promise.all([
           import(`https://www.gstatic.com/firebasejs/${FIREBASE_SDK_VERSION}/firebase-app.js`),
           import(`https://www.gstatic.com/firebasejs/${FIREBASE_SDK_VERSION}/firebase-firestore.js`),
+          import(`https://www.gstatic.com/firebasejs/${FIREBASE_SDK_VERSION}/firebase-auth.js`),
         ]);
         const app = initializeApp(FIREBASE_CONFIG);
         const db = firestoreMod.getFirestore(app, FIRESTORE_DATABASE_ID);
+        const auth = authMod.getAuth(app);
         return {
           db,
+          auth,
           collection: firestoreMod.collection,
+          doc: firestoreMod.doc,
+          getDoc: firestoreMod.getDoc,
+          setDoc: firestoreMod.setDoc,
+          updateDoc: firestoreMod.updateDoc,
           addDoc: firestoreMod.addDoc,
           serverTimestamp: firestoreMod.serverTimestamp,
+          GoogleAuthProvider: authMod.GoogleAuthProvider,
+          signInWithPopup: authMod.signInWithPopup,
+          signOut: authMod.signOut,
         };
       })();
     }
-    return firestoreClientPromise;
+    return firebaseClientsPromise;
   };
 
   /* -----------------------------
@@ -510,6 +520,9 @@
   /* -----------------------------
    * 7. Waitlist Form Validation (Modern :user-invalid + ARIA sync)
    * ----------------------------- */
+  const waitlistAuthWrap = document.getElementById('waitlist-auth-wrap');
+  const googleWaitlistBtn = document.getElementById('google-waitlist-btn');
+  const googleWaitlistLabel = document.getElementById('google-waitlist-label');
   const waitlistForm = document.getElementById('waitlist-form');
   const waitlistEmail = document.getElementById('waitlist-email');
   const waitlistSuccess = document.getElementById('waitlist-success');
@@ -619,12 +632,14 @@
     registeredEmailEl.textContent = email;
     if (waitlistMockNote) waitlistMockNote.hidden = isLiveWaitlist;
     if (waitlistNetworkError) waitlistNetworkError.hidden = true;
+    if (waitlistAuthWrap) waitlistAuthWrap.hidden = true;
     waitlistForm.hidden = true;
     waitlistSuccess.hidden = false;
   };
 
   const showWaitlistForm = () => {
     if (!waitlistForm || !waitlistSuccess || !waitlistEmail) return;
+    if (waitlistAuthWrap) waitlistAuthWrap.hidden = false;
     waitlistForm.hidden = false;
     waitlistSuccess.hidden = true;
     if (waitlistNetworkError) waitlistNetworkError.hidden = true;
@@ -642,6 +657,90 @@
     waitlistNetworkError.textContent = msg;
     waitlistNetworkError.hidden = false;
   };
+
+  googleWaitlistBtn?.addEventListener('click', async () => {
+    if (waitlistNetworkError) waitlistNetworkError.hidden = true;
+    const originalLabel = googleWaitlistLabel?.textContent || 'Googleで1タップ登録';
+
+    if (googleWaitlistBtn) googleWaitlistBtn.disabled = true;
+    if (googleWaitlistLabel) googleWaitlistLabel.textContent = 'Googleに確認中…';
+
+    try {
+      const {
+        db,
+        auth,
+        doc,
+        getDoc,
+        setDoc,
+        updateDoc,
+        serverTimestamp,
+        GoogleAuthProvider,
+        signInWithPopup,
+      } = await getFirebaseClients();
+
+      const provider = new GoogleAuthProvider();
+      provider.setCustomParameters({ prompt: 'select_account' });
+      const result = await signInWithPopup(auth, provider);
+      const user = result.user;
+
+      if (!user?.email) {
+        showWaitlistNetworkError('Googleアカウントのメールアドレスを取得できませんでした。下のメール欄からご登録ください。');
+        return;
+      }
+
+      const demoCount = Math.min(3, Math.max(0, Math.trunc(completedSet.size)));
+      const entryRef = doc(db, 'waitlist', user.uid);
+      const existing = await getDoc(entryRef);
+
+      if (existing.exists()) {
+        const prevCount = typeof existing.data().demoCompletedCount === 'number'
+          ? existing.data().demoCompletedCount
+          : 0;
+        await updateDoc(entryRef, {
+          demoCompletedCount: Math.max(prevCount, demoCount),
+        });
+      } else {
+        await setDoc(entryRef, {
+          email: user.email,
+          uid: user.uid,
+          authMethod: 'google',
+          demoCompletedCount: demoCount,
+          source: 'offscript-lp',
+          createdAt: serverTimestamp(),
+        });
+      }
+
+      try {
+        localStorage.setItem(STORAGE_KEY_EMAIL, user.email);
+      } catch {
+        // ignore storage errors
+      }
+      showWaitlistSuccess(user.email);
+      burstConfetti(waitlistSuccess);
+    } catch (err) {
+      const code = err?.code || '';
+      if (code === 'auth/popup-closed-by-user' || code === 'auth/cancelled-popup-request') {
+        return;
+      }
+      if (code === 'auth/unauthorized-domain') {
+        showWaitlistNetworkError('このドメインはまだGoogleログイン用に承認されていません。下のメール欄からご登録ください。');
+        return;
+      }
+      if (code === 'auth/operation-not-allowed') {
+        showWaitlistNetworkError('Googleログインの設定を準備中です。下のメール欄からご登録ください。');
+        return;
+      }
+      if (code === 'auth/popup-blocked') {
+        showWaitlistNetworkError('ポップアップがブロックされました。ブラウザで許可するか、下のメール欄からご登録ください。');
+        return;
+      }
+      firebaseClientsPromise = null;
+      showWaitlistNetworkError('Googleでの登録に失敗しました。下のメール欄からご登録いただくか、もう一度お試しください。');
+    } finally {
+      if (googleWaitlistBtn) googleWaitlistBtn.disabled = false;
+      if (googleWaitlistLabel) googleWaitlistLabel.textContent = originalLabel;
+    }
+  });
 
   waitlistForm?.addEventListener('submit', async (e) => {
     e.preventDefault();
@@ -666,7 +765,7 @@
       }
 
       try {
-        const { db, collection, addDoc, serverTimestamp } = await getFirestoreClient();
+        const { db, collection, addDoc, serverTimestamp } = await getFirebaseClients();
         await addDoc(collection(db, 'waitlist'), {
           email: email.toLowerCase(),
           demoCompletedCount: Math.min(3, Math.max(0, Math.trunc(completedSet.size))),
@@ -674,7 +773,7 @@
           createdAt: serverTimestamp(),
         });
       } catch {
-        firestoreClientPromise = null;
+        firebaseClientsPromise = null;
         showWaitlistNetworkError('登録できませんでした。ネット接続やFirebase設定を確認してもう一度お試しください。');
         return;
       } finally {

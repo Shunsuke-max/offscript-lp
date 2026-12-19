@@ -1569,6 +1569,44 @@ a {
   color: rgba(255, 255, 255, 0.94);
 }
 
+.waitlist-auth-wrap {
+  max-width: 580px;
+  margin: 0 auto 1.15rem;
+}
+
+.waitlist-auth-wrap[hidden] {
+  display: none;
+}
+
+.btn-google {
+  width: 100%;
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: var(--shadow-sm);
+}
+
+.btn-google:hover {
+  background: var(--yellow-soft);
+}
+
+.auth-divider {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  margin-top: 1.15rem;
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.auth-divider::before,
+.auth-divider::after {
+  content: "";
+  flex: 1;
+  height: 1.5px;
+  background: rgba(255, 255, 255, 0.45);
+}
+
 .waitlist-form {
   max-width: 580px;
   margin-inline: auto;

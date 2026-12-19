@@ -8,29 +8,43 @@ service cloud.firestore {
     // ===============================================================
     //
     // Collection: waitlist
-    // Document ID: auto-generated via addDoc()
-    // Access: unauthenticated create-only dropbox (no read/update/delete)
-    // Fields:
+    // Access:
+    //   - list: denied (prevent scraping/enumerating subscriber emails)
+    //   - get: owner-only for authenticated Google users (entryId == request.auth.uid)
+    //   - create: two strict schemas (unauthenticated email form OR Google Sign-In)
+    //   - update: owner-only for existing Google entries, demoCompletedCount only
+    //   - delete: denied (managed via Firebase Console / Admin SDK)
+    //
+    // Schema 1 — Unauthenticated email-form submission (addDoc auto-ID):
     //   - email: string (required, trimmed, 5..254 chars, valid email format)
     //   - demoCompletedCount: int (required, integer only, 0..3 inclusive)
     //   - source: string (required, must equal 'offscript-lp')
     //   - createdAt: timestamp (required, must equal request.time / serverTimestamp())
     //
-    // ===============================================================
-    // Future Authenticated Collections (add when Firebase Auth launches)
-    // ===============================================================
+    // Schema 2 — Authenticated Google Sign-In submission (doc ID == request.auth.uid):
+    //   - email: string (required, trimmed, 5..254 chars, must match verified request.auth.token.email)
+    //   - uid: string (required, immutable, must equal request.auth.uid)
+    //   - authMethod: string (required, immutable, must equal 'google')
+    //   - demoCompletedCount: int (required, integer only, 0..3 inclusive; updatable by owner)
+    //   - source: string (required, immutable, must equal 'offscript-lp')
+    //   - createdAt: timestamp (required, immutable, must equal request.time on create)
     //
-    // Example paths to add below `/waitlist/{entryId}` once Auth is enabled:
-    //   - /users/{uid}                      (owner-only read/write, PII protected)
-    //   - /users/{uid}/graduationLogs/{id}  (owner-only CRUD with strict schema validator)
-    //
-    // Reuse `isAuthenticated()`, `isOwner(uid)`, and `areImmutableFieldsUnchanged()`
-    // alongside per-collection domain validators on both `create` and `update`.
+    // Note: Future owner-only collections such as /users/{uid}/graduationLogs/{id}
+    // can be added below `/waitlist/{entryId}` using `isOwner(uid)` and per-collection
+    // domain validators on both `create` and `update`.
     // ===============================================================
 
     // ===============================================================
     // Helper Functions
     // ===============================================================
+
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
 
     function hasRequiredFields(data, fields) {
       return data.keys().hasAll(fields);
@@ -48,59 +62,82 @@ service cloud.firestore {
         && email.matches('^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9-]+(\\.[a-zA-Z0-9-]+)*\\.[a-zA-Z]{2,}$');
     }
 
-    // Prepared for future authenticated collections (see section above)
-    function isAuthenticated() {
-      return request.auth != null;
-    }
-
-    function isOwner(userId) {
-      return isAuthenticated() && request.auth.uid == userId;
-    }
-
-    function uidUnchanged() {
-      return !('uid' in request.resource.data)
-        || request.resource.data.uid == request.auth.uid;
-    }
-
-    function uidNotModified() {
-      return !('uid' in request.resource.data)
-        || request.resource.data.uid == resource.data.uid;
-    }
-
-    function areImmutableFieldsUnchanged(fields) {
-      return !request.resource.data.diff(resource.data).affectedKeys().hasAny(fields);
+    function isValidDemoCompletedCount(count) {
+      return count is int
+        && count >= 0
+        && count <= 3;
     }
 
     // ===============================================================
     // Domain Validators
     // ===============================================================
 
-    function isValidWaitlistEntry(data) {
+    function isValidEmailWaitlistCreate(data) {
       let allowedFields = ['email', 'demoCompletedCount', 'source', 'createdAt'];
       return hasOnlyAllowedFields(data, allowedFields)
         && hasRequiredFields(data, allowedFields)
         && isValidEmail(data.email)
-        && data.demoCompletedCount is int
-        && data.demoCompletedCount >= 0
-        && data.demoCompletedCount <= 3
+        && isValidDemoCompletedCount(data.demoCompletedCount)
         && data.source is string
         && data.source == 'offscript-lp'
         && data.createdAt is timestamp
         && data.createdAt == request.time;
     }
 
+    function isValidGoogleWaitlistCreate(entryId, data) {
+      let allowedFields = ['email', 'uid', 'authMethod', 'demoCompletedCount', 'source', 'createdAt'];
+      return isOwner(entryId)
+        && ('email' in request.auth.token)
+        && request.auth.token.email is string
+        && ('email_verified' in request.auth.token)
+        && request.auth.token.email_verified == true
+        && hasOnlyAllowedFields(data, allowedFields)
+        && hasRequiredFields(data, allowedFields)
+        && isValidEmail(data.email)
+        && data.email == request.auth.token.email
+        && data.uid is string
+        && data.uid == request.auth.uid
+        && data.authMethod is string
+        && data.authMethod == 'google'
+        && isValidDemoCompletedCount(data.demoCompletedCount)
+        && data.source is string
+        && data.source == 'offscript-lp'
+        && data.createdAt is timestamp
+        && data.createdAt == request.time;
+    }
+
+    function isValidGoogleWaitlistUpdate(entryId, newData, oldData) {
+      let allowedFields = ['email', 'uid', 'authMethod', 'demoCompletedCount', 'source', 'createdAt'];
+      return isOwner(entryId)
+        && ('authMethod' in oldData)
+        && oldData.authMethod == 'google'
+        && hasOnlyAllowedFields(newData, allowedFields)
+        && hasRequiredFields(newData, allowedFields)
+        && newData.diff(oldData).affectedKeys().hasOnly(['demoCompletedCount'])
+        && isValidEmail(newData.email)
+        && newData.uid is string
+        && newData.uid == request.auth.uid
+        && newData.authMethod is string
+        && newData.authMethod == 'google'
+        && isValidDemoCompletedCount(newData.demoCompletedCount)
+        && newData.source is string
+        && newData.source == 'offscript-lp'
+        && newData.createdAt is timestamp
+        && newData.createdAt == oldData.createdAt;
+    }
+
     // ===============================================================
     // Collection Rules
     // ===============================================================
 
-    // Waitlist submissions from unauthenticated LP visitors (addDoc with auto-ID).
-    // - read (get/list): denied to prevent scraping or enumerating subscriber emails (PII).
-    // - update/delete: denied so visitors cannot alter or erase existing submissions;
-    //   management/export is restricted to Firebase Console or Admin SDK.
+    // Waitlist submissions: unauthenticated email form (addDoc auto-ID)
+    // and authenticated Google Sign-In 1-tap (doc ID == request.auth.uid).
     match /waitlist/{entryId} {
-      allow read: if false;
-      allow create: if isValidWaitlistEntry(request.resource.data);
-      allow update: if false;
+      allow list: if false;
+      allow get: if isOwner(entryId);
+      allow create: if isValidEmailWaitlistCreate(request.resource.data)
+        || isValidGoogleWaitlistCreate(entryId, request.resource.data);
+      allow update: if isValidGoogleWaitlistUpdate(entryId, request.resource.data, resource.data);
       allow delete: if false;
     }
 

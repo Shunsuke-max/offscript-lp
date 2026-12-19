@@ -3,5 +3,18 @@
     "rules": "firestore.rules",
     "indexes": "firestore.indexes.json",
     "location": "asia-northeast1"
+  },
+  "auth": {
+    "providers": {
+      "googleSignIn": {
+        "oAuthBrandDisplayName": "Offscript",
+        "supportEmail": "shunsuke7377@gmail.com",
+        "authorizedRedirectUris": [
+          "https://offscript-jp.firebaseapp.com/__/auth/handler",
+          "https://shunsuke-max.github.io/offscript-lp/",
+          "http://localhost:4173"
+        ]
+      }
+    }
   }
 }
