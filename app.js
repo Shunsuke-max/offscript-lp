@@ -142,7 +142,7 @@
       beforeEn: '“I am very tired today.”',
       beforeSub: 'ちゃんと通じる表現。別のニュアンスも選べるよ。',
       afterEn: '“I’m wiped today.”',
-      afterTip: '友達ならこれでOK。バタンキュー感もそのまま出るよ！',
+      afterTip: '「もう電池切れ…」の感じがそのまま出るよ。',
     },
     {
       vibe: 'VIBE: HONEST ✦',
@@ -166,7 +166,7 @@
       beforeEn: '“I cannot go because I am busy.”',
       beforeSub: 'はっきり伝えるにはOK。明るくまた今度にしたいときの一手。',
       afterEn: '“Rain check? I’m swamped.”',
-      afterTip: '「また今度にして！」が明るく伝わる魔法のひとこと。',
+      afterTip: '「また今度にしよ！」を軽く明るく伝える一言。',
     },
   ];
 
@@ -228,14 +228,14 @@
       id: 'tired',
       tabId: 'tab-tired',
       aiOpening: 'Long day? How are you holding up?',
-      aiOpeningJa: '今日長かったね。調子どう？',
+      aiOpeningJa: '今日、大変だった？ だいじょうぶ？',
       textbook: 'I am very tired today. I want to go home and sleep.',
       rephrases: {
         casual: {
           en: "I'm wiped. I just wanna crash.",
           logLabel: "I’m wiped",
-          ja: 'もうヘトヘト。帰ってバタンキューしたい。',
-          note: '元の表現もちゃんと通じるよ！友達との雑談でもっとヘトヘト感を出したいときは wiped や crash も使えるよ。',
+          ja: 'もうヘトヘト。帰ってそのまま倒れたい。',
+          note: 'いつもの表現でもちゃんと通じるよ。もっとヘトヘト感を出したいときは wiped や crash も使えるよ。',
           reply: 'Sam: Same here! Go get some rest.',
         },
         soft: {
@@ -266,7 +266,7 @@
         soft: {
           en: 'So true, honestly. It just feels nicer.',
           logLabel: 'So true, honestly.',
-          ja: 'ほんとにそうだよね。なんか気分いいし。',
+          ja: 'ほんとそれ。気持ちもラクだしね。',
           note: '相手の発言にゆるく共感するなら So true, honestly. がすごく自然！',
           reply: 'Sam: Yeah, total vibe upgrade.',
         },
@@ -285,14 +285,14 @@
           en: 'Hold on a sec—I lost my train of thought.',
           logLabel: 'Hold on a sec',
           ja: 'ちょっと待って、何言おうとしたか飛んだ！',
-          note: 'ど忘れしたときはそのまま言ってOK。lost my train of thought はネイティブが超よく使う定番！',
+          note: 'ど忘れしたときはそのまま言ってOK。lost my train of thought は会話で本当によく出てくる表現！',
           reply: 'Sam: Haha, happens to me all the time.',
         },
         soft: {
           en: 'Wait, my brain just blanked for a second.',
           logLabel: 'My brain just blanked',
           ja: '待って、一瞬だけ頭が真っ白になった。',
-          note: 'もう少し短くカジュアルに言うなら my brain just blanked も覚えやすくておすすめ！',
+          note: 'my brain just blanked なら、もっと短くパッと言えるよ。',
           reply: 'Sam: Take your time, I’m listening!',
         },
       },
@@ -342,7 +342,7 @@
           en: 'Maybe next time! Got a lot on my plate tonight.',
           logLabel: 'Maybe next time!',
           ja: 'また今度で！今夜ちょっとバタバタしてて。',
-          note: 'got a lot on my plate は「手がいっぱい」の定番。嫌味なくスマートに断れるよ。',
+          note: 'got a lot on my plate は「手がいっぱい」の定番。角を立てずにさらっと断れるよ。',
           reply: 'Sam: Totally get it. Catch you next time!',
         },
       },
@@ -475,7 +475,7 @@
     if (currentStep === 1) {
       stepIndicator.textContent = 'ステップ 1 / 3：まずはいつものひとことから';
     } else if (currentStep === 2) {
-      stepIndicator.textContent = 'ステップ 2 / 3：好きなトーンを選んで言い直そう';
+      stepIndicator.textContent = 'ステップ 2 / 3：好きなトーンを選んで試そう';
     } else {
       const chosen = scenario.rephrases[currentTone];
       userRetryEn.textContent = chosen.en;
@@ -550,14 +550,14 @@
           badge.textContent = 'あと1回！';
           badge.classList.add('badge-orange');
         } else {
-          badge.textContent = '言い換え中';
+          badge.textContent = '練習中';
           badge.classList.add('badge-purple');
         }
       }
 
       if (countLabel) {
         countLabel.textContent = isGraduated
-          ? `${count} / ${scenario.maxCount} 回 クリア・定着済み`
+          ? `${count} / ${scenario.maxCount} 回 自分の言葉になった`
           : `${count} / ${scenario.maxCount} 回 会話で試せた`;
       }
     });
@@ -1205,7 +1205,7 @@
         });
       } catch {
         firebaseClientsPromise = null;
-        showWaitlistNetworkError('登録できませんでした。ネット接続やFirebase設定を確認してもう一度お試しください。');
+        showWaitlistNetworkError('登録できませんでした。ネット接続を確認して、もう一度お試しください。');
         return;
       } finally {
         if (waitlistSubmitBtn) {
@@ -1249,7 +1249,7 @@
   const waitlistStatusNote = document.getElementById('waitlist-status-note');
   if (waitlistStatusNote) {
     waitlistStatusNote.textContent = isLiveWaitlist
-      ? '現在プロトタイプ開発中：ご登録内容は Firebase（東京）に安全に保存され、メールでのご案内は公開準備が整い次第お送りします。'
+      ? '現在開発中です。ご登録のアドレスは国内リージョン（東京）に安全に保存し、公開準備が整い次第ご案内をお送りします。'
       : '現在はモック動作のため、入力内容の送信や保存は行われません。';
   }
 
