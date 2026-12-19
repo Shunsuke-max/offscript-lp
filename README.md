@@ -36,8 +36,9 @@ offscript-lp/
 ## 次のステップ（ロードマップ）
 
 - [x] Firebase（Firestore）先行アクセス連携用のSDK組み込みと `firestore.rules` 設計
-- [ ] Firebase プロジェクト作成／選択・Firestore DB作成・ルールデプロイ
-- [ ] `app.js` の `FIREBASE_CONFIG` を設定して本番接続・疎通確認
+- [x] Firebase プロジェクト作成（`offscript-jp`）・Firestore DB作成（`asia-northeast1`）・ルールデプロイ
+- [x] `app.js` の `FIREBASE_CONFIG` を設定して本番接続
+- [ ] 公開ページからテスト登録して Firestore コンソールで保存確認
 - [ ] 実計測の導入（アクセス数・ミニデモ完了数）
 - [ ] モバイル実機での表示・読み上げ音声の微調整
 - [ ] アプリ本体（Auth・卒業ログ同期・AI会話MVP）の開発

@@ -11,12 +11,12 @@
    */
   const FIREBASE_SDK_VERSION = '13.5.1';
   const FIREBASE_CONFIG = {
-    apiKey: '',
-    authDomain: '',
-    projectId: '',
-    storageBucket: '',
-    messagingSenderId: '',
-    appId: '',
+    apiKey: 'AIzaSyDTXCf53-ikC8ciU2xUI3hx6kcKKUiAUfs',
+    authDomain: 'offscript-jp.firebaseapp.com',
+    projectId: 'offscript-jp',
+    storageBucket: 'offscript-jp.firebasestorage.app',
+    messagingSenderId: '987299948978',
+    appId: '1:987299948978:web:e2e3fcda644e9885b35cab',
   };
   const FIRESTORE_DATABASE_ID = '(default)';
 
