@@ -166,7 +166,7 @@
       beforeEn: '“I cannot go because I am busy.”',
       beforeSub: 'はっきり伝えるにはOK。明るくまた今度にしたいときの一手。',
       afterEn: '“Rain check? I’m swamped.”',
-      afterTip: '「また今度にしよ！」を軽く明るく伝える一言。',
+      afterTip: '「また今度にしよ！」を軽く明るく伝えるひとこと。',
     },
   ];
 
@@ -235,7 +235,7 @@
           en: "I'm wiped. I just wanna crash.",
           logLabel: "I’m wiped",
           ja: 'もうヘトヘト。帰ってそのまま倒れたい。',
-          note: 'いつもの表現でもちゃんと通じるよ。もっとヘトヘト感を出したいときは wiped や crash も使えるよ。',
+          note: 'いつもの表現でもちゃんと通じるよ。もっとヘトヘト感を出したいときは wiped（ヘトヘト）や crash（バタンと寝る）も使えるよ。',
           reply: 'Sam: Same here! Go get some rest.',
         },
         soft: {
@@ -285,14 +285,14 @@
           en: 'Hold on a sec—I lost my train of thought.',
           logLabel: 'Hold on a sec',
           ja: 'ちょっと待って、何言おうとしたか飛んだ！',
-          note: 'ど忘れしたときはそのまま言ってOK。lost my train of thought は会話で本当によく出てくる表現！',
+          note: '言葉が出ないときは、正直にそう言ってOK。lost my train of thought は会話で本当によく出てくる表現！',
           reply: 'Sam: Haha, happens to me all the time.',
         },
         soft: {
           en: 'Wait, my brain just blanked for a second.',
           logLabel: 'My brain just blanked',
           ja: '待って、一瞬だけ頭が真っ白になった。',
-          note: 'my brain just blanked なら、もっと短くパッと言えるよ。',
+          note: 'my brain just blanked なら、もっと直感的にパッと言えるよ。',
           reply: 'Sam: Take your time, I’m listening!',
         },
       },
@@ -328,13 +328,13 @@
       id: 'decline',
       tabId: 'tab-decline',
       aiOpening: "Hey, we're heading out for ramen tonight. You in?",
-      aiOpeningJa: '今夜ラーメン行くんだけど、来る？',
+      aiOpeningJa: '今夜ラーメン行くけど、来る？',
       textbook: 'I am sorry, I cannot go today because I am busy.',
       rephrases: {
         casual: {
           en: "Rain check? I'm swamped tonight.",
           logLabel: 'Rain check?',
-          ja: 'また今度にして！今夜パンパンなんだ。',
+          ja: 'また今度にして！今夜、予定パンパンなんだ。',
           note: 'はっきり伝えたいときは I cannot go. でOK。「本当は行きたいけど今回はムリ」と軽く伝えるなら Rain check? も選べるよ。',
           reply: 'Sam: No worries! Next week for sure.',
         },
@@ -342,7 +342,7 @@
           en: 'Maybe next time! Got a lot on my plate tonight.',
           logLabel: 'Maybe next time!',
           ja: 'また今度で！今夜ちょっとバタバタしてて。',
-          note: 'got a lot on my plate は「手がいっぱい」の定番。角を立てずにさらっと断れるよ。',
+          note: 'got a lot on my plate は「やることが山積み」の定番。角を立てずにさらっと断れるよ。',
           reply: 'Sam: Totally get it. Catch you next time!',
         },
       },
@@ -487,10 +487,10 @@
     const idx = scenarioOrder.indexOf(currentScenarioId);
     const allDone = completedSet.size === scenarioOrder.length;
     nextScenarioBtn.textContent = allDone
-      ? '別の場面をもう一度みる →'
+      ? '別の場面をもう一度見る →'
       : idx === scenarioOrder.length - 1
-        ? '最初の場面へもどる →'
-        : '次の場面をためす →';
+        ? '最初の場面へ戻る →'
+        : '次の場面を試す →';
 
     completedCountEl.textContent = String(completedSet.size);
     hideSpeechNotice();
@@ -1249,7 +1249,7 @@
   const waitlistStatusNote = document.getElementById('waitlist-status-note');
   if (waitlistStatusNote) {
     waitlistStatusNote.textContent = isLiveWaitlist
-      ? '現在開発中です。ご登録のアドレスは国内リージョン（東京）に安全に保存し、公開準備が整い次第ご案内をお送りします。'
+      ? '現在開発中です。ご登録のメールアドレスは国内サーバー（東京）に安全に保存し、公開準備が整い次第ご案内をお送りします。'
       : '現在はモック動作のため、入力内容の送信や保存は行われません。';
   }
 
