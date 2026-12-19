@@ -35,7 +35,19 @@ offscript-lp/
 
 ## 次のステップ（ロードマップ）
 
-- [ ] 実計測の導入（アクセス数・ミニデモ完了数・先行アクセスクリック数）
-- [ ] 先行アクセスフォームのバックエンド接続（Formspree / Googleフォーム / Firebase など）
+- [x] Googleフォーム → スプレッドシート連携用の設定枠を実装（`WAITLIST_CONFIG`）
+- [ ] Googleフォームを作成し、`app.js` の `WAITLIST_CONFIG` に送信URL・`entry` IDを設定して本番化
+- [ ] 実計測の導入（アクセス数・ミニデモ完了数）
 - [ ] モバイル実機での表示・読み上げ音声の微調整
 - [ ] アプリ本体（MVP）の設計・開発
+
+## Googleフォーム → スプレッドシート連携手順
+
+1. Googleフォームを作成し、次の質問を追加する
+   - `メールアドレス`（記述式・必須）
+   - `ミニデモ体験数`（記述式・任意 ※何シナリオ試したか記録したい場合）
+2. フォーム右上の **「⋮」→「事前入力したリンクを取得」** で仮の値を入力してリンクを作成し、URLから次を取得する
+   - 送信URL：`https://docs.google.com/forms/d/e/<FORM_ID>/formResponse`
+   - 質問ID：`entry.xxxxxxxxx`
+3. フォームの **「回答」タブ →「スプレッドシートにリンク」** で集計シートを作成する
+4. [app.js](app.js) 冒頭の `WAITLIST_CONFIG` にURLと `entry` IDを設定して `main` に push する

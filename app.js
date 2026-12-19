@@ -4,6 +4,21 @@
   const STORAGE_KEY_DEMO = 'offscript_lp_demo_completed_v1';
   const STORAGE_KEY_EMAIL = 'offscript_lp_waitlist_email_v1';
 
+  /*
+   * Googleフォーム → スプレッドシート連携設定
+   * formActionUrl と emailEntryId を設定すると本番送信に切り替わります。
+   * 未設定（空文字）のあいだはローカルのモック動作になります。
+   */
+  const WAITLIST_CONFIG = {
+    formActionUrl: '',     // 例: 'https://docs.google.com/forms/d/e/1FAIpQL.../formResponse'
+    emailEntryId: '',      // 例: 'entry.123456789'
+    demoCountEntryId: '',  // 任意: ミニデモ体験数（0〜3）も記録する場合 例: 'entry.987654321'
+  };
+
+  const isLiveWaitlist = Boolean(
+    WAITLIST_CONFIG.formActionUrl.trim() && WAITLIST_CONFIG.emailEntryId.trim()
+  );
+
   /* -----------------------------
    * 1. Hero Card Swap
    * ----------------------------- */
@@ -469,8 +484,11 @@
   const waitlistForm = document.getElementById('waitlist-form');
   const waitlistEmail = document.getElementById('waitlist-email');
   const waitlistSuccess = document.getElementById('waitlist-success');
+  const waitlistMockNote = document.getElementById('waitlist-mock-note');
   const registeredEmailEl = document.getElementById('registered-email');
   const resetWaitlistBtn = document.getElementById('reset-waitlist-btn');
+  const waitlistNetworkError = document.getElementById('waitlist-network-error');
+  const waitlistSubmitBtn = waitlistForm?.querySelector('.submit-btn');
   const announcer = document.getElementById('a11y-announcer');
 
   let announceTimer;
@@ -570,6 +588,8 @@
   const showWaitlistSuccess = (email) => {
     if (!waitlistForm || !waitlistSuccess || !registeredEmailEl) return;
     registeredEmailEl.textContent = email;
+    if (waitlistMockNote) waitlistMockNote.hidden = isLiveWaitlist;
+    if (waitlistNetworkError) waitlistNetworkError.hidden = true;
     waitlistForm.hidden = true;
     waitlistSuccess.hidden = false;
   };
@@ -578,6 +598,7 @@
     if (!waitlistForm || !waitlistSuccess || !waitlistEmail) return;
     waitlistForm.hidden = false;
     waitlistSuccess.hidden = true;
+    if (waitlistNetworkError) waitlistNetworkError.hidden = true;
     waitlistForm.reset();
     waitlistEmail.classList.remove('user-invalid-fallback', 'user-valid-fallback');
     waitlistEmail.setAttribute('aria-invalid', 'false');
@@ -587,7 +608,13 @@
     flagged.delete(waitlistEmail);
   };
 
-  waitlistForm?.addEventListener('submit', (e) => {
+  const showWaitlistNetworkError = (msg) => {
+    if (!waitlistNetworkError) return;
+    waitlistNetworkError.textContent = msg;
+    waitlistNetworkError.hidden = false;
+  };
+
+  waitlistForm?.addEventListener('submit', async (e) => {
     e.preventDefault();
     if (!waitlistEmail) return;
 
@@ -600,6 +627,39 @@
     }
 
     const email = waitlistEmail.value.trim();
+    if (waitlistNetworkError) waitlistNetworkError.hidden = true;
+
+    if (isLiveWaitlist) {
+      const originalLabel = waitlistSubmitBtn?.textContent || '先行アクセスに登録する';
+      if (waitlistSubmitBtn) {
+        waitlistSubmitBtn.disabled = true;
+        waitlistSubmitBtn.textContent = '登録中…';
+      }
+
+      try {
+        const formData = new FormData();
+        formData.append(WAITLIST_CONFIG.emailEntryId.trim(), email);
+        if (WAITLIST_CONFIG.demoCountEntryId.trim()) {
+          formData.append(WAITLIST_CONFIG.demoCountEntryId.trim(), String(completedSet.size));
+        }
+
+        // Google Forms は CORS ヘッダーを返さないため mode: 'no-cors' で送信する
+        await fetch(WAITLIST_CONFIG.formActionUrl.trim(), {
+          method: 'POST',
+          mode: 'no-cors',
+          body: formData,
+        });
+      } catch {
+        showWaitlistNetworkError('通信エラーで登録できませんでした。ネット接続を確認してもう一度お試しください。');
+        return;
+      } finally {
+        if (waitlistSubmitBtn) {
+          waitlistSubmitBtn.disabled = false;
+          waitlistSubmitBtn.textContent = originalLabel;
+        }
+      }
+    }
+
     try {
       localStorage.setItem(STORAGE_KEY_EMAIL, email);
     } catch {

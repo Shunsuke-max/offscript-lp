@@ -1691,6 +1691,20 @@ a {
   margin-left: auto;
 }
 
+.btn:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+.waitlist-card .speech-notice {
+  max-width: 560px;
+  margin: 0.9rem auto 0;
+  color: var(--error);
+  background: var(--surface);
+  border: var(--border);
+  text-align: left;
+}
+
 .waitlist-safe {
   margin: 1rem 0 0;
   font-size: 0.84rem;

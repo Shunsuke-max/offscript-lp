@@ -547,10 +547,11 @@
             <span class="success-icon" aria-hidden="true">✓</span>
             <div>
               <strong>登録できました！</strong>
-              <p><span id="registered-email"></span> 宛てに、公開準備が整い次第ご案内をお送りします。（現在はモック動作のため送信は行われません）</p>
+              <p id="waitlist-success-detail"><span id="registered-email"></span> 宛てに、公開準備が整い次第ご案内をお送りします。<span id="waitlist-mock-note" hidden>（現在はモック動作のため送信は行われません）</span></p>
             </div>
             <button type="button" class="link-reset" id="reset-waitlist-btn">別のアドレスで試す</button>
           </div>
+          <p class="speech-notice" id="waitlist-network-error" role="alert" hidden></p>
 
           <p class="waitlist-safe">無料・スパムなし・いつでも解除できます</p>
         </div>
