@@ -168,21 +168,32 @@
             <span class="pain-badge badge-yellow">01</span>
             <h3>ちょっと距離が遠く聞こえる</h3>
             <p class="pain-quote" lang="en">“I agree with your opinion.”</p>
-            <p class="pain-desc">カフェの雑談なのに、どこか会議っぽい空気に。正しいけど、少しだけ壁ができる。</p>
+            <div class="pain-meter" aria-hidden="true">
+              <span>会議</span>
+              <span class="meter-track"><span class="meter-dot" style="--pos: 18%"></span></span>
+              <span>カフェ</span>
+            </div>
           </article>
 
           <article class="pain-card">
             <span class="pain-badge badge-coral">02</span>
             <h3>つい日本語から訳してしまう</h3>
-            <p class="pain-quote">「えっと、えーと…」</p>
-            <p class="pain-desc">日本語を組み立てて英訳しているうちに、会話がもう次の話題へ進んでしまう。</p>
+            <div class="pain-flow" aria-hidden="true">
+              <span class="flow-chip">日本語</span>
+              <span class="flow-arrow">→</span>
+              <span class="flow-chip flow-chip-wait">考え中…</span>
+              <span class="flow-arrow">→</span>
+              <span class="flow-chip flow-chip-en" lang="en">EN</span>
+            </div>
           </article>
 
           <article class="pain-card tilt-right">
             <span class="pain-badge badge-mint">03</span>
             <h3>同じ言い回しばかり使ってしまう</h3>
-            <p class="pain-quote">“No problem, I understand!”</p>
-            <p class="pain-desc">会話はちゃんと成立するから、別の言い方を試すきっかけがないまま固定されがち。</p>
+            <div class="pain-repeats" aria-hidden="true">
+              <span class="repeat-chip" lang="en">“No problem!” <b>×12</b></span>
+              <span class="repeat-chip repeat-chip-muted" lang="en">“I understand.” <b>×9</b></span>
+            </div>
           </article>
         </div>
 
@@ -203,7 +214,7 @@
               <span class="eyebrow eyebrow-mint">採点じゃなくて、引き出しを増やす</span>
               <h3 id="nuance-title">たとえば「今日疲れた」だけでも、5つの温度がある。</h3>
             </div>
-            <p>いつもの英語を否定する必要はありません。<br>タップすると、<strong>声の温度差</strong>まで聴けます。</p>
+            <p>タップすると、<strong>声の温度差</strong>まで聴けます。</p>
           </div>
 
           <div class="nuance-list" role="group" aria-label="疲れ具合のニュアンスを選択して音声を再生">
@@ -529,53 +540,13 @@
       </div>
     </section>
 
-    <!-- S4: How it works -->
-    <section class="section how-section" aria-labelledby="how-title">
-      <div class="container">
-        <div class="section-head center">
-          <span class="eyebrow eyebrow-cobalt">How it works.</span>
-          <h2 id="how-title" class="section-title">3分、それだけ。</h2>
-        </div>
-
-        <ol class="steps-grid">
-          <li class="step-card">
-            <div class="step-num bg-yellow">1</div>
-            <h3>とりあえず話す</h3>
-            <p>中学英語のままでOK。止まらずに言いたいことを出してみる。</p>
-            <div class="step-mini-ui" aria-hidden="true">
-              <span class="mini-pill">“Wait a moment!”</span>
-            </div>
-          </li>
-          <li class="step-card">
-            <div class="step-num bg-coral">2</div>
-            <h3>別のノリが届く</h3>
-            <p>会話を止めずに「こういう言い方もあるよ」と友達感覚でヒントが届く。</p>
-            <div class="step-mini-ui" aria-hidden="true">
-              <span class="mini-pill mini-pill-coral">Hold on a sec もあるよ！</span>
-            </div>
-          </li>
-          <li class="step-card">
-            <div class="step-num bg-mint">3</div>
-            <h3>声に出して自分のものに</h3>
-            <p>声に出して試したら完了。気づいたら、気分で選べる表現が1つ増えている。</p>
-            <div class="step-mini-ui" aria-hidden="true">
-              <span class="mini-pill mini-pill-mint">✓ こなれログ +1</span>
-            </div>
-          </li>
-        </ol>
-      </div>
-    </section>
-
     <!-- S5: Key Differentiator — Konare Log & Day 1 -> Day 14 Story -->
     <section class="section log-section" id="graduation-log" aria-labelledby="log-title">
       <div class="container">
         <div class="section-head center">
           <span class="eyebrow eyebrow-cobalt">Day 01 — 14</span>
           <h2 id="log-title" class="section-title">14日前の表現が、<br>今日はヒントなしで口から出る。</h2>
-          <p class="section-desc">
-            目指したいのは、<strong>「日本語で話しているときと同じくらい、英語でも自分らしくいられる」</strong>こと。<br>
-            過去の自分と今の自分を並べて、言葉が自分のものになる瞬間を振り返れます。
-          </p>
+          <p class="section-desc">日本語と同じくらい、英語でも自分らしく。</p>
         </div>
 
         <!-- Day 1 -> Day 3 -> Day 14 Story Timeline -->
@@ -647,13 +618,9 @@
         <div class="log-grid">
         <div class="log-copy">
           <span class="eyebrow eyebrow-mint">マイ・こなれログ</span>
-          <h3 class="section-title log-subtitle">選んだニュアンスが、<br>そのまま成長の記録になる。</h3>
+          <h3 class="section-title log-subtitle">選んだ表現が、<br>そのまま記録になる。</h3>
           <p class="log-lead">
-            普通のAIチャットは、その場で提案して終わり。<br>
-            Offscriptは、あなたが<strong>実際に選んだ言い回し</strong>を記録し、別の会話で自然に使えたら「こなれた！」に変わります。
-          </p>
-          <p class="north-star-note">
-            ✦ 「今、自分の引き出しがどれくらい増えたか」が見えるから、続けるのが楽しくなる。
+            別の会話で自然に使えたら、「こなれた！」に変わります。
           </p>
 
           <div class="log-stats" aria-live="polite">
@@ -783,7 +750,7 @@
         </div>
 
         <div class="accordion">
-          <details open>
+          <details>
             <summary>普通のChatGPTの音声会話と何が違うの？</summary>
             <div class="accordion-body">
               <p>会話して終わりではなく、「いつもの口グセ」と「気に入った新しい言い回し」を自動で記録して、実際に自分のものになるまで振り返れる点です。毎回「自然な英語にして」とお願いする手間もいりません。</p>
@@ -881,11 +848,9 @@
           <span class="pill-badge pill-white">Beta / 先行メンバー募集中</span>
           <h2 id="waitlist-title" class="waitlist-title">英語でも、もっと<br>自分らしく話してみない？</h2>
           <p class="waitlist-desc">
-            <span class="waitlist-en" lang="en">Go off script.</span> 公開前にいち早く試せる方へ、<br>準備でき次第ご案内します。
+            <span class="waitlist-en" lang="en">Go off script.</span> 公開日に、ブラウザですぐ使える招待リンクをお送りします。
           </p>
-          <p class="waitlist-status-note" id="waitlist-status-note">
-            公開日に、そのままブラウザで使える招待リンクをお送りします。
-          </p>
+          <p class="waitlist-status-note" id="waitlist-status-note" hidden></p>
 
           <div class="waitlist-auth-wrap" id="waitlist-auth-wrap">
             <button type="button" class="btn btn-google btn-lg" id="google-waitlist-btn">
@@ -897,7 +862,7 @@
               </svg>
               <span id="google-waitlist-label">Googleで1タップ登録</span>
             </button>
-            <p class="auth-scope-note">受け取るのはメールアドレスのみです。他の情報は読み取りません。</p>
+            <p class="auth-scope-note">受け取るのはメールアドレスのみ。</p>
             <div class="auth-divider" aria-hidden="true">
               <span>またはメールで登録</span>
             </div>

@@ -1248,9 +1248,12 @@
 
   const waitlistStatusNote = document.getElementById('waitlist-status-note');
   if (waitlistStatusNote) {
-    waitlistStatusNote.textContent = isLiveWaitlist
-      ? '公開日に、そのままブラウザで使える招待リンクをお送りします。'
-      : '現在はテスト表示のため、入力内容は送信・保存されません。';
+    if (!isLiveWaitlist) {
+      waitlistStatusNote.textContent = '現在はテスト表示のため、入力内容は送信・保存されません。';
+      waitlistStatusNote.hidden = false;
+    } else {
+      waitlistStatusNote.hidden = true;
+    }
   }
 
   // Initial render
