@@ -409,10 +409,10 @@
       if (badge) {
         badge.classList.remove('badge-mint', 'badge-orange', 'badge-purple');
         if (isGraduated) {
-          badge.textContent = '✓ 卒業！';
+          badge.textContent = '✓ こなれた！';
           badge.classList.add('badge-mint');
         } else if (count === 2) {
-          badge.textContent = '卒業まであと1回';
+          badge.textContent = 'あと1回！';
           badge.classList.add('badge-orange');
         } else {
           badge.textContent = '言い換え中';
