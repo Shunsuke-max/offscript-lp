@@ -617,6 +617,47 @@ a {
   display: none;
 }
 
+/* Phrase Sticker Ribbon */
+.phrase-ribbon {
+  background: var(--ink);
+  color: #fff;
+  padding: 0.9rem 0;
+  border-top: 2px solid var(--ink);
+  overflow: hidden;
+}
+
+.ribbon-track {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.6rem 1.25rem;
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.ribbon-item {
+  white-space: nowrap;
+}
+
+.ribbon-from {
+  color: rgba(255, 255, 255, 0.58);
+  text-decoration: line-through;
+  text-decoration-color: var(--coral);
+  text-decoration-thickness: 2px;
+}
+
+.ribbon-item strong {
+  color: var(--yellow);
+  font-weight: 800;
+}
+
+.ribbon-sep {
+  color: var(--mint);
+  font-size: 0.85rem;
+}
+
 /* S2: Pains */
 .pains {
   background: var(--bg-soft);
@@ -714,8 +755,9 @@ a {
 }
 
 /* S3: Interactive Mini-Demo */
+/* Demo shell slightly wider for 5 comfortable tabs */
 .demo-shell {
-  max-width: 780px;
+  max-width: 860px;
   margin-inline: auto;
   background: var(--surface);
   border: var(--border);
@@ -730,6 +772,7 @@ a {
   background: var(--bg-soft);
   border-bottom: var(--border);
   overflow-x: auto;
+  scroll-snap-type: inline proximity;
   scrollbar-width: none;
 }
 .demo-tablist::-webkit-scrollbar {
@@ -739,6 +782,7 @@ a {
 .demo-tab {
   position: relative;
   flex: 1 0 auto;
+  scroll-snap-align: start;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -796,6 +840,35 @@ a {
   border-bottom: 1.5px solid rgba(23, 23, 28, 0.1);
   font-size: 0.86rem;
   font-weight: 700;
+}
+
+.demo-steps-group {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.step-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.step-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  border: 1.5px solid var(--ink);
+  background: var(--surface);
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.step-dot.is-active {
+  background: var(--coral);
+}
+
+.step-dot.is-done {
+  background: var(--mint);
 }
 
 .demo-steps-text {
@@ -919,6 +992,12 @@ a {
 
 .speak-btn-accent:hover {
   background: var(--coral-soft);
+}
+
+.speak-btn.is-speaking {
+  background: var(--yellow);
+  border-color: var(--ink);
+  color: var(--ink);
 }
 
 .bubble-en {

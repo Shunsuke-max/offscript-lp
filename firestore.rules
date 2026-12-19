@@ -17,7 +17,7 @@ service cloud.firestore {
     //
     // Schema 1 — Unauthenticated email-form submission (addDoc auto-ID):
     //   - email: string (required, trimmed, 5..254 chars, valid email format)
-    //   - demoCompletedCount: int (required, integer only, 0..3 inclusive)
+    //   - demoCompletedCount: int (required, integer only, 0..5 inclusive)
     //   - source: string (required, must equal 'offscript-lp')
     //   - createdAt: timestamp (required, must equal request.time / serverTimestamp())
     //
@@ -25,7 +25,7 @@ service cloud.firestore {
     //   - email: string (required, trimmed, 5..254 chars, must match verified request.auth.token.email)
     //   - uid: string (required, immutable, must equal request.auth.uid)
     //   - authMethod: string (required, immutable, must equal 'google')
-    //   - demoCompletedCount: int (required, integer only, 0..3 inclusive; updatable by owner)
+    //   - demoCompletedCount: int (required, integer only, 0..5 inclusive; updatable by owner)
     //   - source: string (required, immutable, must equal 'offscript-lp')
     //   - createdAt: timestamp (required, immutable, must equal request.time on create)
     //
@@ -65,7 +65,7 @@ service cloud.firestore {
     function isValidDemoCompletedCount(count) {
       return count is int
         && count >= 0
-        && count <= 3;
+        && count <= 5;
     }
 
     // ===============================================================

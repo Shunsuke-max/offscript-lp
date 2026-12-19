@@ -63,7 +63,7 @@
             </a>
             <a href="#waitlist" class="btn btn-outline btn-lg">先行アクセスに登録する</a>
           </div>
-          <p class="hero-note">マイクなし・ブラウザでそのまま体験できます</p>
+          <p class="hero-note">マイクなし・1分で体験 ／ Googleなら1タップ登録</p>
         </div>
 
         <!-- Hero Interactive Card Visual -->
@@ -105,6 +105,19 @@
         </div>
       </div>
     </section>
+
+    <!-- Sticker Comparison Ribbon -->
+    <div class="phrase-ribbon" aria-label="教科書表現と言い換えの例">
+      <div class="container ribbon-track">
+        <span class="ribbon-item"><span class="ribbon-from" lang="en">I am very tired</span> → <strong lang="en">I’m wiped</strong></span>
+        <span class="ribbon-sep" aria-hidden="true">✦</span>
+        <span class="ribbon-item"><span class="ribbon-from" lang="en">That is a good idea</span> → <strong lang="en">I’m down!</strong></span>
+        <span class="ribbon-sep" aria-hidden="true">✦</span>
+        <span class="ribbon-item"><span class="ribbon-from" lang="en">Wait a moment</span> → <strong lang="en">Hold on a sec</strong></span>
+        <span class="ribbon-sep" aria-hidden="true">✦</span>
+        <span class="ribbon-item"><span class="ribbon-from" lang="en">I cannot go today</span> → <strong lang="en">Rain check?</strong></span>
+      </div>
+    </div>
 
     <!-- S2: Pain Points -->
     <section class="section pains" aria-labelledby="pains-title">
@@ -190,14 +203,47 @@
               <span class="tab-label">言葉が飛んだ</span>
               <span class="tab-done" aria-label="体験済み" hidden>✓</span>
             </button>
+            <button
+              type="button"
+              role="tab"
+              id="tab-invite"
+              aria-selected="false"
+              tabindex="-1"
+              data-scenario="invite"
+              class="demo-tab"
+            >
+              <span class="tab-emoji" aria-hidden="true">☕</span>
+              <span class="tab-label">お誘いにノる</span>
+              <span class="tab-done" aria-label="体験済み" hidden>✓</span>
+            </button>
+            <button
+              type="button"
+              role="tab"
+              id="tab-decline"
+              aria-selected="false"
+              tabindex="-1"
+              data-scenario="decline"
+              class="demo-tab"
+            >
+              <span class="tab-emoji" aria-hidden="true">😅</span>
+              <span class="tab-label">軽く断る</span>
+              <span class="tab-done" aria-label="体験済み" hidden>✓</span>
+            </button>
           </div>
 
           <!-- Progress bar inside demo -->
           <div class="demo-progress-bar" aria-live="polite">
-            <div class="demo-steps-text" id="demo-step-indicator">ステップ 1 / 3：教科書英語で返してみよう</div>
+            <div class="demo-steps-group">
+              <div class="step-dots" aria-hidden="true">
+                <span class="step-dot is-active" id="step-dot-1"></span>
+                <span class="step-dot" id="step-dot-2"></span>
+                <span class="step-dot" id="step-dot-3"></span>
+              </div>
+              <div class="demo-steps-text" id="demo-step-indicator">ステップ 1 / 3：教科書英語で返してみよう</div>
+            </div>
             <div class="demo-progress-count">
               <span class="dot-mint" aria-hidden="true"></span>
-              卒業ログ体験：<strong id="demo-completed-count">0</strong> / 3
+              卒業ログ体験：<strong id="demo-completed-count">0</strong> / 5
             </div>
           </div>
 
@@ -316,6 +362,7 @@
                 <div class="done-actions">
                   <button type="button" class="btn btn-outline" id="next-scenario-btn">次の場面をためす →</button>
                   <a href="#graduation-log" class="btn btn-dark">卒業ログを見る</a>
+                  <a href="#waitlist" class="btn btn-coral">先行アクセスへ</a>
                 </div>
               </div>
             </div>
@@ -383,7 +430,7 @@
               <span class="stat-label">卒業したクセ</span>
             </div>
             <div class="stat-chip">
-              <span class="stat-value" id="stat-total-demo">0 / 3</span>
+              <span class="stat-value" id="stat-total-demo">0 / 5</span>
               <span class="stat-label">デモ体験済み</span>
             </div>
           </div>
@@ -440,6 +487,36 @@
                 <span class="status-badge badge-purple" data-status-badge>言い換え中</span>
               </div>
               <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="3" aria-valuenow="1" aria-label="Wait a moment の卒業進捗">
+                <div class="progress-fill fill-purple" style="--progress: 33.3%"></div>
+              </div>
+              <p class="log-count" data-log-count>1 / 3 回 自然に言い直し</p>
+            </li>
+
+            <li class="log-item" data-log-id="invite">
+              <div class="log-item-main">
+                <div class="log-pair">
+                  <span class="log-from" lang="en">That is a good idea</span>
+                  <span class="log-arrow" aria-hidden="true">→</span>
+                  <span class="log-to" lang="en">I’m down!</span>
+                </div>
+                <span class="status-badge badge-orange" data-status-badge>卒業まであと1回</span>
+              </div>
+              <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="3" aria-valuenow="2" aria-label="That is a good idea の卒業進捗">
+                <div class="progress-fill fill-coral" style="--progress: 66.6%"></div>
+              </div>
+              <p class="log-count" data-log-count>2 / 3 回 自然に言い直し</p>
+            </li>
+
+            <li class="log-item" data-log-id="decline">
+              <div class="log-item-main">
+                <div class="log-pair">
+                  <span class="log-from" lang="en">I cannot go today</span>
+                  <span class="log-arrow" aria-hidden="true">→</span>
+                  <span class="log-to" lang="en">Rain check?</span>
+                </div>
+                <span class="status-badge badge-purple" data-status-badge>言い換え中</span>
+              </div>
+              <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="3" aria-valuenow="1" aria-label="I cannot go today の卒業進捗">
                 <div class="progress-fill fill-purple" style="--progress: 33.3%"></div>
               </div>
               <p class="log-count" data-log-count>1 / 3 回 自然に言い直し</p>

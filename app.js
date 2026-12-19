@@ -80,6 +80,12 @@
       afterEn: '“Hold on a sec!”',
       afterTip: 'とっさの間つなぎはこれでバッチリ。テンポもよくなるよ。',
     },
+    {
+      beforeEn: '“I cannot go because I am busy.”',
+      beforeSub: 'ちょっと固くて「嫌だったかな？」と感じさせるかも。',
+      afterEn: '“Rain check? I’m swamped.”',
+      afterTip: '「また今度にして！」が明るく伝わる魔法のひとこと。',
+    },
   ];
 
   let heroIdx = 0;
@@ -183,9 +189,55 @@
       baseCount: 1,
       maxCount: 3,
     },
+    invite: {
+      id: 'invite',
+      tabId: 'tab-invite',
+      aiOpening: 'Wanna grab coffee after work?',
+      aiOpeningJa: '仕事あと、コーヒーでも行かない？',
+      textbook: 'Yes, that is a very good idea. I would like to go.',
+      rephrases: {
+        casual: {
+          en: "I'm down! Let's do it.",
+          ja: 'いくいく！ぜひやろう。',
+          note: 'that is a good idea はちょっとスピーチっぽい！誘いにノるときは I\'m down! だけで一気に友達の距離になるよ。',
+          reply: 'Sam: Awesome! I know a chill spot nearby.',
+        },
+        soft: {
+          en: 'Sounds good! Count me in.',
+          ja: 'いいね！私も参加するよ。',
+          note: '少し落ち着いたノリにしたいなら Sounds good! や Count me in. が同僚にも友達にも使いやすいよ。',
+          reply: 'Sam: Sweet, see you at five!',
+        },
+      },
+      baseCount: 2,
+      maxCount: 3,
+    },
+    decline: {
+      id: 'decline',
+      tabId: 'tab-decline',
+      aiOpening: "Hey, we're heading out for ramen tonight. You in?",
+      aiOpeningJa: '今夜ラーメン行くんだけど、来る？',
+      textbook: 'I am sorry, I cannot go today because I am busy.',
+      rephrases: {
+        casual: {
+          en: "Rain check? I'm swamped tonight.",
+          ja: 'また今度にして！今夜パンパンなんだ。',
+          note: 'I am sorry, I cannot... はちょっと固め。Rain check? なら「本当は行きたいけど今回はムリ」が明るく伝わるよ！',
+          reply: 'Sam: No worries! Next week for sure.',
+        },
+        soft: {
+          en: 'Maybe next time! Got a lot on my plate tonight.',
+          ja: 'また今度で！今夜ちょっとバタバタしてて。',
+          note: 'got a lot on my plate は「手がいっぱい」の定番。嫌味なくスマートに断れるよ。',
+          reply: 'Sam: Totally get it. Catch you next time!',
+        },
+      },
+      baseCount: 1,
+      maxCount: 3,
+    },
   };
 
-  const scenarioOrder = ['tired', 'agree', 'forgot'];
+  const scenarioOrder = ['tired', 'agree', 'forgot', 'invite', 'decline'];
 
   let completedSet = new Set();
   try {
@@ -204,6 +256,11 @@
   const tabs = Array.from(document.querySelectorAll('.demo-tab'));
   const demoPanel = document.getElementById('demo-panel');
   const stepIndicator = document.getElementById('demo-step-indicator');
+  const stepDots = [
+    document.getElementById('step-dot-1'),
+    document.getElementById('step-dot-2'),
+    document.getElementById('step-dot-3'),
+  ];
   const completedCountEl = document.getElementById('demo-completed-count');
 
   const aiOpeningEl = document.getElementById('ai-opening');
@@ -279,6 +336,13 @@
     dockStep1.hidden = currentStep !== 1;
     dockStep2.hidden = currentStep !== 2;
     dockStep3.hidden = currentStep !== 3;
+
+    stepDots.forEach((dot, i) => {
+      if (!dot) return;
+      const stepNum = i + 1;
+      dot.classList.toggle('is-active', stepNum === currentStep);
+      dot.classList.toggle('is-done', stepNum < currentStep || (currentStep === 3 && stepNum === 3));
+    });
 
     if (currentStep === 1) {
       stepIndicator.textContent = 'ステップ 1 / 3：教科書英語で返してみよう';
@@ -503,15 +567,22 @@
 
       try {
         window.speechSynthesis.cancel();
+        document.querySelectorAll('.speak-btn.is-speaking').forEach((other) => {
+          other.classList.remove('is-speaking');
+        });
         const utterance = new SpeechSynthesisUtterance(text);
         utterance.lang = 'en-US';
         utterance.rate = 0.96;
         const voices = window.speechSynthesis.getVoices();
         const preferred = voices.find((v) => v.lang.startsWith('en-US'));
         if (preferred) utterance.voice = preferred;
+        btn.classList.add('is-speaking');
+        utterance.addEventListener('end', () => btn.classList.remove('is-speaking'), { once: true });
+        utterance.addEventListener('error', () => btn.classList.remove('is-speaking'), { once: true });
         window.speechSynthesis.speak(utterance);
         hideSpeechNotice();
       } catch {
+        btn.classList.remove('is-speaking');
         showSpeechNotice('音声を再生できませんでした。端末のサウンド設定を確認してください。');
       }
     });
@@ -688,7 +759,7 @@
         return;
       }
 
-      const demoCount = Math.min(3, Math.max(0, Math.trunc(completedSet.size)));
+      const demoCount = Math.min(5, Math.max(0, Math.trunc(completedSet.size)));
       const entryRef = doc(db, 'waitlist', user.uid);
       const existing = await getDoc(entryRef);
 
@@ -768,7 +839,7 @@
         const { db, collection, addDoc, serverTimestamp } = await getFirebaseClients();
         await addDoc(collection(db, 'waitlist'), {
           email: email.toLowerCase(),
-          demoCompletedCount: Math.min(3, Math.max(0, Math.trunc(completedSet.size))),
+          demoCompletedCount: Math.min(5, Math.max(0, Math.trunc(completedSet.size))),
           source: 'offscript-lp',
           createdAt: serverTimestamp(),
         });
