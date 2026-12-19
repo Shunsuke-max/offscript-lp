@@ -420,7 +420,19 @@
       flex-wrap: wrap;
       gap: 0.55rem;
     }
+    .pad-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .pad-icon svg {
+      width: 20px;
+      height: 20px;
+    }
     .saved-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
       padding: 0.42rem 0.9rem;
       border-radius: 999px;
       background: #25252e;
@@ -428,6 +440,11 @@
       font-family: "Space Grotesk", sans-serif;
       font-size: 0.88rem;
       font-weight: 700;
+    }
+    .saved-pill svg {
+      width: 14px;
+      height: 14px;
+      color: #d8ff3f;
     }
     .saved-empty { color: #8c8c99; font-size: 0.9rem; }
 
@@ -557,10 +574,17 @@
 
   <script>
     (() => {
+      const icons = {
+        'stay-in': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/></svg>',
+        'wiped': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="16" height="10" rx="2.5"/><path d="M21 10.5v3"/><path d="M6 10.5v3"/></svg>',
+        'wish': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.4 5.6a5.2 5.2 0 0 0-7.4 0L12 6.6l-1-1a5.2 5.2 0 0 0-7.4 7.4l1 1L12 21.4l7.4-7.4 1-1a5.2 5.2 0 0 0 0-7.4z"/></svg>',
+        'rain-check': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg>',
+        'sit-out': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 9.5v5M14 9.5v5"/></svg>',
+      };
+
       const moods = [
         {
           id: 'stay-in',
-          emoji: '😌',
           label: '今日はゆっくりしたい',
           en: "I think I'll stay in tonight.",
           ja: '家で静かに過ごしたい日の、やさしい断り方。',
@@ -574,7 +598,6 @@
         },
         {
           id: 'wiped',
-          emoji: '🫠',
           label: 'もうクタクタ',
           en: "I'm wiped. I'm gonna call it a night.",
           ja: '電池切れの夜にそのまま漏れる、等身大のひとこと。',
@@ -588,7 +611,6 @@
         },
         {
           id: 'wish',
-          emoji: '🥹',
           label: '本当は行きたい',
           en: 'I wish I could make it!',
           ja: '行けない悔しさまで、あたたかく伝わる表現。',
@@ -602,7 +624,6 @@
         },
         {
           id: 'rain-check',
-          emoji: '🤝',
           label: 'また誘ってほしい',
           en: 'Rain check?',
           ja: 'また次の機会につなぐ、軽くて前向きな定番表現。',
@@ -616,7 +637,6 @@
         },
         {
           id: 'sit-out',
-          emoji: '😎',
           label: '今回はパス',
           en: "I'll sit this one out.",
           ja: '無理せずサラッと見送る、肩の力が抜けた一言。',
@@ -691,7 +711,7 @@
           if (!m) return;
           const pill = document.createElement('span');
           pill.className = 'saved-pill';
-          pill.textContent = `${m.emoji} ${m.en}`;
+          pill.innerHTML = `${icons[m.id]}<span>${m.en}</span>`;
           savedTags.append(pill);
         });
       };
@@ -729,7 +749,7 @@
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'mood-pad';
-        btn.innerHTML = `<span class="pad-top"><span>${m.emoji}</span><span class="pad-index">0${i + 1}</span></span><span class="pad-label">${m.label}</span>`;
+        btn.innerHTML = `<span class="pad-top"><span class="pad-icon">${icons[m.id]}</span><span class="pad-index">0${i + 1}</span></span><span class="pad-label">${m.label}</span>`;
         btn.addEventListener('click', () => {
           currentIdx = i;
           render(true);

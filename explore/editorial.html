@@ -284,13 +284,29 @@
       background: var(--accent);
     }
 
+    .m-head {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      margin-bottom: 0.4rem;
+    }
+    .m-icon {
+      display: inline-flex;
+      color: var(--muted);
+      transition: color 0.25s ease;
+    }
+    .mood-item[aria-pressed="true"] .m-icon {
+      color: var(--accent);
+    }
+    .m-icon svg {
+      width: 15px;
+      height: 15px;
+    }
     .m-num {
-      display: block;
       font-family: "Plus Jakarta Sans", sans-serif;
       font-size: 0.7rem;
       letter-spacing: 0.12em;
       opacity: 0.65;
-      margin-bottom: 0.35rem;
     }
     .m-label {
       display: block;
@@ -549,10 +565,18 @@
 
   <script>
     (() => {
+      const icons = {
+        'stay-in': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/></svg>',
+        'wiped': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="16" height="10" rx="2.5"/><path d="M21 10.5v3"/><path d="M6 10.5v3"/></svg>',
+        'wish': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.4 5.6a5.2 5.2 0 0 0-7.4 0L12 6.6l-1-1a5.2 5.2 0 0 0-7.4 7.4l1 1L12 21.4l7.4-7.4 1-1a5.2 5.2 0 0 0 0-7.4z"/></svg>',
+        'rain-check': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg>',
+        'sit-out': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 9.5v5M14 9.5v5"/></svg>',
+      };
+
       const moods = [
         {
           id: 'stay-in',
-          label: '😌 今日はゆっくりしたい',
+          label: '今日はゆっくりしたい',
           en: "I think I'll stay in tonight.",
           ja: '家で静かに過ごしたい日の、やさしい断り方。',
           tone: 'Soft & Cozy',
@@ -563,7 +587,7 @@
         },
         {
           id: 'wiped',
-          label: '🫠 もうクタクタ',
+          label: 'もうクタクタ',
           en: "I'm wiped. I'm gonna call it a night.",
           ja: '電池切れの夜にそのまま漏れる、等身大のひとこと。',
           tone: 'Low Energy & Real',
@@ -574,7 +598,7 @@
         },
         {
           id: 'wish',
-          label: '🥹 本当は行きたい',
+          label: '本当は行きたい',
           en: 'I wish I could make it!',
           ja: '行けない悔しさまで、あたたかく伝わる表現。',
           tone: 'Warm & Sincere',
@@ -585,7 +609,7 @@
         },
         {
           id: 'rain-check',
-          label: '🤝 また誘ってほしい',
+          label: 'また誘ってほしい',
           en: 'Rain check?',
           ja: 'また次の機会につなぐ、軽くて前向きな定番表現。',
           tone: 'Light & Friendly',
@@ -596,7 +620,7 @@
         },
         {
           id: 'sit-out',
-          label: '😎 今回はパス',
+          label: '今回はパス',
           en: "I'll sit this one out.",
           ja: '無理せずサラッと見送る、肩の力が抜けた一言。',
           tone: 'Cool & Unbothered',
@@ -701,7 +725,7 @@
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'mood-item';
-        btn.innerHTML = `<span class="m-num">0${i + 1}</span><span class="m-label">${m.label}</span>`;
+        btn.innerHTML = `<span class="m-head"><span class="m-icon">${icons[m.id]}</span><span class="m-num">0${i + 1}</span></span><span class="m-label">${m.label}</span>`;
         btn.addEventListener('click', () => {
           currentIdx = i;
           render(true);
