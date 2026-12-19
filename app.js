@@ -1,0 +1,636 @@
+(() => {
+  'use strict';
+
+  const STORAGE_KEY_DEMO = 'offscript_lp_demo_completed_v1';
+  const STORAGE_KEY_EMAIL = 'offscript_lp_waitlist_email_v1';
+
+  /* -----------------------------
+   * 1. Hero Card Swap
+   * ----------------------------- */
+  const heroExamples = [
+    {
+      beforeEn: '“I am very tired today.”',
+      beforeSub: '意味は伝わる。でも少しだけ優等生っぽい。',
+      afterEn: '“I’m wiped today.”',
+      afterTip: '友達ならこれでOK。バタンキュー感もそのまま出るよ！',
+    },
+    {
+      beforeEn: '“I agree with your opinion.”',
+      beforeSub: 'ちょっと会議っぽくて、距離が出る表現。',
+      afterEn: '“I’m with you on that.”',
+      afterTip: '肩の力を抜いて「ほんとそれ！」と乗れる定番フレーズ。',
+    },
+    {
+      beforeEn: '“Please wait a moment.”',
+      beforeSub: '丁寧だけど、友達同士だと急に改まった感じに。',
+      afterEn: '“Hold on a sec!”',
+      afterTip: 'とっさの間つなぎはこれでバッチリ。テンポもよくなるよ。',
+    },
+  ];
+
+  let heroIdx = 0;
+  const heroSwapBtn = document.getElementById('hero-swap-btn');
+  const heroBefore = document.getElementById('hero-before');
+  const heroAfter = document.getElementById('hero-after');
+  const heroAfterEn = document.getElementById('hero-after-en');
+  const heroAfterTip = document.getElementById('hero-after-tip');
+
+  const triggerCardPop = (el) => {
+    if (!el) return;
+    el.classList.remove('card-pop');
+    // Force reflow so animation replays cleanly
+    void el.offsetWidth;
+    el.classList.add('card-pop');
+  };
+
+  heroSwapBtn?.addEventListener('click', () => {
+    heroIdx = (heroIdx + 1) % heroExamples.length;
+    const item = heroExamples[heroIdx];
+    const beforeEnEl = heroBefore.querySelector('.chat-en');
+    const beforeSubEl = heroBefore.querySelector('.chat-sub');
+    beforeEnEl.textContent = item.beforeEn;
+    beforeSubEl.textContent = item.beforeSub;
+    heroAfterEn.textContent = item.afterEn;
+    heroAfterTip.textContent = item.afterTip;
+    triggerCardPop(heroBefore);
+    triggerCardPop(heroAfter);
+  });
+
+  /* -----------------------------
+   * 2. Mini-Demo Scenarios & State
+   * ----------------------------- */
+  const scenarios = {
+    tired: {
+      id: 'tired',
+      tabId: 'tab-tired',
+      aiOpening: 'Long day? How are you holding up?',
+      aiOpeningJa: '今日長かったね。調子どう？',
+      textbook: 'I am very tired today. I want to go home and sleep.',
+      rephrases: {
+        casual: {
+          en: "I'm wiped. I just wanna crash.",
+          ja: 'もうヘトヘト。帰ってバタンキューしたい。',
+          note: '意味はバッチリ！でも友達なら wiped や crash を使うと一気にリアルな疲れ感が出るよ。',
+          reply: 'Sam: Same here! Go get some rest.',
+        },
+        soft: {
+          en: "I'm pretty beat today. Gonna head home early.",
+          ja: '今日はかなり疲れたから、早めに帰るね。',
+          note: '少し柔らかめにしたいなら pretty beat が使いやすいよ。職場の同僚にも自然！',
+          reply: 'Sam: Smart move. Take it easy tonight!',
+        },
+      },
+      baseCount: 2,
+      maxCount: 3,
+    },
+    agree: {
+      id: 'agree',
+      tabId: 'tab-agree',
+      aiOpening: 'Honestly, working from a café beats the office.',
+      aiOpeningJa: '正直、カフェで仕事する方がオフィスよりいいよね。',
+      textbook: 'I agree with your opinion. That is very interesting.',
+      rephrases: {
+        casual: {
+          en: "Totally! I'm with you on that.",
+          ja: 'わかる〜！ほんとそれ！',
+          note: 'your opinion はちょっと討論っぽいかも。雑談なら Totally! と一言そえるだけで十分だよ。',
+          reply: 'Sam: Right? Way better coffee too.',
+        },
+        soft: {
+          en: 'So true, honestly. It just feels nicer.',
+          ja: 'ほんとにそうだよね。なんか気分いいし。',
+          note: '相手の発言にゆるく共感するなら So true, honestly. がすごく自然！',
+          reply: 'Sam: Yeah, total vibe upgrade.',
+        },
+      },
+      baseCount: 3,
+      maxCount: 3,
+    },
+    forgot: {
+      id: 'forgot',
+      tabId: 'tab-forgot',
+      aiOpening: "Wait, didn't you have a funny story from last night?",
+      aiOpeningJa: 'ねえ、昨日の面白い話あったじゃん？なんだっけ？',
+      textbook: 'Please wait a moment. I forgot what I wanted to say.',
+      rephrases: {
+        casual: {
+          en: 'Hold on a sec—I lost my train of thought.',
+          ja: 'ちょっと待って、何言おうとしたか飛んだ！',
+          note: 'ど忘れしたときはそのまま言ってOK。lost my train of thought はネイティブが超よく使う定番！',
+          reply: 'Sam: Haha, happens to me all the time.',
+        },
+        soft: {
+          en: 'Wait, my brain just blanked for a second.',
+          ja: '待って、一瞬だけ頭が真っ白になった。',
+          note: 'もう少し短くカジュアルに言うなら my brain just blanked も覚えやすくておすすめ！',
+          reply: 'Sam: Take your time, I’m listening!',
+        },
+      },
+      baseCount: 1,
+      maxCount: 3,
+    },
+  };
+
+  const scenarioOrder = ['tired', 'agree', 'forgot'];
+
+  let completedSet = new Set();
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY_DEMO) || '[]');
+    if (Array.isArray(saved)) {
+      completedSet = new Set(saved.filter((id) => scenarios[id]));
+    }
+  } catch {
+    completedSet = new Set();
+  }
+
+  let currentScenarioId = 'tired';
+  let currentStep = 1; // 1 = ready to send, 2 = feedback shown, 3 = graduated
+  let currentTone = 'casual';
+
+  const tabs = Array.from(document.querySelectorAll('.demo-tab'));
+  const demoPanel = document.getElementById('demo-panel');
+  const stepIndicator = document.getElementById('demo-step-indicator');
+  const completedCountEl = document.getElementById('demo-completed-count');
+
+  const aiOpeningEl = document.getElementById('ai-opening');
+  const aiOpeningJaEl = document.getElementById('ai-opening-ja');
+  const choiceEnEl = document.getElementById('choice-en');
+
+  const userSentRow = document.getElementById('user-sent-row');
+  const userSentEn = document.getElementById('user-sent-en');
+  const aiFeedbackRow = document.getElementById('ai-feedback-row');
+  const rephraseEnEl = document.getElementById('rephrase-en');
+  const rephraseJaEl = document.getElementById('rephrase-ja');
+  const feedbackNoteEl = document.getElementById('feedback-note');
+  const userRetryRow = document.getElementById('user-retry-row');
+  const userRetryEn = document.getElementById('user-retry-en');
+  const userRetryReply = document.getElementById('user-retry-reply');
+
+  const dockStep1 = document.getElementById('dock-step-1');
+  const dockStep2 = document.getElementById('dock-step-2');
+  const dockStep3 = document.getElementById('dock-step-3');
+  const sendTextbookBtn = document.getElementById('send-textbook-btn');
+  const retryBtn = document.getElementById('retry-btn');
+  const nextScenarioBtn = document.getElementById('next-scenario-btn');
+  const toneBtns = Array.from(document.querySelectorAll('.tone-btn'));
+  const speechNotice = document.getElementById('speech-notice');
+
+  const persistCompleted = () => {
+    try {
+      localStorage.setItem(STORAGE_KEY_DEMO, JSON.stringify([...completedSet]));
+    } catch {
+      // ignore storage errors
+    }
+  };
+
+  const renderRephrase = () => {
+    const scenario = scenarios[currentScenarioId];
+    const data = scenario.rephrases[currentTone];
+    rephraseEnEl.textContent = data.en;
+    rephraseJaEl.textContent = data.ja;
+    feedbackNoteEl.textContent = data.note;
+
+    toneBtns.forEach((btn) => {
+      const active = btn.dataset.tone === currentTone;
+      btn.classList.toggle('active', active);
+      btn.setAttribute('aria-pressed', String(active));
+    });
+  };
+
+  const renderDemo = () => {
+    const scenario = scenarios[currentScenarioId];
+
+    // Update tabs & panel aria
+    tabs.forEach((tab) => {
+      const selected = tab.dataset.scenario === currentScenarioId;
+      tab.setAttribute('aria-selected', String(selected));
+      tab.setAttribute('tabindex', selected ? '0' : '-1');
+      const doneBadge = tab.querySelector('.tab-done');
+      if (doneBadge) doneBadge.hidden = !completedSet.has(tab.dataset.scenario);
+    });
+    demoPanel.setAttribute('aria-labelledby', scenario.tabId);
+
+    // Content
+    aiOpeningEl.textContent = scenario.aiOpening;
+    aiOpeningJaEl.textContent = scenario.aiOpeningJa;
+    choiceEnEl.textContent = scenario.textbook;
+    userSentEn.textContent = scenario.textbook;
+    renderRephrase();
+
+    // Step visibility
+    userSentRow.hidden = currentStep < 2;
+    aiFeedbackRow.hidden = currentStep < 2;
+    userRetryRow.hidden = currentStep < 3;
+
+    dockStep1.hidden = currentStep !== 1;
+    dockStep2.hidden = currentStep !== 2;
+    dockStep3.hidden = currentStep !== 3;
+
+    if (currentStep === 1) {
+      stepIndicator.textContent = 'ステップ 1 / 3：教科書英語で返してみよう';
+    } else if (currentStep === 2) {
+      stepIndicator.textContent = 'ステップ 2 / 3：好きなトーンを選んで言い直そう';
+    } else {
+      const chosen = scenario.rephrases[currentTone];
+      userRetryEn.textContent = chosen.en;
+      userRetryReply.textContent = chosen.reply;
+      stepIndicator.textContent = 'ステップ 3 / 3：ナイス！言い直し完了';
+    }
+
+    // Next scenario button label
+    const idx = scenarioOrder.indexOf(currentScenarioId);
+    const allDone = completedSet.size === scenarioOrder.length;
+    nextScenarioBtn.textContent = allDone
+      ? '別の場面をもう一度みる →'
+      : idx === scenarioOrder.length - 1
+        ? '最初の場面へもどる →'
+        : '次の場面をためす →';
+
+    completedCountEl.textContent = String(completedSet.size);
+    hideSpeechNotice();
+  };
+
+  /* -----------------------------
+   * 3. Live Graduation Log Sync
+   * ----------------------------- */
+  const statGraduatedEl = document.getElementById('stat-graduated');
+  const statTotalDemoEl = document.getElementById('stat-total-demo');
+  const resetLogBtn = document.getElementById('reset-log-btn');
+
+  const syncGraduationLog = () => {
+    let graduatedCount = 0;
+
+    scenarioOrder.forEach((id) => {
+      const scenario = scenarios[id];
+      const itemEl = document.querySelector(`.log-item[data-log-id="${id}"]`);
+      if (!itemEl) return;
+
+      const count = Math.min(
+        scenario.maxCount,
+        scenario.baseCount + (completedSet.has(id) ? 1 : 0)
+      );
+      const isGraduated = count >= scenario.maxCount;
+      if (isGraduated) graduatedCount += 1;
+
+      itemEl.classList.toggle('is-graduated', isGraduated);
+
+      const badge = itemEl.querySelector('[data-status-badge]');
+      const progressTrack = itemEl.querySelector('[role="progressbar"]');
+      const progressFill = itemEl.querySelector('.progress-fill');
+      const countLabel = itemEl.querySelector('[data-log-count]');
+
+      progressTrack?.setAttribute('aria-valuenow', String(count));
+      if (progressFill) {
+        progressFill.style.setProperty('--progress', `${(count / scenario.maxCount) * 100}%`);
+        progressFill.classList.remove('fill-coral', 'fill-mint', 'fill-purple', 'fill-yellow');
+        progressFill.classList.add(
+          isGraduated ? 'fill-mint' : count === 2 ? 'fill-coral' : 'fill-purple'
+        );
+      }
+
+      if (badge) {
+        badge.classList.remove('badge-mint', 'badge-orange', 'badge-purple');
+        if (isGraduated) {
+          badge.textContent = '✓ 卒業！';
+          badge.classList.add('badge-mint');
+        } else if (count === 2) {
+          badge.textContent = '卒業まであと1回';
+          badge.classList.add('badge-orange');
+        } else {
+          badge.textContent = '言い換え中';
+          badge.classList.add('badge-purple');
+        }
+      }
+
+      if (countLabel) {
+        countLabel.textContent = isGraduated
+          ? `${count} / ${scenario.maxCount} 回 クリア・定着済み`
+          : `${count} / ${scenario.maxCount} 回 自然に言い直し`;
+      }
+    });
+
+    if (statGraduatedEl) statGraduatedEl.textContent = String(graduatedCount);
+    if (statTotalDemoEl) statTotalDemoEl.textContent = `${completedSet.size} / ${scenarioOrder.length}`;
+  };
+
+  /* -----------------------------
+   * 4. Confetti Burst (Reduced-motion safe)
+   * ----------------------------- */
+  const confettiLayer = document.getElementById('confetti-layer');
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  const burstConfetti = (originEl) => {
+    if (!confettiLayer || prefersReducedMotion.matches) return;
+    const rect = originEl.getBoundingClientRect();
+    const originX = rect.left + rect.width / 2;
+    const originY = rect.top + rect.height / 2;
+    const colors = ['#FF5C35', '#18B57C', '#FFD84D', '#7C5CFC', '#FFFFFF'];
+
+    for (let i = 0; i < 20; i += 1) {
+      const piece = document.createElement('span');
+      piece.className = 'confetti-piece';
+      const angle = (Math.PI * 2 * i) / 20 + (Math.random() - 0.5) * 0.35;
+      const dist = 65 + Math.random() * 120;
+      const dx = `${Math.cos(angle) * dist}px`;
+      const dy = `${Math.sin(angle) * dist - 45}px`;
+      const rot = `${(Math.random() - 0.5) * 520}deg`;
+      piece.style.left = `${originX}px`;
+      piece.style.top = `${originY}px`;
+      piece.style.background = colors[i % colors.length];
+      piece.style.setProperty('--dx', dx);
+      piece.style.setProperty('--dy', dy);
+      piece.style.setProperty('--rot', rot);
+      confettiLayer.appendChild(piece);
+      window.setTimeout(() => piece.remove(), 1050);
+    }
+  };
+
+  /* -----------------------------
+   * 5. Demo Event Handlers
+   * ----------------------------- */
+  const selectScenario = (id, focusTab = false) => {
+    if (!scenarios[id]) return;
+    currentScenarioId = id;
+    currentTone = 'casual';
+    currentStep = completedSet.has(id) ? 3 : 1;
+    renderDemo();
+    if (focusTab) {
+      document.getElementById(scenarios[id].tabId)?.focus();
+    }
+  };
+
+  tabs.forEach((tab, index) => {
+    tab.addEventListener('click', () => {
+      selectScenario(tab.dataset.scenario);
+    });
+
+    tab.addEventListener('keydown', (e) => {
+      let targetIndex = null;
+      if (e.key === 'ArrowRight') targetIndex = (index + 1) % tabs.length;
+      else if (e.key === 'ArrowLeft') targetIndex = (index - 1 + tabs.length) % tabs.length;
+      else if (e.key === 'Home') targetIndex = 0;
+      else if (e.key === 'End') targetIndex = tabs.length - 1;
+      if (targetIndex !== null) {
+        e.preventDefault();
+        selectScenario(tabs[targetIndex].dataset.scenario, true);
+      }
+    });
+  });
+
+  toneBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      currentTone = btn.dataset.tone;
+      renderRephrase();
+    });
+  });
+
+  sendTextbookBtn?.addEventListener('click', () => {
+    currentStep = 2;
+    renderDemo();
+  });
+
+  retryBtn?.addEventListener('click', () => {
+    completedSet.add(currentScenarioId);
+    persistCompleted();
+    currentStep = 3;
+    renderDemo();
+    syncGraduationLog();
+    burstConfetti(retryBtn);
+  });
+
+  nextScenarioBtn?.addEventListener('click', () => {
+    const nextUnfinished = scenarioOrder.find((id) => !completedSet.has(id));
+    if (nextUnfinished) {
+      selectScenario(nextUnfinished);
+    } else {
+      const nextIdx = (scenarioOrder.indexOf(currentScenarioId) + 1) % scenarioOrder.length;
+      const nextId = scenarioOrder[nextIdx];
+      currentScenarioId = nextId;
+      currentTone = 'casual';
+      currentStep = 1;
+      renderDemo();
+    }
+  });
+
+  resetLogBtn?.addEventListener('click', () => {
+    completedSet.clear();
+    persistCompleted();
+    currentStep = 1;
+    renderDemo();
+    syncGraduationLog();
+  });
+
+  /* -----------------------------
+   * 6. Web Speech API Playback
+   * ----------------------------- */
+  const showSpeechNotice = (msg) => {
+    if (!speechNotice) return;
+    speechNotice.textContent = msg;
+    speechNotice.hidden = false;
+  };
+
+  function hideSpeechNotice() {
+    if (!speechNotice) return;
+    speechNotice.hidden = true;
+    speechNotice.textContent = '';
+  }
+
+  document.querySelectorAll('.speak-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const targetId = btn.dataset.speakTarget;
+      const targetEl = document.getElementById(targetId);
+      const text = targetEl?.textContent?.trim();
+      if (!text) return;
+
+      if (!('speechSynthesis' in window)) {
+        showSpeechNotice('お使いのブラウザは音声読み上げに非対応です。声に出して読んでみてください！');
+        return;
+      }
+
+      try {
+        window.speechSynthesis.cancel();
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.lang = 'en-US';
+        utterance.rate = 0.96;
+        const voices = window.speechSynthesis.getVoices();
+        const preferred = voices.find((v) => v.lang.startsWith('en-US'));
+        if (preferred) utterance.voice = preferred;
+        window.speechSynthesis.speak(utterance);
+        hideSpeechNotice();
+      } catch {
+        showSpeechNotice('音声を再生できませんでした。端末のサウンド設定を確認してください。');
+      }
+    });
+  });
+
+  /* -----------------------------
+   * 7. Waitlist Form Validation (Modern :user-invalid + ARIA sync)
+   * ----------------------------- */
+  const waitlistForm = document.getElementById('waitlist-form');
+  const waitlistEmail = document.getElementById('waitlist-email');
+  const waitlistSuccess = document.getElementById('waitlist-success');
+  const registeredEmailEl = document.getElementById('registered-email');
+  const resetWaitlistBtn = document.getElementById('reset-waitlist-btn');
+  const announcer = document.getElementById('a11y-announcer');
+
+  let announceTimer;
+  const flagged = new WeakSet();
+  const announced = new WeakSet();
+  const dirtyState = new WeakMap();
+  const supportsUserInvalid = typeof CSS !== 'undefined' && CSS.supports('selector(:user-invalid)');
+
+  const linkError = (el, shown) => {
+    const errorId = el.dataset.error;
+    if (!errorId) return;
+    const ids = (el.getAttribute('aria-describedby') || '')
+      .split(/\s+/)
+      .filter((id) => id && id !== errorId);
+    if (shown) ids.push(errorId);
+    if (ids.length) el.setAttribute('aria-describedby', ids.join(' '));
+    else el.removeAttribute('aria-describedby');
+  };
+
+  const announceError = (el) => {
+    if (!announcer) return;
+    const errorEl = document.getElementById(el.dataset.error);
+    if (!errorEl) return;
+    const text = errorEl.textContent.replace(/\s+/g, ' ').trim();
+    clearTimeout(announceTimer);
+    announcer.textContent = '';
+    announceTimer = setTimeout(() => {
+      announcer.textContent = text;
+    }, 400);
+  };
+
+  const syncAria = (el, announce = false) => {
+    if (!el || !el.matches?.('input')) return;
+    const invalid = el.classList.contains('user-invalid-fallback') ||
+      (supportsUserInvalid && el.matches(':user-invalid'));
+
+    if (invalid) {
+      if (announce && !announced.has(el)) {
+        announceError(el);
+        announced.add(el);
+      }
+      el.setAttribute('aria-invalid', 'true');
+      linkError(el, true);
+      flagged.add(el);
+    } else if (flagged.has(el) || el.getAttribute('aria-invalid') !== 'true') {
+      el.setAttribute('aria-invalid', 'false');
+      linkError(el, false);
+      flagged.delete(el);
+      announced.delete(el);
+    }
+  };
+
+  const updateFallback = (input, forceInvalid = false) => {
+    const valid = input.validity.valid;
+    if (forceInvalid && !valid) {
+      input.classList.add('user-invalid-fallback');
+      input.classList.remove('user-valid-fallback');
+      return;
+    }
+    if (valid) {
+      input.classList.remove('user-invalid-fallback');
+    }
+    if (supportsUserInvalid) return;
+    input.classList.toggle('user-invalid-fallback', !valid);
+    input.classList.toggle('user-valid-fallback', valid);
+  };
+
+  if (waitlistEmail) {
+    waitlistEmail.setAttribute('aria-invalid', 'false');
+
+    waitlistEmail.addEventListener('input', () => {
+      const state = dirtyState.get(waitlistEmail) || { interacted: false, blurred: false };
+      state.interacted = true;
+      dirtyState.set(waitlistEmail, state);
+      if (waitlistEmail.validity.valid || (!supportsUserInvalid && state.blurred)) {
+        updateFallback(waitlistEmail);
+      }
+      syncAria(waitlistEmail);
+    });
+
+    waitlistEmail.addEventListener('blur', () => {
+      const state = dirtyState.get(waitlistEmail) || { interacted: false, blurred: false };
+      state.blurred = true;
+      dirtyState.set(waitlistEmail, state);
+      if (!supportsUserInvalid && state.interacted) updateFallback(waitlistEmail);
+      syncAria(waitlistEmail, true);
+    });
+
+    waitlistEmail.addEventListener('invalid', () => {
+      dirtyState.set(waitlistEmail, { interacted: true, blurred: true });
+      updateFallback(waitlistEmail, true);
+      announced.add(waitlistEmail);
+      syncAria(waitlistEmail);
+    });
+  }
+
+  const showWaitlistSuccess = (email) => {
+    if (!waitlistForm || !waitlistSuccess || !registeredEmailEl) return;
+    registeredEmailEl.textContent = email;
+    waitlistForm.hidden = true;
+    waitlistSuccess.hidden = false;
+  };
+
+  const showWaitlistForm = () => {
+    if (!waitlistForm || !waitlistSuccess || !waitlistEmail) return;
+    waitlistForm.hidden = false;
+    waitlistSuccess.hidden = true;
+    waitlistForm.reset();
+    waitlistEmail.classList.remove('user-invalid-fallback', 'user-valid-fallback');
+    waitlistEmail.setAttribute('aria-invalid', 'false');
+    linkError(waitlistEmail, false);
+    dirtyState.delete(waitlistEmail);
+    announced.delete(waitlistEmail);
+    flagged.delete(waitlistEmail);
+  };
+
+  waitlistForm?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (!waitlistEmail) return;
+
+    if (!waitlistEmail.checkValidity()) {
+      dirtyState.set(waitlistEmail, { interacted: true, blurred: true });
+      updateFallback(waitlistEmail, true);
+      syncAria(waitlistEmail, true);
+      waitlistEmail.focus();
+      return;
+    }
+
+    const email = waitlistEmail.value.trim();
+    try {
+      localStorage.setItem(STORAGE_KEY_EMAIL, email);
+    } catch {
+      // ignore storage errors
+    }
+    showWaitlistSuccess(email);
+    burstConfetti(waitlistSuccess);
+  });
+
+  resetWaitlistBtn?.addEventListener('click', () => {
+    try {
+      localStorage.removeItem(STORAGE_KEY_EMAIL);
+    } catch {
+      // ignore storage errors
+    }
+    showWaitlistForm();
+    waitlistEmail?.focus();
+  });
+
+  // Restore saved mock email if present
+  try {
+    const savedEmail = localStorage.getItem(STORAGE_KEY_EMAIL);
+    if (savedEmail) showWaitlistSuccess(savedEmail);
+  } catch {
+    // ignore storage errors
+  }
+
+  // Initial render
+  if (completedSet.has(currentScenarioId)) {
+    currentStep = 3;
+  }
+  renderDemo();
+  syncGraduationLog();
+})();

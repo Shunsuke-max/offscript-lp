@@ -1,0 +1,585 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Offscript — 教科書英語を、友達のノリに着替えよう。</title>
+  <meta name="description" content="AIの友達と雑談しながら、つい出る教科書クセを見つけてその場で自然な言い回しにアップデートできるカジュアル英会話アプリ。先行アクセス受付中。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">本文へスキップ</a>
+
+  <!-- Header -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Offscript ホーム">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <rect x="2" y="3" width="20" height="15" rx="6" fill="#FF5C35"/>
+            <path d="M8 18L6 22L12.5 18H8Z" fill="#FF5C35"/>
+            <path d="M7.5 10.5C8.7 8.8 10.5 8.8 12 10.5C13.5 12.2 15.3 12.2 16.5 10.5" stroke="#FFFDF8" stroke-width="2.4" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="brand-name">Offscript</span>
+      </a>
+
+      <nav class="header-nav" aria-label="ページ内ナビゲーション">
+        <a href="#demo">ミニデモ</a>
+        <a href="#graduation-log">卒業ログ</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+
+      <a class="btn btn-dark btn-sm header-cta" href="#waitlist">先行アクセス</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- S1: Hero -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="pill-badge pill-yellow">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            先行アクセス受付中
+          </div>
+          <h1 id="hero-title" class="hero-title">
+            意味は通じる。<br>
+            でも、なんか硬い。<br>
+            その英語、<span class="marker-coral">友達のノリ</span>に着替えよう。
+          </h1>
+          <p class="hero-lead">
+            Offscriptは、AIの友達と雑談しながら「つい出る教科書クセ」を見つけて、その場で自然な言い回しにアップデートできる英会話アプリです。
+          </p>
+          <div class="hero-actions">
+            <a href="#demo" class="btn btn-coral btn-lg">
+              1往復ためしてみる
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M5 12H19M13 6L19 12L13 18" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+            <a href="#waitlist" class="btn btn-outline btn-lg">先行アクセスに登録する</a>
+          </div>
+          <p class="hero-note">マイクなし・ブラウザでそのまま体験できます</p>
+        </div>
+
+        <!-- Hero Interactive Card Visual -->
+        <div class="hero-visual" aria-label="教科書英語から自然な言い換えへの変換イメージ">
+          <div class="sticker sticker-friends" aria-hidden="true">Friends vibe ✦</div>
+          <div class="sticker sticker-streak" aria-hidden="true">
+            <span class="sticker-dot"></span> 卒業 +1
+          </div>
+
+          <div class="hero-card-stack">
+            <!-- Before bubble -->
+            <div class="chat-card chat-card-before" id="hero-before">
+              <div class="chat-card-meta">
+                <span class="avatar avatar-you" aria-hidden="true">You</span>
+                <span class="meta-label">つい出たひとこと</span>
+                <span class="tag tag-yellow">教科書クセ</span>
+              </div>
+              <p class="chat-en" lang="en">“I am very tired today.”</p>
+              <p class="chat-sub">意味は伝わる。でも少しだけ優等生っぽい。</p>
+            </div>
+
+            <!-- Connector arrow button -->
+            <button type="button" class="swap-trigger" id="hero-swap-btn" aria-label="別の言い換え例を見る">
+              <span class="swap-icon" aria-hidden="true">↓</span>
+              <span class="swap-text">タップで別の例を見る</span>
+            </button>
+
+            <!-- After bubble -->
+            <div class="chat-card chat-card-after" id="hero-after" aria-live="polite">
+              <div class="chat-card-meta">
+                <span class="avatar avatar-ai" aria-hidden="true">Sam</span>
+                <span class="meta-label">友達AIの言い換え</span>
+                <span class="tag tag-mint">自然！</span>
+              </div>
+              <p class="chat-en chat-en-lg" lang="en" id="hero-after-en">“I’m wiped today.”</p>
+              <p class="chat-tip" id="hero-after-tip">友達ならこれでOK。バタンキュー感もそのまま出るよ！</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- S2: Pain Points -->
+    <section class="section pains" aria-labelledby="pains-title">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow eyebrow-purple">よくある悩み</span>
+          <h2 id="pains-title" class="section-title">文法はわかるのに、<br class="mobile-break">雑談だけぎこちない理由。</h2>
+        </div>
+
+        <div class="pain-grid">
+          <article class="pain-card tilt-left">
+            <span class="pain-badge badge-yellow">01</span>
+            <h3>言葉が優等生すぎる</h3>
+            <p class="pain-quote" lang="en">“I agree with your opinion.”</p>
+            <p class="pain-desc">言った瞬間、カフェの雑談なのにどこか会議っぽい空気に。正しいけど、ちょっと遠い。</p>
+          </article>
+
+          <article class="pain-card">
+            <span class="pain-badge badge-coral">02</span>
+            <h3>頭の中がいつも翻訳中</h3>
+            <p class="pain-quote">「えっと、えーと…」</p>
+            <p class="pain-desc">日本語を組み立てて英訳しているうちに、会話がもう次の話題へ進んでしまう。</p>
+          </article>
+
+          <article class="pain-card tilt-right">
+            <span class="pain-badge badge-mint">03</span>
+            <h3>自分のクセに気づけない</h3>
+            <p class="pain-quote">“No problem, I understand!”</p>
+            <p class="pain-desc">相手は優しいから直してくれない。同じ硬い表現を無意識にずっと使い続けてしまう。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- S3: Interactive Mini-Demo -->
+    <section class="section demo-section" id="demo" aria-labelledby="demo-title">
+      <div class="container">
+        <div class="section-head center">
+          <span class="eyebrow eyebrow-coral">インタラクティブ・ミニデモ</span>
+          <h2 id="demo-title" class="section-title">まずは1往復、話しかけてみよう。</h2>
+          <p class="section-desc">気になる場面を選んで、言い換えから言い直しまで体験できます（マイクなし・ボタン操作だけでOK）。</p>
+        </div>
+
+        <div class="demo-shell">
+          <!-- Scenario tabs -->
+          <div class="demo-tablist" role="tablist" aria-label="会話シナリオを選択">
+            <button
+              type="button"
+              role="tab"
+              id="tab-tired"
+              aria-selected="true"
+              tabindex="0"
+              data-scenario="tired"
+              class="demo-tab"
+            >
+              <span class="tab-emoji" aria-hidden="true">😮‍💨</span>
+              <span class="tab-label">ぐったり帰宅</span>
+              <span class="tab-done" aria-label="体験済み" hidden>✓</span>
+            </button>
+            <button
+              type="button"
+              role="tab"
+              id="tab-agree"
+              aria-selected="false"
+              tabindex="-1"
+              data-scenario="agree"
+              class="demo-tab"
+            >
+              <span class="tab-emoji" aria-hidden="true">🙌</span>
+              <span class="tab-label">めっちゃ共感</span>
+              <span class="tab-done" aria-label="体験済み" hidden>✓</span>
+            </button>
+            <button
+              type="button"
+              role="tab"
+              id="tab-forgot"
+              aria-selected="false"
+              tabindex="-1"
+              data-scenario="forgot"
+              class="demo-tab"
+            >
+              <span class="tab-emoji" aria-hidden="true">🤔</span>
+              <span class="tab-label">言葉が飛んだ</span>
+              <span class="tab-done" aria-label="体験済み" hidden>✓</span>
+            </button>
+          </div>
+
+          <!-- Progress bar inside demo -->
+          <div class="demo-progress-bar" aria-live="polite">
+            <div class="demo-steps-text" id="demo-step-indicator">ステップ 1 / 3：教科書英語で返してみよう</div>
+            <div class="demo-progress-count">
+              <span class="dot-mint" aria-hidden="true"></span>
+              卒業ログ体験：<strong id="demo-completed-count">0</strong> / 3
+            </div>
+          </div>
+
+          <!-- Tab panel content (single panel dynamically updated per selected tab, matching aria-labelledby) -->
+          <div
+            class="demo-stage"
+            role="tabpanel"
+            id="demo-panel"
+            aria-labelledby="tab-tired"
+          >
+            <div class="chat-stream" id="chat-stream">
+              <!-- AI opening bubble -->
+              <div class="bubble-row bubble-row-ai">
+                <div class="avatar avatar-ai" aria-hidden="true">Sam</div>
+                <div class="bubble bubble-ai">
+                  <div class="bubble-header">
+                    <span class="sender-name">Sam（友達AI）</span>
+                    <button type="button" class="speak-btn" data-speak-target="ai-opening" aria-label="Samのセリフを音声で聞く">
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <path d="M11 5L6 9H2V15H6L11 19V5Z" fill="currentColor"/>
+                        <path d="M15.5 8.5C16.5 9.5 17 10.7 17 12C17 13.3 16.5 14.5 15.5 15.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+                        <path d="M18.5 5.5C20.4 7.3 21.5 9.5 21.5 12C21.5 14.5 20.4 16.7 18.5 18.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+                      </svg>
+                      聞く
+                    </button>
+                  </div>
+                  <p class="bubble-en" lang="en" id="ai-opening">Long day? How are you holding up?</p>
+                  <p class="bubble-ja" id="ai-opening-ja">今日長かったね。調子どう？</p>
+                </div>
+              </div>
+
+              <!-- User textbook bubble (appears after step 1) -->
+              <div class="bubble-row bubble-row-you" id="user-sent-row" hidden>
+                <div class="bubble bubble-you">
+                  <div class="bubble-header">
+                    <span class="tag tag-yellow">教科書クセを検出</span>
+                  </div>
+                  <p class="bubble-en" lang="en" id="user-sent-en"></p>
+                </div>
+                <div class="avatar avatar-you" aria-hidden="true">You</div>
+              </div>
+
+              <!-- AI gentle feedback + rephrase card (appears after step 1) -->
+              <div class="bubble-row bubble-row-ai" id="ai-feedback-row" hidden>
+                <div class="avatar avatar-ai" aria-hidden="true">Sam</div>
+                <div class="feedback-card">
+                  <div class="feedback-top">
+                    <span class="tag tag-coral">それ、ちょっと硬いかも！</span>
+                    <div class="tone-toggle" role="group" aria-label="言い換えのトーンを切り替え">
+                      <button type="button" class="tone-btn active" data-tone="casual" aria-pressed="true">超フランク</button>
+                      <button type="button" class="tone-btn" data-tone="soft" aria-pressed="false">ちょっと柔らかめ</button>
+                    </div>
+                  </div>
+
+                  <div class="rephrase-box">
+                    <div class="rephrase-en-row">
+                      <p class="rephrase-en" lang="en" id="rephrase-en"></p>
+                      <button type="button" class="speak-btn speak-btn-accent" data-speak-target="rephrase-en" aria-label="言い換え表現を音声で聞く">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                          <path d="M11 5L6 9H2V15H6L11 19V5Z" fill="currentColor"/>
+                          <path d="M15.5 8.5C16.5 9.5 17 10.7 17 12C17 13.3 16.5 14.5 15.5 15.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+                        </svg>
+                        聞く
+                      </button>
+                    </div>
+                    <p class="rephrase-ja" id="rephrase-ja"></p>
+                  </div>
+
+                  <p class="feedback-note" id="feedback-note"></p>
+                </div>
+              </div>
+
+              <!-- User rephrased bubble (appears after step 2) -->
+              <div class="bubble-row bubble-row-you" id="user-retry-row" hidden>
+                <div class="bubble bubble-you bubble-you-graduated">
+                  <div class="bubble-header">
+                    <span class="tag tag-mint">言い直し完了！ 卒業ログ +1</span>
+                  </div>
+                  <p class="bubble-en" lang="en" id="user-retry-en"></p>
+                  <p class="bubble-ja bubble-ja-light" id="user-retry-reply"></p>
+                </div>
+                <div class="avatar avatar-you" aria-hidden="true">You</div>
+              </div>
+            </div>
+
+            <!-- Action dock -->
+            <div class="demo-dock" id="demo-dock">
+              <!-- Step 1 action -->
+              <div class="dock-state" id="dock-step-1">
+                <p class="dock-hint">よく言っちゃう「教科書英語」をタップして送信👇</p>
+                <button type="button" class="send-choice-btn" id="send-textbook-btn">
+                  <span class="send-choice-label">送信する</span>
+                  <span class="send-choice-en" lang="en" id="choice-en">I am very tired today. I want to go home and sleep.</span>
+                  <span class="send-choice-arrow" aria-hidden="true">↗</span>
+                </button>
+              </div>
+
+              <!-- Step 2 action -->
+              <div class="dock-state" id="dock-step-2" hidden>
+                <p class="dock-hint">気に入った言い方で、その場で言い直してみよう</p>
+                <button type="button" class="btn btn-mint btn-lg btn-block" id="retry-btn">
+                  この言い方で言い直す
+                  <span class="btn-sub-tag">+1 卒業ログ</span>
+                </button>
+              </div>
+
+              <!-- Step 3 action -->
+              <div class="dock-state dock-done" id="dock-step-3" hidden>
+                <div class="done-message">
+                  <span class="done-badge" aria-hidden="true">🎉</span>
+                  <div>
+                    <strong>ナイス！教科書クセを1回アップデートしました</strong>
+                    <p>下の「卒業ログ」にも反映されています。</p>
+                  </div>
+                </div>
+                <div class="done-actions">
+                  <button type="button" class="btn btn-outline" id="next-scenario-btn">次の場面をためす →</button>
+                  <a href="#graduation-log" class="btn btn-dark">卒業ログを見る</a>
+                </div>
+              </div>
+            </div>
+
+            <p class="speech-notice" id="speech-notice" role="status" aria-live="polite" hidden></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- S4: How it works -->
+    <section class="section how-section" aria-labelledby="how-title">
+      <div class="container">
+        <div class="section-head center">
+          <span class="eyebrow eyebrow-mint">つづきやすい仕組み</span>
+          <h2 id="how-title" class="section-title">1日3分。雑談しながら、<br class="mobile-break">少しずつ言い換えるだけ。</h2>
+        </div>
+
+        <ol class="steps-grid">
+          <li class="step-card">
+            <div class="step-num bg-yellow">1</div>
+            <h3>とりあえず話す</h3>
+            <p>中学英語のままでOK。止まらずに言いたいことを出してみる。</p>
+            <div class="step-mini-ui" aria-hidden="true">
+              <span class="mini-pill">“Wait a moment!”</span>
+            </div>
+          </li>
+          <li class="step-card">
+            <div class="step-num bg-coral">2</div>
+            <h3>軽くツッコミが入る</h3>
+            <p>会話を止めずに「今の、こっちの方が自然だよ」と友達感覚でヒントが届く。</p>
+            <div class="step-mini-ui" aria-hidden="true">
+              <span class="mini-pill mini-pill-coral">Hold on a sec の方が自然！</span>
+            </div>
+          </li>
+          <li class="step-card">
+            <div class="step-num bg-mint">3</div>
+            <h3>その場で言い直す</h3>
+            <p>口に出して上書きしたら完了。気づいたら教科書クセがひとつ減っている。</p>
+            <div class="step-mini-ui" aria-hidden="true">
+              <span class="mini-pill mini-pill-mint">✓ 卒業まであと1回</span>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- S5: Key Differentiator — Graduation Log -->
+    <section class="section log-section" id="graduation-log" aria-labelledby="log-title">
+      <div class="container log-grid">
+        <div class="log-copy">
+          <span class="eyebrow eyebrow-yellow">Offscriptだけの決め手</span>
+          <h2 id="log-title" class="section-title">「あ、また言ってた」が、<br>卒業メダルに変わる。</h2>
+          <p class="log-lead">
+            普通のAIチャットは、その場で直して終わり。<br>
+            Offscriptは、あなたが何度も使いがちな<strong>教科書クセ</strong>を自動で記録し、別の会話で自然な表現を使えたら「卒業！」になります。
+          </p>
+          <p class="log-sub">
+            「今、自分の英語のどこが硬いか」がひと目で見えるから、成長がちゃんと実感できます。
+          </p>
+
+          <div class="log-stats" aria-live="polite">
+            <div class="stat-chip">
+              <span class="stat-value" id="stat-graduated">1</span>
+              <span class="stat-label">卒業したクセ</span>
+            </div>
+            <div class="stat-chip">
+              <span class="stat-value" id="stat-total-demo">0 / 3</span>
+              <span class="stat-label">デモ体験済み</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Graduation Log Mock Card -->
+        <div class="log-board" aria-label="教科書クセ卒業ログの画面サンプル">
+          <div class="log-board-header">
+            <div>
+              <p class="log-board-title">マイ・卒業ログ</p>
+              <p class="log-board-caption">デモを言い直すとリアルタイムで更新されます</p>
+            </div>
+            <button type="button" class="reset-log-btn" id="reset-log-btn">リセット</button>
+          </div>
+
+          <ul class="log-list" id="log-list">
+            <li class="log-item" data-log-id="tired">
+              <div class="log-item-main">
+                <div class="log-pair">
+                  <span class="log-from" lang="en">I am very tired</span>
+                  <span class="log-arrow" aria-hidden="true">→</span>
+                  <span class="log-to" lang="en">I’m wiped</span>
+                </div>
+                <span class="status-badge badge-orange" data-status-badge>卒業まであと1回</span>
+              </div>
+              <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="3" aria-valuenow="2" aria-label="I am very tired の卒業進捗">
+                <div class="progress-fill fill-coral" style="--progress: 66.6%"></div>
+              </div>
+              <p class="log-count" data-log-count>2 / 3 回 自然に言い直し</p>
+            </li>
+
+            <li class="log-item is-graduated" data-log-id="agree">
+              <div class="log-item-main">
+                <div class="log-pair">
+                  <span class="log-from" lang="en">I agree with you</span>
+                  <span class="log-arrow" aria-hidden="true">→</span>
+                  <span class="log-to" lang="en">I’m with you on that</span>
+                </div>
+                <span class="status-badge badge-mint" data-status-badge>✓ 卒業！</span>
+              </div>
+              <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="3" aria-valuenow="3" aria-label="I agree with you の卒業進捗">
+                <div class="progress-fill fill-mint" style="--progress: 100%"></div>
+              </div>
+              <p class="log-count" data-log-count>3 / 3 回 クリア・定着済み</p>
+            </li>
+
+            <li class="log-item" data-log-id="forgot">
+              <div class="log-item-main">
+                <div class="log-pair">
+                  <span class="log-from" lang="en">Wait a moment</span>
+                  <span class="log-arrow" aria-hidden="true">→</span>
+                  <span class="log-to" lang="en">Hold on a sec</span>
+                </div>
+                <span class="status-badge badge-purple" data-status-badge>言い換え中</span>
+              </div>
+              <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="3" aria-valuenow="1" aria-label="Wait a moment の卒業進捗">
+                <div class="progress-fill fill-purple" style="--progress: 33.3%"></div>
+              </div>
+              <p class="log-count" data-log-count>1 / 3 回 自然に言い直し</p>
+            </li>
+
+            <li class="log-item" data-log-id="interesting">
+              <div class="log-item-main">
+                <div class="log-pair">
+                  <span class="log-from" lang="en">Very interesting</span>
+                  <span class="log-arrow" aria-hidden="true">→</span>
+                  <span class="log-to" lang="en">That’s wild / So cool</span>
+                </div>
+                <span class="status-badge badge-yellow">よく出がち</span>
+              </div>
+              <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="3" aria-valuenow="0" aria-label="Very interesting の卒業進捗">
+                <div class="progress-fill fill-yellow" style="--progress: 12%"></div>
+              </div>
+              <p class="log-count">0 / 3 回 これからチャレンジ</p>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- S6: FAQ -->
+    <section class="section faq-section" id="faq" aria-labelledby="faq-heading">
+      <div class="container faq-container">
+        <div class="section-head center">
+          <span class="eyebrow eyebrow-purple">よくある質問</span>
+          <h2 id="faq-heading" class="section-title">気になること、まとめました。</h2>
+        </div>
+
+        <div class="accordion">
+          <details open>
+            <summary>普通のChatGPTの音声会話と何が違うの？</summary>
+            <div class="accordion-body">
+              <p>会話して終わりではなく、「あなたが繰り返し使ってしまう教科書クセ」を自動で溜めて、卒業するまで追跡できる点です。毎回プロンプトで添削のしかたを指示する手間もいりません。</p>
+            </div>
+          </details>
+
+          <details>
+            <summary>間違いだらけの英語でも大丈夫？</summary>
+            <div class="accordion-body">
+              <p>大丈夫です。文法テストのように採点するのではなく、まずは伝わったことを認めつつ「友達ならこう言うよ」と1つだけ軽く提案します。</p>
+            </div>
+          </details>
+
+          <details>
+            <summary>いつごろ使えますか？</summary>
+            <div class="accordion-body">
+              <p>現在プロトタイプを開発中です。先行アクセスに登録いただいた方から順番にご案内します（登録は無料・いつでも解除できます）。</p>
+            </div>
+          </details>
+
+          <details>
+            <summary>1日どれくらい時間が必要？</summary>
+            <div class="accordion-body">
+              <p>1セッション3〜5分を想定しています。通勤前や寝る前に1往復だけでも卒業ログは進みます。</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- S7: Closing CTA / Waitlist -->
+    <section class="section waitlist-section" id="waitlist" aria-labelledby="waitlist-title">
+      <div class="container">
+        <div class="waitlist-card">
+          <div class="waitlist-deco deco-1" aria-hidden="true">✦</div>
+          <div class="waitlist-deco deco-2" aria-hidden="true">“Totally!”</div>
+
+          <span class="pill-badge pill-white">先行アクセス募集中</span>
+          <h2 id="waitlist-title" class="waitlist-title">あなたの「教科書クセ」、<br>何個あるか見てみない？</h2>
+          <p class="waitlist-desc">
+            先行アクセスの案内をメールでお届けします。リリース前に、最初に試せるメンバーを募集中です。
+          </p>
+
+          <form class="waitlist-form" id="waitlist-form" novalidate>
+            <div class="form-field">
+              <label for="waitlist-email" class="visually-hidden">メールアドレス</label>
+              <span id="email-hint" class="field-hint">例：you@example.com（先行案内のみ送信します）</span>
+              <div class="form-row">
+                <input
+                  type="email"
+                  id="waitlist-email"
+                  name="email"
+                  required
+                  autocomplete="email"
+                  placeholder="メールアドレスを入力"
+                  aria-describedby="email-hint"
+                  data-error="email-error"
+                  class="email-input"
+                >
+                <button type="submit" class="btn btn-dark btn-lg submit-btn">
+                  先行アクセスに登録する
+                </button>
+              </div>
+              <div id="email-error" class="error-msg">
+                <span role="img" aria-label="エラー">⚠</span> you@example.com の形式でメールアドレスを入力してください。
+              </div>
+            </div>
+          </form>
+
+          <div class="waitlist-success" id="waitlist-success" hidden role="status" aria-live="polite">
+            <span class="success-icon" aria-hidden="true">✓</span>
+            <div>
+              <strong>登録できました！</strong>
+              <p><span id="registered-email"></span> 宛てに、公開準備が整い次第ご案内をお送りします。（現在はモック動作のため送信は行われません）</p>
+            </div>
+            <button type="button" class="link-reset" id="reset-waitlist-btn">別のアドレスで試す</button>
+          </div>
+
+          <p class="waitlist-safe">無料・スパムなし・いつでも解除できます</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <rect x="2" y="3" width="20" height="15" rx="6" fill="#FF5C35"/>
+            <path d="M8 18L6 22L12.5 18H8Z" fill="#FF5C35"/>
+            <path d="M7.5 10.5C8.7 8.8 10.5 8.8 12 10.5C13.5 12.2 15.3 12.2 16.5 10.5" stroke="#FFFDF8" stroke-width="2.4" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="brand-name">Offscript</span>
+      </div>
+      <p class="footer-copy">コンセプト検証用プロトタイプ LP — 教科書英語から卒業するための英会話アプリ</p>
+    </div>
+  </footer>
+
+  <!-- Single polite live region for blur validation announcements -->
+  <div id="a11y-announcer" aria-live="polite" class="visually-hidden"></div>
+
+  <!-- Confetti layer for graduation moments -->
+  <div id="confetti-layer" class="confetti-layer" aria-hidden="true"></div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
