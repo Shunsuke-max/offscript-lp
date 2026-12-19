@@ -39,11 +39,24 @@ offscript-lp/
 - [x] Firebase プロジェクト作成（`offscript-jp`）・Firestore DB作成（`asia-northeast1`）・ルールデプロイ
 - [x] `app.js` の `FIREBASE_CONFIG` を設定して本番接続
 - [x] 「Googleで1タップ登録」（Firebase Auth Google Sign-In）を実装・有効化
-- [ ] Firebase Console（Authentication → Settings → Authorized domains）に `shunsuke-max.github.io` を追加
+- [x] Firebase Analytics（GA4カスタムイベント）＆ Firebase App Check（reCAPTCHA v3）の組み込み
+- [ ] Firebase Console で Google Analytics を有効化し、`measurementId` を `app.js` に設定
+- [ ] Firebase Console（App Check）で reCAPTCHA v3 サイトキーを取得し、`APP_CHECK_SITE_KEY` を設定 → 動作確認後に強制（Enforce）をON
+- [x] Firebase Console（Authentication → Settings → Authorized domains）に `shunsuke-max.github.io` を追加
 - [ ] 公開ページからテスト登録して Firestore コンソール（`waitlist`）で保存確認
-- [ ] 実計測の導入（アクセス数・ミニデモ完了数）
-- [ ] モバイル実機での表示・読み上げ音声の微調整
 - [ ] アプリ本体（Auth・こなれログ同期・AI会話MVP）の開発
+
+## Analytics（計測イベント一覧）
+
+`measurementId` 設定時に自動で送信される匿名イベント（メールアドレスやUIDは送信しません）：
+
+- `demo_send`（`scenario_id`）
+- `demo_tone_switch`（`scenario_id`, `tone`）
+- `demo_complete`（`scenario_id`, `tone`, `completed_total`）
+- `audio_play`（`scenario_id`, `target`, `speed`）
+- `nuance_select`（`level`）
+- `story_day_select`（`day`）
+- `waitlist_submit`（`method`: `google` / `email`, `demo_completed_count`）
 
 ## Firebase（Firestore）連携手順
 

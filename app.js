@@ -18,8 +18,12 @@
     storageBucket: 'offscript-jp.firebasestorage.app',
     messagingSenderId: '987299948978',
     appId: '1:987299948978:web:e2e3fcda644e9885b35cab',
+    // Firebase Console → Project Settings / Analytics を有効化後に measurementId を設定（例: 'G-XXXXXXXXXX'）
+    measurementId: '',
   };
   const FIRESTORE_DATABASE_ID = '(default)';
+  // Firebase Console → App Check → アプリ登録（reCAPTCHA v3）で取得したサイトキーを設定
+  const APP_CHECK_SITE_KEY = '';
 
   const isLiveWaitlist = Boolean(
     FIREBASE_CONFIG.apiKey.trim() &&
@@ -27,17 +31,82 @@
       FIREBASE_CONFIG.appId.trim()
   );
 
+  let firebaseAppPromise = null;
   let firebaseClientsPromise = null;
+  let analyticsClientPromise = null;
+
+  const getFirebaseApp = async () => {
+    if (!firebaseAppPromise) {
+      firebaseAppPromise = (async () => {
+        const { initializeApp } = await import(
+          `https://www.gstatic.com/firebasejs/${FIREBASE_SDK_VERSION}/firebase-app.js`
+        );
+        const app = initializeApp(FIREBASE_CONFIG);
+
+        // Bot protection: initialize App Check before Auth/Firestore calls when configured
+        if (APP_CHECK_SITE_KEY.trim()) {
+          try {
+            const { initializeAppCheck, ReCaptchaV3Provider } = await import(
+              `https://www.gstatic.com/firebasejs/${FIREBASE_SDK_VERSION}/firebase-app-check.js`
+            );
+            initializeAppCheck(app, {
+              provider: new ReCaptchaV3Provider(APP_CHECK_SITE_KEY.trim()),
+              isTokenAutoRefreshEnabled: true,
+            });
+          } catch {
+            // App Check init failure should not crash page UI
+          }
+        }
+        return app;
+      })();
+    }
+    return firebaseAppPromise;
+  };
+
+  const getAnalyticsClient = async () => {
+    if (!FIREBASE_CONFIG.measurementId.trim()) return null;
+    if (!analyticsClientPromise) {
+      analyticsClientPromise = (async () => {
+        try {
+          const [app, analyticsMod] = await Promise.all([
+            getFirebaseApp(),
+            import(`https://www.gstatic.com/firebasejs/${FIREBASE_SDK_VERSION}/firebase-analytics.js`),
+          ]);
+          const supported = await analyticsMod.isSupported();
+          if (!supported) return null;
+          return {
+            analytics: analyticsMod.getAnalytics(app),
+            logEvent: analyticsMod.logEvent,
+          };
+        } catch {
+          // Ad blockers or unsupported environments fail silently
+          return null;
+        }
+      })();
+    }
+    return analyticsClientPromise;
+  };
+
+  const trackEvent = (eventName, params = {}) => {
+    if (!FIREBASE_CONFIG.measurementId.trim()) return;
+    getAnalyticsClient().then((client) => {
+      if (!client) return;
+      try {
+        client.logEvent(client.analytics, eventName, params);
+      } catch {
+        // ignore analytics errors
+      }
+    });
+  };
 
   const getFirebaseClients = async () => {
     if (!firebaseClientsPromise) {
       firebaseClientsPromise = (async () => {
-        const [{ initializeApp }, firestoreMod, authMod] = await Promise.all([
-          import(`https://www.gstatic.com/firebasejs/${FIREBASE_SDK_VERSION}/firebase-app.js`),
+        const [app, firestoreMod, authMod] = await Promise.all([
+          getFirebaseApp(),
           import(`https://www.gstatic.com/firebasejs/${FIREBASE_SDK_VERSION}/firebase-firestore.js`),
           import(`https://www.gstatic.com/firebasejs/${FIREBASE_SDK_VERSION}/firebase-auth.js`),
         ]);
-        const app = initializeApp(FIREBASE_CONFIG);
         const db = firestoreMod.getFirestore(app, FIRESTORE_DATABASE_ID);
         const auth = authMod.getAuth(app);
         return {
@@ -58,6 +127,11 @@
     }
     return firebaseClientsPromise;
   };
+
+  // Trigger page_view automatically once measurementId is configured
+  if (FIREBASE_CONFIG.measurementId.trim()) {
+    getAnalyticsClient();
+  }
 
   /* -----------------------------
    * 1. Hero Card Swap
@@ -554,12 +628,14 @@
         syncGraduationLog();
       }
       renderRephrase();
+      trackEvent('demo_tone_switch', { scenario_id: currentScenarioId, tone: currentTone });
     });
   });
 
   sendTextbookBtn?.addEventListener('click', () => {
     currentStep = 2;
     renderDemo();
+    trackEvent('demo_send', { scenario_id: currentScenarioId });
   });
 
   retryBtn?.addEventListener('click', () => {
@@ -571,6 +647,11 @@
     renderDemo();
     syncGraduationLog();
     burstConfetti(retryBtn);
+    trackEvent('demo_complete', {
+      scenario_id: currentScenarioId,
+      tone: currentTone,
+      completed_total: completedSet.size,
+    });
   });
 
   nextScenarioBtn?.addEventListener('click', () => {
@@ -613,6 +694,8 @@
       if (nuanceCaption && row.dataset.nuanceNote) {
         nuanceCaption.textContent = row.dataset.nuanceNote;
       }
+      const lvl = row.querySelector('.nuance-level')?.textContent?.trim() || '';
+      trackEvent('nuance_select', { level: lvl });
     });
   });
 
@@ -646,6 +729,7 @@
       storyTimerIds.forEach((id) => clearTimeout(id));
       storyTimerIds = [];
       setStoryDay(tab.dataset.storySelect);
+      trackEvent('story_day_select', { day: Number(tab.dataset.storySelect) });
     });
   });
 
@@ -814,6 +898,11 @@
 
       try {
         await audio.play();
+        trackEvent('audio_play', {
+          scenario_id: currentScenarioId,
+          target: targetId,
+          speed: playbackRate,
+        });
       } catch {
         if (activeAudio === audio) activeAudio = null;
         btn.classList.remove('is-speaking');
@@ -1022,6 +1111,7 @@
       }
       showWaitlistSuccess(user.email);
       burstConfetti(waitlistSuccess);
+      trackEvent('waitlist_submit', { method: 'google', demo_completed_count: demoCount });
     } catch (err) {
       const code = err?.code || '';
       if (code === 'auth/popup-closed-by-user' || code === 'auth/cancelled-popup-request') {
@@ -1096,6 +1186,10 @@
     }
     showWaitlistSuccess(email);
     burstConfetti(waitlistSuccess);
+    trackEvent('waitlist_submit', {
+      method: 'email',
+      demo_completed_count: Math.min(5, Math.max(0, Math.trunc(completedSet.size))),
+    });
   });
 
   resetWaitlistBtn?.addEventListener('click', () => {
