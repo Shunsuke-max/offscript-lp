@@ -139,8 +139,8 @@ const templates = [
       h1 { margin: 0; font-size: 74px; font-weight: 900; line-height: 1.24; letter-spacing: -0.03em; }
       .wave { position: relative; display: inline-block; z-index: 0; padding-inline: 4px; }
       .wave::after {
-        content: ""; position: absolute; left: -4px; right: -4px; bottom: 2px; height: 28px; z-index: -1;
-        background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 18' preserveAspectRatio='none'%3E%3Cpath d='M2 12C14 4 26 4 38 11C50 18 62 18 74 10C86 2 98 2 118 11' stroke='%23FFD84D' stroke-width='7' stroke-linecap='round' fill='none'/%3E%3C/svg%3E") no-repeat center / 100% 100%;
+        content: ""; position: absolute; left: -4px; right: -4px; bottom: 4px; height: 0.36em; z-index: -1;
+        border-radius: 6px; background: #ffd84d;
       }
       .foot { display: flex; align-items: flex-end; justify-content: space-between; }
       .sub { margin: 0; font-size: 24px; font-weight: 700; color: #555562; }
@@ -291,8 +291,8 @@ const templates = [
       h1 { margin: 0 0 20px; font-size: 56px; font-weight: 900; line-height: 1.24; letter-spacing: -0.03em; }
       .wave { position: relative; display: inline-block; z-index: 0; padding-inline: 2px; }
       .wave::after {
-        content: ""; position: absolute; left: -2px; right: -2px; bottom: 0; height: 22px; z-index: -1;
-        background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 18' preserveAspectRatio='none'%3E%3Cpath d='M2 12C14 4 26 4 38 11C50 18 62 18 74 10C86 2 98 2 118 11' stroke='%23D8FF3F' stroke-width='8' stroke-linecap='round' fill='none'/%3E%3C/svg%3E") no-repeat center / 100% 100%;
+        content: ""; position: absolute; left: -2px; right: -2px; bottom: 2px; height: 0.36em; z-index: -1;
+        border-radius: 5px; background: #ffd84d;
       }
       .chips { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 24px; }
       .chip {
@@ -820,8 +820,8 @@ const templates = [
       h1 { margin: 0 0 20px; font-size: 56px; font-weight: 900; line-height: 1.24; letter-spacing: -0.03em; }
       .wave { position: relative; display: inline-block; z-index: 0; padding-inline: 2px; }
       .wave::after {
-        content: ""; position: absolute; left: -3px; right: -3px; bottom: 0; height: 24px; z-index: -1;
-        background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 18' preserveAspectRatio='none'%3E%3Cpath d='M2 12C14 4 26 4 38 11C50 18 62 18 74 10C86 2 98 2 118 11' stroke='%23FFD84D' stroke-width='7' stroke-linecap='round' fill='none'/%3E%3C/svg%3E") no-repeat center / 100% 100%;
+        content: ""; position: absolute; left: -3px; right: -3px; bottom: 2px; height: 0.36em; z-index: -1;
+        border-radius: 5px; background: #ffd84d;
       }
       .sub { margin: 0 0 18px; font-size: 20px; font-weight: 700; color: #474754; line-height: 1.6; }
       .url { margin: 0; font-size: 16px; font-weight: 800; color: #555562; }
