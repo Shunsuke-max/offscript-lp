@@ -97,7 +97,6 @@
                   stroke-linejoin="round" />
               </svg>
             </a>
-            <a href="#waitlist" class="btn btn-outline btn-lg">先行登録する</a>
           </div>
           <p class="hero-note">マイクは不要・1分で体験できます</p>
         </div>
@@ -121,11 +120,11 @@
               <p class="chat-sub">そのまま通じる表現。別の言い方もあるよ。</p>
             </div>
 
-            <!-- Connector arrow button -->
-            <button type="button" class="swap-trigger" id="hero-swap-btn" aria-label="別の言い換え例を見る">
-              <span class="swap-icon" aria-hidden="true">↓</span>
-              <span class="swap-text">タップで別の例を見る</span>
-            </button>
+            <!-- Static connector pill -->
+            <div class="swap-trigger swap-static" aria-hidden="true">
+              <span class="swap-icon">↓</span>
+              <span class="swap-text">こんな言い方もあるよ</span>
+            </div>
 
             <!-- After bubble -->
             <div class="chat-card chat-card-after" id="hero-after" aria-live="polite">
@@ -133,19 +132,6 @@
                 <span class="avatar avatar-ai" aria-hidden="true">Sam</span>
                 <span class="meta-label">Sam（友達AI）の別案</span>
                 <div class="inline-actions">
-                  <button type="button" class="copy-btn" data-copy-target="hero-after-en" data-copy-source="hero"
-                    aria-label="この表現をコピー">
-                    <svg class="icon-copy" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                      stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                      <rect x="9" y="9" width="13" height="13" rx="3" />
-                      <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
-                    </svg>
-                    <svg class="icon-check" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                      stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                      <path d="M20 6 9 17l-5-5" />
-                    </svg>
-                    <span class="copy-label">コピー</span>
-                  </button>
                   <button type="button" class="speak-btn speak-btn-accent" id="hero-speak-btn" aria-label="この表現を音声で聴く">
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                       <path d="M11 5L6 9H2V15H6L11 19V5Z" fill="currentColor" />
@@ -323,7 +309,7 @@
         <div class="section-head center">
           <span class="eyebrow eyebrow-cobalt">Try it on.</span>
           <h2 id="demo-title" class="section-title">1往復だけ、試してみよう。</h2>
-          <p class="section-desc">場面を選んで、タップで体験。マイクはいりません。</p>
+          <p class="section-desc">場面を選んで、タップで体験。<br class="mobile-break">マイクはいりません。</p>
         </div>
 
         <div class="demo-stage-wrap">
@@ -358,32 +344,6 @@
                 <span class="tab-label">わかる、それ</span>
                 <span class="tab-done" aria-label="体験済み" hidden>✓</span>
               </button>
-              <button type="button" role="tab" id="tab-forgot" aria-selected="false" tabindex="-1"
-                data-scenario="forgot" class="demo-tab">
-                <span class="tab-emoji" aria-hidden="true">
-                  <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
-                    stroke-linecap="round" stroke-linejoin="round">
-                    <circle cx="12" cy="12" r="9.5" />
-                    <path d="M9.5 9.2a2.6 2.6 0 0 1 5 .8c0 1.7-2.5 2.2-2.5 3.8" />
-                    <path d="M12 17.2h.01" />
-                  </svg>
-                </span>
-                <span class="tab-label">ど忘れした</span>
-                <span class="tab-done" aria-label="体験済み" hidden>✓</span>
-              </button>
-              <button type="button" role="tab" id="tab-invite" aria-selected="false" tabindex="-1"
-                data-scenario="invite" class="demo-tab">
-                <span class="tab-emoji" aria-hidden="true">
-                  <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
-                    stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M17 8h1a3.5 3.5 0 1 1 0 7h-1" />
-                    <path d="M4 8h13v8a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V8Z" />
-                    <path d="M7 2v3M11 2v3M15 2v3" />
-                  </svg>
-                </span>
-                <span class="tab-label">コーヒー行こ</span>
-                <span class="tab-done" aria-label="体験済み" hidden>✓</span>
-              </button>
               <button type="button" role="tab" id="tab-decline" aria-selected="false" tabindex="-1"
                 data-scenario="decline" class="demo-tab">
                 <span class="tab-emoji" aria-hidden="true">
@@ -413,7 +373,7 @@
               <div class="demo-bar-right">
                 <div class="demo-progress-count">
                   <span class="dot-mint" aria-hidden="true"></span>
-                  体験済み：<strong id="demo-completed-count">0</strong> / 5
+                  体験済み：<strong id="demo-completed-count">0</strong> / 3
                 </div>
               </div>
             </div>
@@ -471,21 +431,6 @@
                       <div class="rephrase-en-row">
                         <p class="rephrase-en" lang="en" id="rephrase-en"></p>
                         <div class="inline-actions">
-                          <button type="button" class="copy-btn" data-copy-target="rephrase-en" data-copy-source="demo"
-                            aria-label="言い換え表現をコピー">
-                            <svg class="icon-copy" width="13" height="13" viewBox="0 0 24 24" fill="none"
-                              stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"
-                              aria-hidden="true">
-                              <rect x="9" y="9" width="13" height="13" rx="3" />
-                              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
-                            </svg>
-                            <svg class="icon-check" width="13" height="13" viewBox="0 0 24 24" fill="none"
-                              stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"
-                              aria-hidden="true">
-                              <path d="M20 6 9 17l-5-5" />
-                            </svg>
-                            <span class="copy-label">コピー</span>
-                          </button>
                           <button type="button" class="speak-btn speak-btn-accent" data-speak-target="rephrase-en"
                             aria-label="言い換え表現を音声で聴く">
                             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -563,7 +508,6 @@
                   </div>
                   <div class="done-actions">
                     <button type="button" class="btn btn-outline" id="next-scenario-btn">次の場面へ →</button>
-                    <a href="#graduation-log" class="btn btn-dark">こなれログを見る</a>
                     <a href="#waitlist" class="btn btn-coral">先行登録へ</a>
                   </div>
                 </div>
@@ -648,7 +592,7 @@
                 <span class="stat-label">こなれた表現</span>
               </div>
               <div class="stat-chip">
-                <span class="stat-value" id="stat-total-demo">0 / 5</span>
+                <span class="stat-value" id="stat-total-demo">0 / 3</span>
                 <span class="stat-label">体験した場面</span>
               </div>
             </div>
@@ -661,7 +605,6 @@
                 <p class="log-board-title">マイ・こなれログ</p>
                 <p class="log-board-caption">上のデモを試すと反映されます</p>
               </div>
-              <button type="button" class="reset-log-btn" id="reset-log-btn">リセット</button>
             </div>
 
             <ul class="log-list" id="log-list">
@@ -848,11 +791,6 @@
               <p>表現のまとめカードと<br>スマホ版アプリ</p>
             </div>
           </div>
-
-          <a class="note-link" href="https://github.com/Shunsuke-max/offscript-lp" target="_blank"
-            rel="noopener noreferrer">
-            つくっている様子を見る（GitHub） →
-          </a>
         </div>
       </div>
     </section>

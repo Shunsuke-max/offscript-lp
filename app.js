@@ -133,90 +133,16 @@
   }
 
   /* -----------------------------
-   * 1. Hero Card Swap
+   * 1. Hero Card Audio
    * ----------------------------- */
-  const heroExamples = [
-    {
-      vibe: 'VIBE: CHILL ✦',
-      audio: 'audio/tired-casual.mp3',
-      beforeEn: '“I am very tired today.”',
-      beforeSub: 'そのまま通じる表現。別の言い方もあるよ。',
-      afterEn: '“I’m wiped today.”',
-      afterTip: '「もうヘトヘト」がそのまま伝わるよ。',
-    },
-    {
-      vibe: 'VIBE: HONEST ✦',
-      audio: 'audio/agree-casual.mp3',
-      beforeEn: '“I agree with your opinion.”',
-      beforeSub: '丁寧な表現。もう少し気楽に返したいときの別案。',
-      afterEn: '“I’m with you on that.”',
-      afterTip: '「ほんとそれ！」と気軽に返せる定番フレーズ。',
-    },
-    {
-      vibe: 'VIBE: QUICK ✦',
-      audio: 'audio/forgot-casual.mp3',
-      beforeEn: '“Please wait a moment.”',
-      beforeSub: '丁寧だけど、友達同士だと少しだけ硬めに聞こえることも。',
-      afterEn: '“Hold on a sec!”',
-      afterTip: 'とっさの間つなぎにぴったり。',
-    },
-    {
-      vibe: 'VIBE: LIGHT ✦',
-      audio: 'audio/decline-casual.mp3',
-      beforeEn: '“I cannot go because I am busy.”',
-      beforeSub: 'はっきり伝えるにはOK。明るくまた今度にしたいときの一手。',
-      afterEn: '“Rain check? I’m swamped.”',
-      afterTip: '「また今度にしよう」を、明るく軽く伝える表現。',
-    },
-  ];
-
-  let heroIdx = 0;
-  const heroSwapBtn = document.getElementById('hero-swap-btn');
   const heroSpeakBtn = document.getElementById('hero-speak-btn');
-  const heroBefore = document.getElementById('hero-before');
-  const heroAfter = document.getElementById('hero-after');
-  const heroAfterEn = document.getElementById('hero-after-en');
-  const heroAfterTip = document.getElementById('hero-after-tip');
-  const heroVibeSticker = document.getElementById('hero-vibe-sticker');
-
-  const triggerCardPop = (el) => {
-    if (!el) return;
-    el.classList.remove('card-pop');
-    // Force reflow so animation replays cleanly
-    void el.offsetWidth;
-    el.classList.add('card-pop');
-  };
-
-  heroSwapBtn?.addEventListener('click', () => {
-    heroIdx = (heroIdx + 1) % heroExamples.length;
-    const item = heroExamples[heroIdx];
-    const beforeEnEl = heroBefore.querySelector('.chat-en');
-    const beforeSubEl = heroBefore.querySelector('.chat-sub');
-    beforeEnEl.textContent = item.beforeEn;
-    beforeSubEl.textContent = item.beforeSub;
-    heroAfterEn.textContent = item.afterEn;
-    heroAfterTip.textContent = item.afterTip;
-    if (heroVibeSticker) {
-      heroVibeSticker.textContent = item.vibe;
-      heroVibeSticker.classList.remove('sticker-slap');
-      void heroVibeSticker.offsetWidth;
-      heroVibeSticker.classList.add('sticker-slap');
-    }
-    if (heroSpeakBtn?.classList.contains('is-speaking')) {
-      stopCurrentAudio();
-    }
-    triggerCardPop(heroBefore);
-    triggerCardPop(heroAfter);
-  });
-
   heroSpeakBtn?.addEventListener('click', () => {
-    const item = heroExamples[heroIdx];
     const wasSpeaking = heroSpeakBtn.classList.contains('is-speaking');
     stopCurrentAudio();
-    if (wasSpeaking || !item) return;
-    playAudioFile(item.audio, heroSpeakBtn, {
-      fallbackText: item.afterEn.replace(/[“”]/g, ''),
-      eventParams: { scenario_id: 'hero', target: item.vibe },
+    if (wasSpeaking) return;
+    playAudioFile('audio/tired-casual.mp3', heroSpeakBtn, {
+      fallbackText: "I'm wiped today.",
+      eventParams: { scenario_id: 'hero', target: 'VIBE: CHILL ✦' },
     });
   });
 
@@ -351,14 +277,14 @@
     },
   };
 
-  const scenarioOrder = ['tired', 'agree', 'forgot', 'invite', 'decline'];
+  const scenarioOrder = ['tired', 'agree', 'decline'];
 
   let completedSet = new Set();
   let chosenTones = {};
   try {
     const saved = JSON.parse(localStorage.getItem(STORAGE_KEY_DEMO) || '[]');
     if (Array.isArray(saved)) {
-      completedSet = new Set(saved.filter((id) => scenarios[id]));
+      completedSet = new Set(saved.filter((id) => scenarioOrder.includes(id)));
     }
     const savedTones = JSON.parse(localStorage.getItem(STORAGE_KEY_TONES) || '{}');
     if (savedTones && typeof savedTones === 'object') {
@@ -483,14 +409,13 @@
       stepIndicator.textContent = '3 / 3：試せた！ こなれログに追加済み';
     }
 
-    // Next scenario button label
+    // Next scenario button label (hide once all 3 scenarios are done so waitlist CTA stands alone)
     const idx = scenarioOrder.indexOf(currentScenarioId);
     const allDone = completedSet.size === scenarioOrder.length;
-    nextScenarioBtn.textContent = allDone
-      ? '別の場面をもう一度見る →'
-      : idx === scenarioOrder.length - 1
-        ? '最初の場面へ戻る →'
-        : '次の場面へ →';
+    nextScenarioBtn.hidden = allDone;
+    nextScenarioBtn.textContent = idx === scenarioOrder.length - 1
+      ? '最初の場面へ →'
+      : '次の場面へ →';
 
     completedCountEl.textContent = String(completedSet.size);
     hideSpeechNotice();
@@ -501,7 +426,6 @@
    * ----------------------------- */
   const statGraduatedEl = document.getElementById('stat-graduated');
   const statTotalDemoEl = document.getElementById('stat-total-demo');
-  const resetLogBtn = document.getElementById('reset-log-btn');
 
   const syncGraduationLog = () => {
     let graduatedCount = 0;
@@ -684,17 +608,6 @@
       currentStep = 1;
       renderDemo();
     }
-  });
-
-  resetLogBtn?.addEventListener('click', () => {
-    completedSet.clear();
-    chosenTones = {};
-    persistCompleted();
-    persistTones();
-    currentTone = 'casual';
-    currentStep = 1;
-    renderDemo();
-    syncGraduationLog();
   });
 
   /* -----------------------------
@@ -1206,69 +1119,7 @@
   syncGraduationLog();
 
   /* -----------------------------
-   * 8. One-Tap Phrase Copy ("Copied!")
-   * ----------------------------- */
-  const copyTextSafely = async (text) => {
-    if (navigator.clipboard?.writeText) {
-      try {
-        await navigator.clipboard.writeText(text);
-        return true;
-      } catch {
-        // fall back to execCommand below
-      }
-    }
-    const ta = document.createElement('textarea');
-    ta.value = text;
-    ta.setAttribute('readonly', '');
-    ta.style.position = 'fixed';
-    ta.style.left = '-9999px';
-    document.body.appendChild(ta);
-    ta.select();
-    let ok = false;
-    try {
-      ok = document.execCommand('copy');
-    } catch {
-      ok = false;
-    }
-    ta.remove();
-    return ok;
-  };
-
-  const copyTimers = new WeakMap();
-
-  document.querySelectorAll('.copy-btn').forEach((btn) => {
-    btn.addEventListener('click', async () => {
-      const targetId = btn.dataset.copyTarget;
-      const targetEl = document.getElementById(targetId);
-      const raw = targetEl?.textContent?.trim() || '';
-      const clean = raw.replace(/^[“"]+|[”"]+$/g, '');
-      if (!clean) return;
-
-      const labelEl = btn.querySelector('.copy-label');
-      const ok = await copyTextSafely(clean);
-      if (!ok) return;
-
-      clearTimeout(copyTimers.get(btn));
-      btn.classList.remove('is-copied');
-      void btn.offsetWidth;
-      btn.classList.add('is-copied');
-      if (labelEl) labelEl.textContent = 'Copied!';
-
-      trackEvent('phrase_copy', {
-        source: btn.dataset.copySource || 'lp',
-        phrase: clean,
-      });
-
-      const timer = window.setTimeout(() => {
-        btn.classList.remove('is-copied');
-        if (labelEl) labelEl.textContent = 'コピー';
-      }, 1600);
-      copyTimers.set(btn, timer);
-    });
-  });
-
-  /* -----------------------------
-   * 9. Subtle Scroll Reveal (reduced-motion safe)
+   * 8. Subtle Scroll Reveal (reduced-motion safe)
    * ----------------------------- */
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {

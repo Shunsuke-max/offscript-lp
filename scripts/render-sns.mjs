@@ -341,7 +341,7 @@ const templates = [
             <p class="kicker serif">Try it with sound.</p>
             <h1>声の感じまで、<br><span class="wave">音で試せる。</span></h1>
             <div class="chips">
-              <span class="chip">5つの場面</span>
+              <span class="chip">3つの場面</span>
               <span class="chip">5通りの言い方</span>
               <span class="chip lime">音付きで聴ける</span>
             </div>
