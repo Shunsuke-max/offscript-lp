@@ -1119,8 +1119,31 @@
   syncGraduationLog();
 
   /* -----------------------------
-   * 8. Subtle Scroll Reveal (reduced-motion safe)
+   * 8. Scroll Progress Bar & Subtle Reveal (reduced-motion safe)
    * ----------------------------- */
+  const scrollProgressEl = document.getElementById('scroll-progress');
+  if (scrollProgressEl) {
+    let ticking = false;
+    const updateScrollProgress = () => {
+      const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+      const ratio = scrollable > 0 ? Math.min(1, Math.max(0, window.scrollY / scrollable)) : 0;
+      scrollProgressEl.style.transform = `scaleX(${ratio})`;
+      ticking = false;
+    };
+    window.addEventListener(
+      'scroll',
+      () => {
+        if (!ticking) {
+          ticking = true;
+          window.requestAnimationFrame(updateScrollProgress);
+        }
+      },
+      { passive: true }
+    );
+    window.addEventListener('resize', updateScrollProgress, { passive: true });
+    updateScrollProgress();
+  }
+
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
       stopCurrentAudio();
