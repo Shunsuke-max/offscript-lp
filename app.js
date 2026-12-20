@@ -727,50 +727,8 @@
   });
 
   /* -----------------------------
-   * 5c. Day 1 -> Day 3 -> Day 14 Story Timeline
+   * 5c. Day 1 -> Day 3 -> Day 14 Story Timeline (static display for effortless reading)
    * ----------------------------- */
-  const storyDays = ['1', '3', '14'];
-  const storyTabs = Array.from(document.querySelectorAll('[data-story-select]'));
-  const storySteps = Array.from(document.querySelectorAll('[data-story-day]'));
-  const storyMilestone = document.getElementById('story-milestone');
-  const storyReplayBtn = document.getElementById('story-replay-btn');
-  let storyTimerIds = [];
-
-  const setStoryDay = (targetDay) => {
-    const targetIdx = storyDays.indexOf(String(targetDay));
-    storyTabs.forEach((tab) => {
-      tab.setAttribute('aria-pressed', String(tab.dataset.storySelect === String(targetDay)));
-    });
-    storySteps.forEach((step) => {
-      const idx = storyDays.indexOf(step.dataset.storyDay);
-      step.classList.toggle('is-reached', idx <= targetIdx);
-      step.classList.toggle('is-current', idx === targetIdx);
-    });
-    if (storyMilestone) {
-      storyMilestone.hidden = String(targetDay) !== '14';
-    }
-  };
-
-  storyTabs.forEach((tab) => {
-    tab.addEventListener('click', () => {
-      storyTimerIds.forEach((id) => clearTimeout(id));
-      storyTimerIds = [];
-      setStoryDay(tab.dataset.storySelect);
-      trackEvent('story_day_select', { day: Number(tab.dataset.storySelect) });
-    });
-  });
-
-  storyReplayBtn?.addEventListener('click', () => {
-    storyTimerIds.forEach((id) => clearTimeout(id));
-    storyTimerIds = [];
-    setStoryDay('1');
-    storyTimerIds.push(
-      window.setTimeout(() => setStoryDay('3'), 1200),
-      window.setTimeout(() => setStoryDay('14'), 2500)
-    );
-  });
-
-  setStoryDay('14');
 
   /* -----------------------------
    * 6. Natural Audio Playback (Pre-generated Neural MP3 + Web Speech Fallback)
