@@ -197,7 +197,7 @@
           reply: 'Sam: Yeah, total vibe upgrade.',
         },
       },
-      baseCount: 3,
+      baseCount: 2,
       maxCount: 3,
     },
     forgot: {
@@ -805,8 +805,14 @@
    * 7. Waitlist Form Validation (Modern :user-invalid + ARIA sync)
    * ----------------------------- */
   const waitlistAuthWrap = document.getElementById('waitlist-auth-wrap');
+  const authScopeNote = document.getElementById('auth-scope-note');
   const googleWaitlistBtn = document.getElementById('google-waitlist-btn');
   const googleWaitlistLabel = document.getElementById('google-waitlist-label');
+  const FIRESTORE_EMAIL_RE = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9-]+(\.[a-zA-Z0-9-]+)*\.[a-zA-Z]{2,}$/;
+  const isInAppBrowser = /Instagram|FBAN|FBAV|Line\/|Twitter|MicroMessenger/i.test(navigator.userAgent || '');
+  if (isInAppBrowser && authScopeNote) {
+    authScopeNote.textContent = 'アプリ内ブラウザではGoogle登録が開けないことがあります。その場合は下のメール欄をご利用ください。';
+  }
   const waitlistForm = document.getElementById('waitlist-form');
   const waitlistEmail = document.getElementById('waitlist-email');
   const waitlistSuccess = document.getElementById('waitlist-success');
@@ -974,6 +980,7 @@
         serverTimestamp,
         GoogleAuthProvider,
         signInWithPopup,
+        signOut,
       } = await getFirebaseClients();
 
       const provider = new GoogleAuthProvider();
@@ -1009,6 +1016,12 @@
       }
 
       try {
+        await signOut(auth);
+      } catch {
+        // ignore signOut cleanup error
+      }
+
+      try {
         localStorage.setItem(STORAGE_KEY_EMAIL, maskEmail(user.email));
       } catch {
         // ignore storage errors
@@ -1029,8 +1042,12 @@
         showWaitlistNetworkError('ただいまGoogleでの登録を準備中です。下のメール欄からご登録ください。');
         return;
       }
-      if (code === 'auth/popup-blocked') {
-        showWaitlistNetworkError('ログイン画面を開けませんでした。下のメール欄からご登録ください。');
+      if (
+        code === 'auth/popup-blocked' ||
+        code === 'auth/operation-not-supported-in-this-environment' ||
+        code === 'auth/web-storage-unsupported'
+      ) {
+        showWaitlistNetworkError('このブラウザではGoogle登録を開けませんでした。Safari / Chrome で開くか、下のメール欄からご登録ください。');
         return;
       }
       firebaseClientsPromise = null;
@@ -1054,6 +1071,16 @@
     }
 
     const email = waitlistEmail.value.trim();
+    const normalizedEmail = email.toLowerCase();
+    if (!FIRESTORE_EMAIL_RE.test(normalizedEmail) || normalizedEmail.length > 254) {
+      dirtyState.set(waitlistEmail, { interacted: true, blurred: true });
+      waitlistEmail.classList.add('user-invalid-fallback');
+      waitlistEmail.setAttribute('aria-invalid', 'true');
+      linkError(waitlistEmail, true);
+      showWaitlistNetworkError('有効なメールアドレスの形式で入力してください（例：you@example.com）。');
+      waitlistEmail.focus();
+      return;
+    }
     if (waitlistNetworkError) waitlistNetworkError.hidden = true;
 
     if (isLiveWaitlist) {
@@ -1066,14 +1093,18 @@
       try {
         const { db, collection, addDoc, serverTimestamp } = await getFirebaseClients();
         await addDoc(collection(db, 'waitlist'), {
-          email: email.toLowerCase(),
+          email: normalizedEmail,
           demoCompletedCount: Math.min(3, Math.max(0, Math.trunc(completedSet.size))),
           source: 'offscript-lp',
           createdAt: serverTimestamp(),
         });
-      } catch {
+      } catch (err) {
         firebaseClientsPromise = null;
-        showWaitlistNetworkError('登録できませんでした。ネット接続を確認して、もう一度お試しください。');
+        if (err?.code === 'permission-denied') {
+          showWaitlistNetworkError('登録を完了できませんでした。メールアドレスを確認のうえ、もう一度お試しください。');
+        } else {
+          showWaitlistNetworkError('登録できませんでした。ネット接続を確認して、もう一度お試しください。');
+        }
         return;
       } finally {
         if (waitlistSubmitBtn) {

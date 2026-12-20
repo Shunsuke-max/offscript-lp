@@ -1821,6 +1821,11 @@ a {
   font-weight: 600;
 }
 
+.log-sample-tag {
+  flex-shrink: 0;
+  align-self: flex-start;
+}
+
 .reset-log-btn {
   border: 1.5px solid rgba(23, 23, 28, 0.25);
   background: var(--bg-soft);
@@ -2486,7 +2491,19 @@ a {
 }
 
 .privacy-body p + p {
-  margin-top: 0.4rem;
+  margin-top: 0.45rem;
+}
+
+.privacy-body a {
+  color: var(--cobalt);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  overflow-wrap: anywhere;
+}
+
+.privacy-body a:hover {
+  color: var(--coral);
 }
 
 .note-link {
@@ -2959,11 +2976,26 @@ a {
   color: var(--ink-muted);
   font-weight: 600;
   text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.footer-mail {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.footer-mail:hover {
+  color: var(--coral);
 }
 
 @media (max-width: 680px) {
   .footer-copy {
     text-align: left;
+  }
+
+  .footer-sep {
+    display: none;
   }
 }
 

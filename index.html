@@ -54,7 +54,7 @@
           </svg>
         </span>
         <span class="brand-name">Off<em class="brand-script">script</em></span>
-        <span class="brand-beta">Beta</span>
+        <span class="brand-beta">Preview</span>
       </a>
 
       <nav class="header-nav" aria-label="ページ内ナビゲーション">
@@ -498,7 +498,7 @@
 
                 <!-- Step 2 action -->
                 <div class="dock-state" id="dock-step-2" hidden>
-                  <p class="dock-hint">気に入った言い方を、声に出して読んでみて</p>
+                  <p class="dock-hint">声に出さなくてもOK。気に入った言い方で返してみよう</p>
                   <button type="button" class="btn btn-mint btn-lg btn-block" id="retry-btn">
                     この言い方で返す
                     <span class="btn-sub-tag">+1</span>
@@ -602,7 +602,7 @@
 
             <div class="log-stats" aria-live="polite">
               <div class="stat-chip">
-                <span class="stat-value" id="stat-graduated">1</span>
+                <span class="stat-value" id="stat-graduated">0</span>
                 <span class="stat-label">こなれた表現</span>
               </div>
               <div class="stat-chip">
@@ -617,8 +617,9 @@
             <div class="log-board-header">
               <div>
                 <p class="log-board-title">マイ・こなれログ</p>
-                <p class="log-board-caption">上のデモを試すと反映されます</p>
+                <p class="log-board-caption">表示はサンプルです。上のデモを試すと反映されます</p>
               </div>
+              <span class="tag tag-yellow log-sample-tag">サンプル</span>
             </div>
 
             <ul class="log-list" id="log-list">
@@ -638,20 +639,20 @@
                 <p class="log-count" data-log-count>2 / 3 回 使えた</p>
               </li>
 
-              <li class="log-item is-graduated" data-log-id="agree">
+              <li class="log-item" data-log-id="agree">
                 <div class="log-item-main">
                   <div class="log-pair">
                     <span class="log-from" lang="en">I agree with you</span>
                     <span class="log-arrow" aria-hidden="true">→</span>
                     <span class="log-to" lang="en">I’m with you on that</span>
                   </div>
-                  <span class="status-badge badge-mint" data-status-badge>✓ こなれた！</span>
+                  <span class="status-badge badge-orange" data-status-badge>あと1回！</span>
                 </div>
-                <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="3" aria-valuenow="3"
+                <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="3" aria-valuenow="2"
                   aria-label="I agree with you のこなれ進捗">
-                  <div class="progress-fill fill-mint" style="--progress: 100%"></div>
+                  <div class="progress-fill fill-coral" style="--progress: 66.6%"></div>
                 </div>
-                <p class="log-count" data-log-count>3 / 3 回 自分のものに</p>
+                <p class="log-count" data-log-count>2 / 3 回 使えた</p>
               </li>
 
               <li class="log-item" data-log-id="forgot">
@@ -837,7 +838,7 @@
               </svg>
               <span id="google-waitlist-label">Googleで1タップ登録</span>
             </button>
-            <p class="auth-scope-note">受け取るのはメールアドレスだけです。</p>
+            <p class="auth-scope-note" id="auth-scope-note">保存するのはメールアドレスのみ（名前・アイコンは保存しません）。</p>
             <div class="auth-divider" aria-hidden="true">
               <span>またはメールで登録</span>
             </div>
@@ -882,12 +883,14 @@
           <details class="privacy-details">
             <summary>プライバシーについて</summary>
             <div class="privacy-body">
-              <p><strong>集めるもの：</strong>メールアドレスと、デモで試した回数（0〜3）のみ。ページの改善のため匿名の利用状況も確認しています。</p>
+              <p><strong>保存するもの：</strong>メールアドレス、デモで試した回数（0〜3）、登録方法・登録日時のみ。</p>
+              <p><strong>アクセス解析・ボット対策：</strong>ページ改善と不正送信防止のため、Google Analytics（GA4）と reCAPTCHA Enterprise を利用し、匿名の利用状況や Cookie を使用します（<a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google プライバシーポリシー</a>）。</p>
               <p><strong>使いみち：</strong>公開時のご案内と、初期テストのお願いにのみ使います。第三者への共有や販売は行いません。</p>
-              <p><strong>削除したいとき：</strong>ご案内メールへの返信でいつでも削除できます。</p>
+              <p><strong>お問い合わせ・削除依頼：</strong><a href="mailto:offscript.team.contact@gmail.com">offscript.team.contact@gmail.com</a> までご連絡ください。</p>
             </div>
           </details>
           <p class="recaptcha-note">
+            ボット対策のため reCAPTCHA を利用しています。<br>
             This site is protected by reCAPTCHA and the Google
             <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Privacy Policy</a>
             and
@@ -920,17 +923,18 @@
           </svg>
         </span>
         <span class="brand-name">Off<em class="brand-script">script</em></span>
-        <span class="brand-beta">Beta</span>
+        <span class="brand-beta">Preview</span>
       </div>
       <nav class="footer-nav" aria-label="フッターナビゲーション">
         <a href="#demo">試してみる</a>
         <a href="#graduation-log">こなれログ</a>
         <a href="#faq">よくある質問</a>
         <a href="#waitlist">先行登録</a>
+        <a href="mailto:offscript.team.contact@gmail.com">お問い合わせ</a>
       </nav>
       <p class="footer-copy">
         <span class="footer-tagline" lang="en">Go off script. Sound like yourself.</span>
-        ただいま準備中の先行ページです
+        個人で制作中の先行ページ<span class="footer-sep">・</span><br class="mobile-break"><a href="mailto:offscript.team.contact@gmail.com" class="footer-mail">offscript.team.contact@gmail.com</a>
       </p>
     </div>
   </footer>
