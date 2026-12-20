@@ -2989,6 +2989,17 @@ a {
   color: var(--coral);
 }
 
+.faq-inline-link {
+  color: var(--cobalt);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.faq-inline-link:hover {
+  color: var(--coral);
+}
+
 @media (max-width: 680px) {
   .footer-copy {
     text-align: left;

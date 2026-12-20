@@ -3,6 +3,7 @@
 「意味は通じる。でも、なんか硬い。」をほどき、英語でも自分らしい言い方を増やせる英会話アプリ **Offscript** の先行公開ランディングページです。
 
 - 公開URL（GitHub Pages）: https://shunsuke-max.github.io/offscript-lp/
+- 公式X: https://x.com/Offscript_jp
 - お問い合わせ: offscript.team.contact@gmail.com
 
 ## 主な内容
