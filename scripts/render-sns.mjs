@@ -161,34 +161,29 @@ const templates = [
         border: 14px solid #3a5bff;
       }
       .top { display: flex; align-items: center; justify-content: space-between; }
-      .brand { display: inline-flex; align-items: center; gap: 12px; font-weight: 800; font-size: 24px; }
-      .badge {
-        padding: 6px 18px; border-radius: 999px; border: 2.5px solid #17171c;
-        background: #d8ff3f; color: #17171c; font-size: 15px; font-weight: 800;
-      }
-      h1 { margin: 16px 0 20px; font-size: 40px; font-weight: 900; letter-spacing: -0.025em; }
-      .list { display: grid; gap: 11px; max-width: 910px; }
+      .brand { display: inline-flex; align-items: center; gap: 12px; font-weight: 800; font-size: 28px; }
+      h1 { margin: 14px 0 20px; font-size: 48px; font-weight: 900; letter-spacing: -0.025em; }
+      .list { display: grid; gap: 11px; max-width: 930px; }
       .row {
-        display: grid; grid-template-columns: 76px 1fr auto; align-items: center; gap: 18px;
+        display: grid; grid-template-columns: 78px 1fr auto; align-items: center; gap: 16px;
         padding: 13px 22px; border-radius: 18px; border: 2.5px solid rgba(23, 23, 28, 0.16);
         background: #fff;
       }
       .row.hot { border-color: #17171c; background: #ffe8e1; box-shadow: 0 5px 0 #17171c; }
       .lv {
         display: inline-flex; align-items: center; justify-content: center;
-        padding: 4px 10px; border-radius: 999px; border: 2px solid #17171c;
-        background: #f7f3ea; font-size: 15px; font-weight: 800;
+        padding: 5px 10px; border-radius: 999px; border: 2px solid #17171c;
+        background: #f7f3ea; font-size: 16px; font-weight: 800;
       }
       .row.hot .lv { background: #ff5c35; color: #fff; }
-      .ja { font-size: 21px; font-weight: 700; }
-      .en { font-size: 25px; font-weight: 800; letter-spacing: -0.02em; }
-      .stk { position: absolute; width: 112px; right: 56px; bottom: 52px; transform: rotate(8deg); }
+      .ja { font-size: 23px; font-weight: 800; }
+      .en { font-size: 27px; font-weight: 800; letter-spacing: -0.025em; }
+      .stk { position: absolute; width: 108px; right: 48px; bottom: 48px; transform: rotate(8deg); }
     </style></head><body>
       <div class="card">
         <div>
           <div class="top">
-            <div class="brand display">${LOGO_SVG(42)} ${WORDMARK}</div>
-            <span class="badge display">5 WAYS / #02</span>
+            <div class="brand display">${LOGO_SVG(46)} ${WORDMARK}</div>
           </div>
           <h1>「今日疲れた」だけでも、5通りある。</h1>
           <div class="list">
@@ -214,31 +209,26 @@ const templates = [
         border: 14px solid #ff5c35;
       }
       .top { display: flex; align-items: center; justify-content: space-between; }
-      .brand { display: inline-flex; align-items: center; gap: 12px; font-weight: 800; font-size: 24px; }
-      .badge {
-        padding: 6px 18px; border-radius: 999px; border: 2.5px solid #17171c;
-        background: #ffe8e1; color: #b72d0b; font-size: 15px; font-weight: 800;
-      }
-      .stack { display: flex; flex-direction: column; align-items: center; gap: 16px; max-width: 820px; margin-inline: auto; width: 100%; }
+      .brand { display: inline-flex; align-items: center; gap: 12px; font-weight: 800; font-size: 28px; }
+      .stack { display: flex; flex-direction: column; align-items: center; gap: 16px; max-width: 860px; margin-inline: auto; width: 100%; }
       .box {
-        width: 100%; border-radius: 28px; border: 3.5px solid #17171c; padding: 26px 36px; background: #fff;
+        width: 100%; border-radius: 28px; border: 3.5px solid #17171c; padding: 26px 38px; background: #fff;
       }
       .box-a { background: #fffcf2; box-shadow: 0 7px 0 #17171c; }
       .box-b { background: #fff; box-shadow: 0 11px 0 #ff5c35; }
-      .meta { font-size: 16px; font-weight: 800; color: #555562; margin-bottom: 6px; }
-      .en-a { margin: 0; font-size: 38px; font-weight: 800; letter-spacing: -0.02em; }
-      .en-b { margin: 0; font-size: 64px; font-weight: 800; color: #ff5c35; letter-spacing: -0.03em; }
-      .tip { margin: 12px 0 0; font-size: 20px; font-weight: 700; color: #0a6845; }
+      .meta { font-size: 19px; font-weight: 800; color: #555562; margin-bottom: 6px; }
+      .en-a { margin: 0; font-size: 46px; font-weight: 800; letter-spacing: -0.025em; }
+      .en-b { margin: 0; font-size: 76px; font-weight: 800; color: #ff5c35; letter-spacing: -0.03em; line-height: 1.06; }
+      .tip { margin: 12px 0 0; font-size: 23px; font-weight: 800; color: #0a6845; }
       .pill {
-        padding: 7px 22px; border-radius: 999px; background: #17171c; color: #d8ff3f;
-        font-size: 18px; font-weight: 800;
+        padding: 8px 24px; border-radius: 999px; background: #17171c; color: #d8ff3f;
+        font-size: 20px; font-weight: 800;
       }
-      .stk { position: absolute; width: 148px; right: 54px; top: 108px; transform: rotate(9deg); }
+      .stk { position: absolute; width: 138px; right: 48px; top: 58px; transform: rotate(9deg); }
     </style></head><body>
       <div class="card">
         <div class="top">
-          <div class="brand display">${LOGO_SVG(42)} ${WORDMARK}</div>
-          <span class="badge display">OFF SCRIPT / #03</span>
+          <div class="brand display">${LOGO_SVG(46)} ${WORDMARK}</div>
         </div>
         <div class="stack">
           <div class="box box-a">
@@ -267,30 +257,26 @@ const templates = [
         border: 14px solid #18b57c;
       }
       .top { display: flex; align-items: center; justify-content: space-between; }
-      .brand { display: inline-flex; align-items: center; gap: 12px; font-weight: 800; font-size: 24px; }
-      .badge {
-        padding: 6px 18px; border-radius: 999px; border: 2.5px solid #17171c;
-        background: #dff8ee; color: #0a6845; font-size: 15px; font-weight: 800;
-      }
+      .brand { display: inline-flex; align-items: center; gap: 12px; font-weight: 800; font-size: 28px; }
       .grid {
-        display: grid; grid-template-columns: 1.08fr 0.92fr; gap: 44px; align-items: center;
+        display: grid; grid-template-columns: 1.08fr 0.92fr; gap: 40px; align-items: center;
       }
-      .kicker { font-size: 32px; color: #18b57c; margin: 0 0 12px; }
-      h1 { margin: 0 0 20px; font-size: 56px; font-weight: 900; line-height: 1.24; letter-spacing: -0.03em; }
+      .kicker { font-size: 38px; color: #18b57c; margin: 0 0 10px; }
+      h1 { margin: 0 0 22px; font-size: 66px; font-weight: 900; line-height: 1.22; letter-spacing: -0.03em; }
       .wave { position: relative; display: inline-block; z-index: 0; padding-inline: 2px; }
       .wave::after {
         content: ""; position: absolute; left: -2px; right: -2px; bottom: 2px; height: 0.36em; z-index: -1;
-        border-radius: 5px; background: #ffd84d;
+        border-radius: 6px; background: #ffd84d;
       }
       .chips { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 24px; }
       .chip {
-        padding: 7px 16px; border-radius: 999px; border: 2.5px solid #17171c;
-        background: #fff; font-size: 17px; font-weight: 800; box-shadow: 0 3px 0 #17171c;
+        padding: 8px 18px; border-radius: 999px; border: 2.5px solid #17171c;
+        background: #fff; font-size: 19px; font-weight: 800; box-shadow: 0 3px 0 #17171c;
       }
       .chip.lime { background: #d8ff3f; }
       .url {
         display: inline-flex; align-items: center; gap: 8px;
-        font-size: 19px; font-weight: 800; color: #0a6845;
+        font-size: 21px; font-weight: 800; color: #0a6845;
       }
       .player {
         position: relative; background: #fff; border: 3.5px solid #17171c;
@@ -298,14 +284,14 @@ const templates = [
       }
       .player-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; }
       .speed-group { display: inline-flex; gap: 6px; padding: 4px; border-radius: 999px; border: 2px solid #17171c; background: #f7f3ea; }
-      .spd { padding: 5px 14px; border-radius: 999px; font-size: 13px; font-weight: 800; color: #555562; }
+      .spd { padding: 5px 14px; border-radius: 999px; font-size: 14px; font-weight: 800; color: #555562; }
       .spd.on { background: #17171c; color: #d8ff3f; }
       .play-tag {
         display: inline-flex; align-items: center; gap: 6px;
-        font-size: 15px; font-weight: 800; color: #0a6845;
+        font-size: 16px; font-weight: 800; color: #0a6845;
       }
-      .phrase { margin: 0 0 8px; font-size: 46px; font-weight: 800; letter-spacing: -0.03em; color: #17171c; }
-      .mean { margin: 0 0 22px; font-size: 19px; font-weight: 700; color: #555562; }
+      .phrase { margin: 0 0 8px; font-size: 52px; font-weight: 800; letter-spacing: -0.03em; color: #17171c; }
+      .mean { margin: 0 0 22px; font-size: 21px; font-weight: 700; color: #555562; }
       .wave-row {
         display: flex; align-items: center; gap: 16px;
         padding: 14px 18px; border-radius: 18px; background: #eefbf5; border: 2px solid #18b57c;
@@ -321,8 +307,7 @@ const templates = [
     </style></head><body>
       <div class="card">
         <div class="top">
-          <div class="brand display">${LOGO_SVG(42)} ${WORDMARK}</div>
-          <span class="badge display">PREVIEW / #04</span>
+          <div class="brand display">${LOGO_SVG(46)} ${WORDMARK}</div>
         </div>
         <div class="grid">
           <div>
@@ -333,7 +318,7 @@ const templates = [
               <span class="chip">5通りの言い方</span>
               <span class="chip lime">音付きで聴ける</span>
             </div>
-            <p class="url display">マイク不要・1分 → shunsuke-max.github.io/offscript-lp</p>
+            <p class="url display" style="font-size:19px;flex-direction:column;align-items:flex-start;gap:4px;"><span>声を出さずに、タップだけで1分。</span><span style="white-space:nowrap;color:#17171c;">shunsuke-max.github.io/offscript-lp</span></p>
           </div>
           <div class="player">
             <div class="player-top">
@@ -379,47 +364,42 @@ const templates = [
         border: 14px solid #17171c;
       }
       .top { display: flex; align-items: center; justify-content: space-between; }
-      .brand { display: inline-flex; align-items: center; gap: 12px; font-weight: 800; font-size: 24px; }
-      .badge {
-        padding: 6px 18px; border-radius: 999px; border: 2.5px solid #17171c;
-        background: #17171c; color: #d8ff3f; font-size: 15px; font-weight: 800;
-      }
+      .brand { display: inline-flex; align-items: center; gap: 12px; font-weight: 800; font-size: 28px; }
       .prompt-wrap { text-align: center; }
       .prompt-pill {
-        display: inline-block; padding: 10px 26px; border-radius: 999px;
+        display: inline-block; padding: 11px 28px; border-radius: 999px;
         border: 2.5px solid #17171c; background: #fffdf8; box-shadow: 0 4px 0 #17171c;
-        font-size: 22px; font-weight: 800; margin-bottom: 14px;
+        font-size: 25px; font-weight: 800; margin-bottom: 16px;
       }
-      h1 { margin: 0; font-size: 38px; font-weight: 900; letter-spacing: -0.025em; }
+      h1 { margin: 0; font-size: 46px; font-weight: 900; letter-spacing: -0.025em; }
       .vs-grid {
         display: grid; grid-template-columns: 1fr auto 1fr; gap: 22px; align-items: center;
       }
       .choice {
         background: #fffdf8; border: 3.5px solid #17171c; border-radius: 28px;
-        padding: 36px 32px; text-align: center;
+        padding: 38px 30px; text-align: center;
       }
       .choice.left { box-shadow: 0 10px 0 #ff5c35; }
       .choice.right { box-shadow: 0 10px 0 #3a5bff; }
       .tag {
-        display: inline-block; padding: 5px 14px; border-radius: 999px;
-        border: 2px solid #17171c; font-size: 16px; font-weight: 800; margin-bottom: 16px;
+        display: inline-block; padding: 6px 16px; border-radius: 999px;
+        border: 2px solid #17171c; font-size: 18px; font-weight: 800; margin-bottom: 16px;
       }
       .choice.left .tag { background: #ffe8e1; color: #b72d0b; }
       .choice.right .tag { background: #e8ecff; color: #2039c4; }
-      .word { margin: 0; font-size: 56px; font-weight: 800; line-height: 1.08; letter-spacing: -0.03em; }
+      .word { margin: 0; font-size: 64px; font-weight: 800; line-height: 1.06; letter-spacing: -0.03em; }
       .vs {
-        width: 68px; height: 68px; border-radius: 50%; background: #17171c; color: #fffdf8;
-        display: grid; place-items: center; font-size: 24px; font-weight: 800;
+        width: 72px; height: 72px; border-radius: 50%; background: #17171c; color: #fffdf8;
+        display: grid; place-items: center; font-size: 28px; font-weight: 800;
         border: 3px solid #d8ff3f; box-shadow: 0 4px 0 rgba(23, 23, 28, 0.25);
       }
       .foot { display: flex; align-items: center; justify-content: space-between; }
-      .note { margin: 0; font-size: 19px; font-weight: 800; color: #17171c; }
+      .note { margin: 0; font-size: 21px; font-weight: 800; color: #17171c; }
       .stk { position: absolute; width: 112px; right: 44px; bottom: 26px; transform: rotate(10deg); }
     </style></head><body>
       <div class="card">
         <div class="top">
-          <div class="brand display">${LOGO_SVG(42)} ${WORDMARK}</div>
-          <span class="badge display">SOUND CHECK / #05</span>
+          <div class="brand display">${LOGO_SVG(46)} ${WORDMARK}</div>
         </div>
         <div class="prompt-wrap">
           <div class="prompt-pill display">“Working from a café beats the office.”</div>
@@ -454,35 +434,30 @@ const templates = [
         border: 14px solid #ff5c35;
       }
       .top { display: flex; align-items: center; justify-content: space-between; }
-      .brand { display: inline-flex; align-items: center; gap: 12px; font-weight: 800; font-size: 24px; }
-      .badge {
-        padding: 6px 18px; border-radius: 999px; border: 2.5px solid #17171c;
-        background: #ffe8e1; color: #b72d0b; font-size: 15px; font-weight: 800;
-      }
+      .brand { display: inline-flex; align-items: center; gap: 12px; font-weight: 800; font-size: 28px; }
       .prompt {
-        text-align: center; font-size: 20px; font-weight: 800; color: #555562; margin: 0 0 10px;
+        text-align: center; font-size: 23px; font-weight: 800; color: #555562; margin: 0 0 12px;
       }
       .prompt strong { color: #17171c; }
-      .stack { display: flex; flex-direction: column; align-items: center; gap: 14px; max-width: 820px; margin-inline: auto; width: 100%; }
+      .stack { display: flex; flex-direction: column; align-items: center; gap: 14px; max-width: 860px; margin-inline: auto; width: 100%; }
       .box {
-        width: 100%; border-radius: 28px; border: 3.5px solid #17171c; padding: 24px 36px; background: #fff;
+        width: 100%; border-radius: 28px; border: 3.5px solid #17171c; padding: 24px 38px; background: #fff;
       }
       .box-a { background: #fffcf2; box-shadow: 0 7px 0 #17171c; }
       .box-b { background: #fff; box-shadow: 0 11px 0 #ff5c35; }
-      .meta { font-size: 16px; font-weight: 800; color: #555562; margin-bottom: 6px; }
-      .en-a { margin: 0; font-size: 38px; font-weight: 800; letter-spacing: -0.02em; }
-      .en-b { margin: 0; font-size: 64px; font-weight: 800; color: #ff5c35; letter-spacing: -0.03em; }
-      .tip { margin: 10px 0 0; font-size: 20px; font-weight: 700; color: #0a6845; }
+      .meta { font-size: 19px; font-weight: 800; color: #555562; margin-bottom: 6px; }
+      .en-a { margin: 0; font-size: 46px; font-weight: 800; letter-spacing: -0.025em; }
+      .en-b { margin: 0; font-size: 76px; font-weight: 800; color: #ff5c35; letter-spacing: -0.03em; line-height: 1.06; }
+      .tip { margin: 10px 0 0; font-size: 22px; font-weight: 800; color: #0a6845; }
       .pill {
-        padding: 7px 22px; border-radius: 999px; background: #17171c; color: #d8ff3f;
-        font-size: 18px; font-weight: 800;
+        padding: 8px 24px; border-radius: 999px; background: #17171c; color: #d8ff3f;
+        font-size: 20px; font-weight: 800;
       }
-      .stk { position: absolute; width: 120px; right: 52px; bottom: 58px; transform: rotate(8deg); }
+      .stk { position: absolute; width: 112px; right: 44px; bottom: 52px; transform: rotate(8deg); }
     </style></head><body>
       <div class="card">
         <div class="top">
-          <div class="brand display">${LOGO_SVG(42)} ${WORDMARK}</div>
-          <span class="badge display">OFF SCRIPT / #06</span>
+          <div class="brand display">${LOGO_SVG(46)} ${WORDMARK}</div>
         </div>
         <div>
           <p class="prompt">友達のひとこと <strong class="display">“Wanna grab coffee after work?”</strong></p>
@@ -515,38 +490,33 @@ const templates = [
         border: 14px solid #3a5bff;
       }
       .top { display: flex; align-items: center; justify-content: space-between; }
-      .brand { display: inline-flex; align-items: center; gap: 12px; font-weight: 800; font-size: 24px; }
-      .badge {
-        padding: 6px 18px; border-radius: 999px; border: 2.5px solid #17171c;
-        background: #d8ff3f; color: #17171c; font-size: 15px; font-weight: 800;
-      }
-      h1 { margin: 16px 0 20px; font-size: 40px; font-weight: 900; letter-spacing: -0.025em; }
-      .list { display: grid; gap: 11px; max-width: 900px; }
+      .brand { display: inline-flex; align-items: center; gap: 12px; font-weight: 800; font-size: 28px; }
+      h1 { margin: 14px 0 20px; font-size: 48px; font-weight: 900; letter-spacing: -0.025em; }
+      .list { display: grid; gap: 11px; max-width: 920px; }
       .row {
-        display: grid; grid-template-columns: 62px 1fr auto; align-items: center; gap: 18px;
+        display: grid; grid-template-columns: 66px 1fr auto; align-items: center; gap: 16px;
         padding: 13px 22px; border-radius: 18px; border: 2.5px solid rgba(23, 23, 28, 0.16);
         background: #fff;
       }
       .row.hot { border-color: #17171c; background: #eef1ff; box-shadow: 0 5px 0 #17171c; }
       .num {
         display: inline-flex; align-items: center; justify-content: center;
-        padding: 4px 10px; border-radius: 999px; border: 2px solid #17171c;
-        background: #f7f3ea; font-size: 15px; font-weight: 800;
+        padding: 5px 10px; border-radius: 999px; border: 2px solid #17171c;
+        background: #f7f3ea; font-size: 16px; font-weight: 800;
       }
       .row.hot .num { background: #3a5bff; color: #fff; }
-      .ja { font-size: 21px; font-weight: 700; display: inline-flex; align-items: center; gap: 10px; }
+      .ja { font-size: 23px; font-weight: 800; display: inline-flex; align-items: center; gap: 10px; }
       .fav {
         padding: 2px 10px; border-radius: 999px; border: 2px solid #17171c;
         background: #d8ff3f; font-size: 13px; font-weight: 900; color: #17171c;
       }
-      .en { font-size: 24px; font-weight: 800; letter-spacing: -0.02em; }
-      .stk { position: absolute; width: 146px; right: 44px; bottom: 48px; transform: rotate(-9deg); }
+      .en { font-size: 26px; font-weight: 800; letter-spacing: -0.025em; }
+      .stk { position: absolute; width: 138px; right: 38px; bottom: 44px; transform: rotate(-9deg); }
     </style></head><body>
       <div class="card">
         <div>
           <div class="top">
-            <div class="brand display">${LOGO_SVG(42)} ${WORDMARK}</div>
-            <span class="badge display">5 WAYS / #07</span>
+            <div class="brand display">${LOGO_SVG(46)} ${WORDMARK}</div>
           </div>
           <h1>「ちょっと待って」の5通り。</h1>
           <div class="list">
@@ -572,17 +542,13 @@ const templates = [
         border: 14px solid #18b57c;
       }
       .top { display: flex; align-items: center; justify-content: space-between; }
-      .brand { display: inline-flex; align-items: center; gap: 12px; font-weight: 800; font-size: 24px; }
-      .badge {
-        padding: 6px 18px; border-radius: 999px; border: 2.5px solid #17171c;
-        background: #dff8ee; color: #0a6845; font-size: 15px; font-weight: 800;
-      }
-      h1 { margin: 10px 0 6px; font-size: 42px; font-weight: 900; letter-spacing: -0.025em; }
+      .brand { display: inline-flex; align-items: center; gap: 12px; font-weight: 800; font-size: 28px; }
+      h1 { margin: 8px 0 4px; font-size: 50px; font-weight: 900; letter-spacing: -0.025em; }
       .compare {
         display: grid; grid-template-columns: 0.86fr auto 1.14fr; gap: 20px; align-items: center;
       }
       .panel {
-        border-radius: 26px; padding: 28px 30px; min-height: 256px;
+        border-radius: 26px; padding: 28px 30px; min-height: 264px;
         display: flex; flex-direction: column; justify-content: space-between;
       }
       .before {
@@ -593,14 +559,14 @@ const templates = [
         border: 3.5px solid #17171c; background: #fff; box-shadow: 0 9px 0 #18b57c;
       }
       .label {
-        display: inline-flex; align-self: flex-start; padding: 4px 12px; border-radius: 999px;
-        font-size: 13px; font-weight: 800; letter-spacing: 0.04em;
+        display: inline-flex; align-self: flex-start; padding: 4px 14px; border-radius: 999px;
+        font-size: 14px; font-weight: 800; letter-spacing: 0.04em;
       }
       .before .label { background: rgba(23, 23, 28, 0.08); color: #555562; }
       .now .label { background: #18b57c; color: #fff; }
       .ghost-row { display: flex; gap: 12px; align-items: center; padding-block: 16px; }
       .ghost {
-        width: 52px; height: 52px; border-radius: 50%;
+        width: 54px; height: 54px; border-radius: 50%;
         border: 2.5px dashed rgba(23, 23, 28, 0.24);
         background: linear-gradient(135deg, rgba(255, 200, 90, 0.35), rgba(255, 130, 110, 0.25));
         display: grid; place-items: center;
@@ -610,27 +576,26 @@ const templates = [
       .ghost-sq { width: 16px; height: 16px; border-radius: 4px; background: rgba(23, 23, 28, 0.14); transform: rotate(22deg); }
       .icon-row { display: flex; gap: 12px; align-items: center; padding-block: 14px; flex-wrap: nowrap; }
       .ic-pill {
-        width: 58px; height: 58px; border-radius: 16px; border: 2.5px solid #17171c;
+        width: 62px; height: 62px; border-radius: 16px; border: 2.5px solid #17171c;
         background: #fffdf8; color: #17171c; display: grid; place-items: center;
         box-shadow: 0 3px 0 #17171c;
       }
       .ic-pill.accent { background: #d8ff3f; }
-      .cap { margin: 0; font-size: 19px; font-weight: 700; color: #555562; line-height: 1.5; }
+      .cap { margin: 0; font-size: 22px; font-weight: 800; color: #555562; line-height: 1.48; }
       .now .cap { color: #17171c; font-weight: 800; }
       .arrow {
-        width: 48px; height: 48px; border-radius: 50%; background: #17171c; color: #d8ff3f;
+        width: 50px; height: 50px; border-radius: 50%; background: #17171c; color: #d8ff3f;
         display: grid; place-items: center;
       }
       .foot-bar {
         display: flex; align-items: center; gap: 14px;
-        font-size: 19px; font-weight: 800; color: #0a6845; padding-right: 170px;
+        font-size: 21px; font-weight: 800; color: #0a6845; padding-right: 170px;
       }
-      .stk { position: absolute; width: 160px; right: 48px; bottom: 32px; transform: rotate(-7deg); }
+      .stk { position: absolute; width: 158px; right: 48px; bottom: 30px; transform: rotate(-7deg); }
     </style></head><body>
       <div class="card">
         <div class="top">
-          <div class="brand display">${LOGO_SVG(42)} ${WORDMARK}</div>
-          <span class="badge display">DAY 01 → 14 / #08</span>
+          <div class="brand display">${LOGO_SVG(46)} ${WORDMARK}</div>
         </div>
         <h1>Offscript の画面から、絵文字を全部外した。</h1>
         <div class="compare">
@@ -642,7 +607,7 @@ const templates = [
               <span class="ghost"><span class="ghost-sq"></span></span>
               <span class="ghost"><span class="ghost-dot"></span></span>
             </div>
-            <p class="cap">絵文字だらけの案。<br>少し賑やかすぎて、落ち着かない。</p>
+            <p class="cap">絵文字だらけの案。<br>少し賑やかで、落ち着かない。</p>
           </div>
           <div class="arrow">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
