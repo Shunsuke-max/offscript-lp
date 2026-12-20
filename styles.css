@@ -163,21 +163,36 @@ a {
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: 0.55rem;
+  gap: 0.48rem;
   font-family: var(--font-display);
   font-weight: 800;
-  font-size: 1.25rem;
-  letter-spacing: -0.02em;
+  font-size: 1.28rem;
+  letter-spacing: -0.03em;
 }
 
 .brand-mark {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  flex-shrink: 0;
 }
 
 .brand-name {
+  display: inline-flex;
+  align-items: baseline;
   font-family: var(--font-display);
+  line-height: 1;
+}
+
+.brand-script {
+  font-family: "Instrument Serif", Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1.32em;
+  line-height: 0.85;
+  letter-spacing: -0.01em;
+  color: var(--coral);
+  margin-left: 1px;
 }
 
 .brand-beta {

@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Offscript — Logo Lab（7案の比較）</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Plus+Jakarta+Sans:wght@700;800&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  :root {
+    --bg: #fffdf8;
+    --ink: #17171c;
+    --muted: #555562;
+    --coral: #ff5c35;
+    --cobalt: #3a5bff;
+    --lime: #d8ff3f;
+    --mint: #18b57c;
+  }
+  html, body {
+    margin: 0; padding: 0;
+    font-family: "Zen Kaku Gothic New", "Hiragino Sans", sans-serif;
+    color: var(--ink);
+    background-color: var(--bg);
+    background-image: radial-gradient(rgba(23, 23, 28, 0.08) 1.5px, transparent 1.5px);
+    background-size: 24px 24px;
+  }
+  body.theme-dark { background-color: #141418; color: #fffdf8; background-image: radial-gradient(rgba(255,253,248,0.08) 1.5px, transparent 1.5px); }
+  body.theme-coral { background-color: #ff5c35; color: #fffdf8; background-image: radial-gradient(rgba(255,253,248,0.14) 1.5px, transparent 1.5px); }
+  .display { font-family: "Plus Jakarta Sans", sans-serif; }
+  .serif { font-family: "Instrument Serif", Georgia, serif; font-style: italic; }
+  .container { max-width: 1180px; margin: 0 auto; padding: 36px 24px 80px; }
+  .top-bar {
+    display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between;
+    gap: 16px; padding-bottom: 20px; border-bottom: 2.5px solid currentColor; margin-bottom: 28px;
+  }
+  .top-bar h1 { margin: 0; font-size: clamp(1.6rem, 3vw, 2.3rem); font-weight: 900; letter-spacing: -0.025em; }
+  .top-bar p { margin: 6px 0 0; font-size: 0.95rem; font-weight: 700; opacity: 0.78; }
+  .controls { display: flex; flex-wrap: wrap; gap: 8px; }
+  .ctrl-btn {
+    appearance: none; cursor: pointer; font: inherit; font-weight: 800; font-size: 0.85rem;
+    padding: 8px 16px; border-radius: 999px; border: 2px solid var(--ink);
+    background: #fff; color: var(--ink); box-shadow: 0 3px 0 var(--ink);
+    transition: transform 0.12s ease, box-shadow 0.12s ease;
+  }
+  .ctrl-btn:hover { transform: translateY(-1px); }
+  .ctrl-btn[aria-pressed="true"] { background: var(--lime); }
+  .live-header {
+    background: #fffdf8; color: var(--ink); border: 2.5px solid var(--ink); border-radius: 20px;
+    padding: 14px 24px; margin-bottom: 32px; box-shadow: 0 5px 0 var(--ink);
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;
+  }
+  .live-brand { display: inline-flex; align-items: center; gap: 10px; }
+  .live-brand img { width: 32px; height: 32px; display: block; }
+  .live-wordmark { font-family: "Plus Jakarta Sans", sans-serif; font-weight: 800; font-size: 1.32rem; letter-spacing: -0.03em; }
+  .live-wordmark.editorial { font-size: 1.38rem; }
+  .live-wordmark.editorial em { font-family: "Instrument Serif", Georgia, serif; font-style: italic; font-weight: 400; font-size: 1.72rem; color: var(--coral); margin-left: 1px; }
+  .live-beta {
+    padding: 2px 9px; border-radius: 999px; background: var(--cobalt); color: #fff;
+    font-size: 0.68rem; font-weight: 800; font-family: "Plus Jakarta Sans", sans-serif; letter-spacing: 0.04em;
+  }
+  .live-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; font-size: 0.9rem; font-weight: 700; }
+  .live-cta {
+    padding: 8px 16px; border-radius: 999px; background: var(--coral); color: #fff;
+    border: 2px solid var(--ink); box-shadow: 0 3px 0 var(--ink); font-weight: 800; font-size: 0.85rem;
+  }
+  .live-note { width: 100%; font-size: 0.78rem; font-weight: 700; color: var(--muted); padding-top: 8px; border-top: 1.5px dashed rgba(23,23,28,0.14); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 22px; }
+  .card {
+    background: #fff; color: var(--ink); border: 2.5px solid var(--ink); border-radius: 24px;
+    padding: 22px; display: flex; flex-direction: column; gap: 16px;
+    box-shadow: 0 5px 0 rgba(23, 23, 28, 0.14);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .card.is-selected { box-shadow: 0 8px 0 var(--coral); transform: translateY(-2px); }
+  .card-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .badge {
+    padding: 4px 12px; border-radius: 999px; border: 2px solid var(--ink);
+    background: #f7f3ea; font-size: 0.78rem; font-weight: 900;
+  }
+  .pick-tag {
+    padding: 3px 10px; border-radius: 999px; border: 1.5px solid var(--ink);
+    background: var(--lime); font-size: 0.72rem; font-weight: 900;
+  }
+  .stage {
+    border-radius: 18px; border: 1.5px dashed rgba(23,23,28,0.18); background: #fffdf8;
+    padding: 26px 16px; display: flex; flex-direction: column; align-items: center; gap: 14px;
+  }
+  body.theme-dark .card .stage { background: #1c1c22; color: #fffdf8; border-color: rgba(255,253,248,0.2); }
+  body.theme-coral .card .stage { background: #ff5c35; color: #fffdf8; border-color: rgba(255,253,248,0.35); }
+  .stage img.big { width: 108px; height: 108px; object-fit: contain; }
+  .lockup { display: inline-flex; align-items: center; gap: 9px; }
+  .lockup img { width: 30px; height: 30px; }
+  .mini-strip {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 10px 14px; border-radius: 14px; background: #f7f3ea;
+  }
+  .mini-group { display: flex; align-items: center; gap: 10px; }
+  .ios { width: 42px; height: 42px; border-radius: 11px; background: #fff; border: 1.5px solid rgba(23,23,28,0.15); display: grid; place-items: center; }
+  .ios img { width: 30px; height: 30px; }
+  .circ { width: 36px; height: 36px; border-radius: 50%; background: #fffdf8; border: 2px solid var(--ink); display: grid; place-items: center; }
+  .circ.dark { background: var(--ink); }
+  .circ img { width: 24px; height: 24px; }
+  .fav { width: 20px; height: 20px; display: block; }
+  .desc { margin: 0; font-size: 0.86rem; font-weight: 700; color: #474754; line-height: 1.5; }
+  .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; }
+  .act-btn {
+    cursor: pointer; font: inherit; font-weight: 800; font-size: 0.8rem;
+    padding: 7px 14px; border-radius: 999px; border: 2px solid var(--ink);
+    background: #fff; color: var(--ink); text-decoration: none;
+  }
+  .act-btn.primary { background: var(--ink); color: var(--lime); }
+  .back-link { display: inline-block; margin-top: 32px; font-weight: 800; color: inherit; }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="top-bar">
+    <div>
+      <h1>Offscript — Logo Lab（7案まとめ）</h1>
+      <p>背景を切り替えたり、ボタンで上部のヘッダーに試着しながら比較できます。</p>
+    </div>
+    <div class="controls" role="group" aria-label="背景の切り替え">
+      <button type="button" class="ctrl-btn" data-theme="light" aria-pressed="true">クリーム</button>
+      <button type="button" class="ctrl-btn" data-theme="dark" aria-pressed="false">ダーク</button>
+      <button type="button" class="ctrl-btn" data-theme="coral" aria-pressed="false">コーラル</button>
+    </div>
+  </div>
+
+  <div class="live-header" id="live-header">
+    <div class="live-brand">
+      <img id="live-logo-img" src="svg/g-hybrid-wave-o.svg" alt="">
+      <span id="live-wordmark" class="live-wordmark editorial">Off<em>script</em></span>
+      <span class="live-beta">BETA</span>
+    </div>
+    <div class="live-nav">
+      <span>ミニデモ</span>
+      <span>こなれログ</span>
+      <span>よくある質問</span>
+      <span class="live-cta">先行アクセスに登録</span>
+    </div>
+    <div class="live-note" id="live-note">試着中: <strong>G · Hybrid（D×F）</strong> — 各カードの「ヘッダーで試す」を押すと切り替わります。</div>
+  </div>
+
+  <div class="grid" id="grid"></div>
+  <a class="back-link" href="../index.html">← 比較一覧にもどる</a>
+</div>
+
+<script>
+const ITEMS = [
+  {
+    id: 'a',
+    label: 'A · Refined Bubble',
+    tag: '正統進化',
+    svg: 'svg/a-refined-bubble.svg',
+    png: 'png/a-refined-bubble.png',
+    editorial: false,
+    desc: '現行の一筆パス進化版。つなぎ目の段差をなくし、勢いのあるS字波線に整えました。一番なじみやすく安全。',
+  },
+  {
+    id: 'b',
+    label: 'B · Sticker Bubble',
+    tag: 'ステッカー感',
+    svg: 'svg/b-sticker-bubble.svg',
+    png: 'png/b-sticker-bubble.png',
+    editorial: false,
+    desc: '黒枠＋立体影＋少し傾き＋ライムの点。今のLPや4枚のステッカーと同じ空気感で、並んだ瞬間の一体感が抜群。',
+  },
+  {
+    id: 'c',
+    label: 'C · Off the Script',
+    tag: 'コンセプト重視',
+    svg: 'svg/c-off-the-script.svg',
+    png: 'png/c-off-the-script.png',
+    editorial: false,
+    desc: '「台本の横線」を突き抜けて外へ飛び出すライムの波線。Offscriptという名前の意味そのものを図形化しました。',
+  },
+  {
+    id: 'd',
+    label: 'D · Wave “O”',
+    tag: 'アプリ向き',
+    svg: 'svg/d-wave-o.svg',
+    png: 'png/d-wave-o.png',
+    editorial: false,
+    desc: '円の中に「O」× 波線をきれいに収めたモノグラム。スマホのホーム画面やSNSの小丸でも一瞬で認識しやすい。',
+  },
+  {
+    id: 'e',
+    label: 'E · Voice Wave',
+    tag: '音・音楽寄り',
+    svg: 'svg/e-voice-wave.svg',
+    png: 'png/e-voice-wave.png',
+    editorial: false,
+    desc: 'コバルトの吹き出しに4本の波形バー。中央のライムがアクセントで、「聴いて試す」アプリらしさが際立ちます。',
+  },
+  {
+    id: 'f',
+    label: 'F · Editorial Os',
+    tag: '雑誌・大人感',
+    svg: 'svg/f-os-monogram.svg',
+    png: 'png/f-os-monogram.png',
+    editorial: true,
+    desc: '黒の角丸に「O」＋斜体風の「s」を収めた大人っぽいモノグラム。ゴシック×斜体セリフのロゴタイプが主役。',
+  },
+  {
+    id: 'g',
+    label: 'G · Hybrid（D×F）',
+    tag: 'イチオシ',
+    svg: 'svg/g-hybrid-wave-o.svg',
+    png: 'png/g-hybrid-wave-o.png',
+    editorial: true,
+    desc: '黒枠＋立体影の Wave “O”（B×D）に、雑誌っぽい「Off + 斜体 script」（F）を組み合わせた決定版候補。',
+  },
+];
+
+const grid = document.getElementById('grid');
+const liveImg = document.getElementById('live-logo-img');
+const liveWord = document.getElementById('live-wordmark');
+const liveNote = document.getElementById('live-note');
+
+function renderCards(selectedId = 'g') {
+  grid.innerHTML = ITEMS.map((it) => `
+    <article class="card ${it.id === selectedId ? 'is-selected' : ''}" data-id="${it.id}">
+      <div class="card-head">
+        <span class="badge display">${it.label}</span>
+        <span class="pick-tag">${it.tag}</span>
+      </div>
+      <div class="stage">
+        <img class="big" src="${it.svg}" alt="${it.label}">
+        <div class="lockup">
+          <img src="${it.svg}" alt="">
+          <span class="live-wordmark ${it.editorial ? 'editorial' : ''}">${it.editorial ? 'Off<em>script</em>' : 'Offscript'}</span>
+        </div>
+      </div>
+      <div class="mini-strip" aria-label="サイズ別の見え方">
+        <div class="mini-group">
+          <div class="ios" title="アプリアイコン"><img src="${it.svg}" alt=""></div>
+          <div class="circ" title="SNS丸型（ライト）"><img src="${it.svg}" alt=""></div>
+          <div class="circ dark" title="SNS丸型（ダーク）"><img src="${it.svg}" alt=""></div>
+        </div>
+        <img class="fav" src="${it.svg}" alt="" title="20px タブ表示">
+      </div>
+      <p class="desc">${it.desc}</p>
+      <div class="actions">
+        <button type="button" class="act-btn primary" data-try="${it.id}">ヘッダーで試す</button>
+        <a class="act-btn" href="${it.svg}" download>SVG</a>
+        <a class="act-btn" href="${it.png}" download>PNG</a>
+      </div>
+    </article>
+  `).join('');
+}
+
+renderCards('g');
+
+grid.addEventListener('click', (e) => {
+  const btn = e.target.closest('[data-try]');
+  if (!btn) return;
+  const item = ITEMS.find((x) => x.id === btn.dataset.try);
+  if (!item) return;
+  liveImg.src = item.svg;
+  liveWord.className = `live-wordmark ${item.editorial ? 'editorial' : ''}`;
+  liveWord.innerHTML = item.editorial ? 'Off<em>script</em>' : 'Offscript';
+  liveNote.innerHTML = `試着中: <strong>${item.label}</strong> — ${item.desc}`;
+  document.querySelectorAll('.card').forEach((el) => el.classList.toggle('is-selected', el.dataset.id === item.id));
+  document.getElementById('live-header').scrollIntoView({ behavior: 'smooth', block: 'center' });
+});
+
+document.querySelectorAll('[data-theme]').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    const t = btn.dataset.theme;
+    document.body.classList.toggle('theme-dark', t === 'dark');
+    document.body.classList.toggle('theme-coral', t === 'coral');
+    document.querySelectorAll('[data-theme]').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+  });
+});
+</script>
+</body>
+</html>

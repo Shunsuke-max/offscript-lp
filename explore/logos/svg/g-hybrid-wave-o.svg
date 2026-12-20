@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <clipPath id="wave-o-g-clip">
+      <circle cx="32" cy="32" r="25"/>
+    </clipPath>
+  </defs>
+  <circle cx="32" cy="32" r="25.5" fill="#17171C" stroke="#17171C" stroke-width="2" transform="translate(1.8 2.8)"/>
+  <g clip-path="url(#wave-o-g-clip)">
+    <circle cx="32" cy="32" r="25" fill="#FF5C35"/>
+    <circle cx="32" cy="32" r="13.8" fill="none" stroke="#FFFDF8" stroke-width="6.4"/>
+    <path d="M14 32C18.8 24 27.2 24 32 32C36.8 40 45.2 40 50 32" stroke="#FF5C35" stroke-width="11" stroke-linecap="round"/>
+    <path d="M14 32C18.8 24 27.2 24 32 32C36.8 40 45.2 40 50 32" stroke="#FFFDF8" stroke-width="4.8" stroke-linecap="round"/>
+  </g>
+  <circle cx="32" cy="32" r="25" fill="none" stroke="#17171C" stroke-width="3.2"/>
+</svg>

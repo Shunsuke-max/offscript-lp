@@ -22,11 +22,16 @@ const STICKERS = {
 };
 
 const LOGO_SVG = (size = 44) => `
-<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none">
-  <rect x="2" y="3" width="20" height="15" rx="6" fill="#FF5C35"/>
-  <path d="M8 18L6 22L12.5 18H8Z" fill="#FF5C35"/>
-  <path d="M7.5 10.5C8.7 8.8 10.5 8.8 12 10.5C13.5 12.2 15.3 12.2 16.5 10.5" stroke="#FFFDF8" stroke-width="2.4" stroke-linecap="round"/>
+<svg width="${size}" height="${size}" viewBox="0 0 68 68" fill="none">
+  <g transform="rotate(-5 34 34)">
+    <path d="M34 11C19.6 11 9 19.8 9 31C9 36.9 12 42 16.6 45.6L14 54.6L25.2 49.8C27.9 50.6 30.9 51 34 51C48.4 51 59 42.2 59 31C59 19.8 48.4 11 34 11Z" fill="#17171C" stroke="#17171C" stroke-width="3.6" stroke-linejoin="round" transform="translate(1.8 3.6)"/>
+    <path d="M34 11C19.6 11 9 19.8 9 31C9 36.9 12 42 16.6 45.6L14 54.6L25.2 49.8C27.9 50.6 30.9 51 34 51C48.4 51 59 42.2 59 31C59 19.8 48.4 11 34 11Z" fill="#FF5C35" stroke="#17171C" stroke-width="3.6" stroke-linejoin="round"/>
+    <path d="M21.5 33.5C25.2 23.4 29.8 23.4 34 31C38.2 38.6 42.8 38.6 46.5 28.5" stroke="#FFFDF8" stroke-width="5" stroke-linecap="round"/>
+    <path d="M51 8.5L53.1 14.4L59 16.5L53.1 18.6L51 24.5L48.9 18.6L43 16.5L48.9 14.4Z" fill="#D8FF3F" stroke="#17171C" stroke-width="2.4" stroke-linejoin="round"/>
+  </g>
 </svg>`;
+
+const WORDMARK = `<span class="wm display">Off<em class="wm-script">script</em></span>`;
 
 const BASE_HEAD = (w, h) => `
 <meta charset="UTF-8">
@@ -48,6 +53,8 @@ const BASE_HEAD = (w, h) => `
   }
   .serif { font-family: "Instrument Serif", Georgia, serif; font-style: italic; }
   .display { font-family: "Plus Jakarta Sans", sans-serif; }
+  .wm { display: inline-flex; align-items: baseline; font-weight: 800; letter-spacing: -0.03em; line-height: 1; }
+  .wm-script { font-family: "Instrument Serif", Georgia, serif; font-style: italic; font-weight: 400; font-size: 1.32em; line-height: 0.85; letter-spacing: -0.01em; color: #ff5c35; margin-left: 1px; }
   .sticker { filter: drop-shadow(0 8px 14px rgba(23, 23, 28, 0.14)); }
 </style>`;
 
@@ -64,8 +71,8 @@ const templates = [
         background-size: auto, 30px 30px;
         display: grid; place-items: center;
       }
-      .wrap { display: grid; place-items: center; transform: translateY(14px); }
-    </style></head><body><div class="wrap">${LOGO_SVG(470)}</div></body></html>`,
+      .wrap { display: grid; place-items: center; transform: translateY(6px); }
+    </style></head><body><div class="wrap">${LOGO_SVG(520)}</div></body></html>`,
   },
   {
     name: 'x-header.png',
@@ -141,7 +148,7 @@ const templates = [
     </style></head><body>
       <div class="card">
         <div class="top">
-          <div class="brand display">${LOGO_SVG(40)} Offscript</div>
+          <div class="brand display">${LOGO_SVG(46)} ${WORDMARK}</div>
           <span class="badge display">ISSUE 01 / #01</span>
         </div>
         <div class="center">
@@ -192,7 +199,7 @@ const templates = [
       <div class="card">
         <div>
           <div class="top">
-            <div class="brand display">${LOGO_SVG(36)} Offscript</div>
+            <div class="brand display">${LOGO_SVG(42)} ${WORDMARK}</div>
             <span class="badge display">5 WAYS / #02</span>
           </div>
           <h1>「今日疲れた」だけでも、5通りある。</h1>
@@ -242,7 +249,7 @@ const templates = [
     </style></head><body>
       <div class="card">
         <div class="top">
-          <div class="brand display">${LOGO_SVG(36)} Offscript</div>
+          <div class="brand display">${LOGO_SVG(42)} ${WORDMARK}</div>
           <span class="badge display">OFF SCRIPT / #03</span>
         </div>
         <div class="stack">
@@ -326,7 +333,7 @@ const templates = [
     </style></head><body>
       <div class="card">
         <div class="top">
-          <div class="brand display">${LOGO_SVG(36)} Offscript</div>
+          <div class="brand display">${LOGO_SVG(42)} ${WORDMARK}</div>
           <span class="badge display">PREVIEW / #04</span>
         </div>
         <div class="grid">
@@ -426,7 +433,7 @@ const templates = [
     </style></head><body>
       <div class="card">
         <div class="top">
-          <div class="brand display">${LOGO_SVG(36)} Offscript</div>
+          <div class="brand display">${LOGO_SVG(42)} ${WORDMARK}</div>
           <span class="badge display">SOUND CHECK / #05</span>
         </div>
         <div class="prompt-wrap">
@@ -489,7 +496,7 @@ const templates = [
     </style></head><body>
       <div class="card">
         <div class="top">
-          <div class="brand display">${LOGO_SVG(36)} Offscript</div>
+          <div class="brand display">${LOGO_SVG(42)} ${WORDMARK}</div>
           <span class="badge display">OFF SCRIPT / #06</span>
         </div>
         <div>
@@ -553,7 +560,7 @@ const templates = [
       <div class="card">
         <div>
           <div class="top">
-            <div class="brand display">${LOGO_SVG(36)} Offscript</div>
+            <div class="brand display">${LOGO_SVG(42)} ${WORDMARK}</div>
             <span class="badge display">5 WAYS / #07</span>
           </div>
           <h1>「ちょっと待って」の5通り。</h1>
@@ -637,7 +644,7 @@ const templates = [
     </style></head><body>
       <div class="card">
         <div class="top">
-          <div class="brand display">${LOGO_SVG(36)} Offscript</div>
+          <div class="brand display">${LOGO_SVG(42)} ${WORDMARK}</div>
           <span class="badge display">DAY 01 → 14 / #08</span>
         </div>
         <h1>Offscript の画面から、絵文字を全部外した。</h1>
@@ -726,7 +733,7 @@ const templates = [
     </style></head><body>
       <div class="card">
         <div class="top">
-          <div class="brand display">${LOGO_SVG(36)} Offscript</div>
+          <div class="brand display">${LOGO_SVG(42)} ${WORDMARK}</div>
           <span class="badge display">ISSUE 01 / #09</span>
         </div>
         <div class="title-row">
@@ -784,6 +791,110 @@ const templates = [
       </div>
     </body></html>`,
   },
+  {
+    name: 'og-image.png',
+    outDir: ASSETS,
+    w: 1200,
+    h: 630,
+    html: `<!doctype html><html lang="ja"><head>${BASE_HEAD(1200, 630)}<style>
+      .og {
+        position: relative; width: 1200px; height: 630px; padding: 54px 66px;
+        display: grid; grid-template-columns: 1.06fr 0.94fr; gap: 38px; align-items: center;
+        border-bottom: 10px solid #17171c;
+      }
+      .og::before {
+        content: ""; position: absolute; top: 0; left: 0; right: 0; height: 9px;
+        background: linear-gradient(90deg, #ff5c35 0%, #ff5c35 40%, #3a5bff 40%, #3a5bff 76%, #d8ff3f 76%, #d8ff3f 100%);
+      }
+      .brand-row { display: inline-flex; align-items: center; gap: 10px; margin-bottom: 24px; }
+      .brand-row .wm { font-size: 36px; }
+      .beta {
+        margin-left: 6px; padding: 4px 12px; border-radius: 999px; background: #3a5bff; color: #fff;
+        font-size: 13px; font-weight: 800; letter-spacing: 0.05em;
+      }
+      .kicker-row { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; }
+      .eyebrow {
+        display: inline-flex; align-items: center; gap: 8px; padding: 6px 16px; border-radius: 999px;
+        border: 2.5px solid #17171c; background: #d8ff3f; box-shadow: 0 3px 0 #17171c;
+        font-size: 15px; font-weight: 900;
+      }
+      .dot { width: 10px; height: 10px; border-radius: 50%; background: #ff5c35; }
+      .kicker { font-size: 32px; color: #3a5bff; }
+      h1 { margin: 0 0 20px; font-size: 56px; font-weight: 900; line-height: 1.24; letter-spacing: -0.03em; }
+      .wave { position: relative; display: inline-block; z-index: 0; padding-inline: 2px; }
+      .wave::after {
+        content: ""; position: absolute; left: -3px; right: -3px; bottom: 0; height: 24px; z-index: -1;
+        background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 18' preserveAspectRatio='none'%3E%3Cpath d='M2 12C14 4 26 4 38 11C50 18 62 18 74 10C86 2 98 2 118 11' stroke='%23FFD84D' stroke-width='7' stroke-linecap='round' fill='none'/%3E%3C/svg%3E") no-repeat center / 100% 100%;
+      }
+      .sub { margin: 0 0 18px; font-size: 20px; font-weight: 700; color: #474754; line-height: 1.6; }
+      .url { margin: 0; font-size: 16px; font-weight: 800; color: #555562; }
+      .right { position: relative; display: flex; flex-direction: column; align-items: center; gap: 14px; }
+      .card { width: 100%; border-radius: 24px; border: 3px solid #17171c; padding: 22px 26px; background: #fff; }
+      .card-a { background: #fffcf2; box-shadow: 0 6px 0 #17171c; }
+      .card-b { background: #fff; box-shadow: 0 9px 0 #ff5c35; }
+      .meta { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+      .who-wrap { display: inline-flex; align-items: center; gap: 9px; font-size: 14px; font-weight: 800; color: #555562; }
+      .av {
+        width: 30px; height: 30px; border-radius: 50%; border: 2px solid #17171c;
+        display: grid; place-items: center; font-size: 12px; font-weight: 800; color: #17171c; background: #ffd84d;
+      }
+      .av.sam { background: #ff5c35; color: #fff; }
+      .chip {
+        padding: 3px 11px; border-radius: 999px; border: 2px solid #17171c; background: #ffd84d;
+        font-size: 12px; font-weight: 800;
+      }
+      .chip.mint { border-color: #18b57c; background: #eefbf5; color: #0a6845; }
+      .en-a { margin: 0; font-size: 32px; font-weight: 800; letter-spacing: -0.02em; }
+      .en-b { margin: 0; font-size: 40px; font-weight: 800; letter-spacing: -0.03em; color: #ff5c35; }
+      .tip {
+        margin: 12px 0 0; padding: 9px 14px; border-radius: 12px; background: #dff8ee;
+        font-size: 15px; font-weight: 800; color: #0a6845;
+      }
+      .mid-pill {
+        padding: 6px 18px; border-radius: 999px; background: #17171c; color: #d8ff3f;
+        font-size: 14px; font-weight: 800;
+      }
+      .log-sticker {
+        position: absolute; left: -18px; bottom: -22px; transform: rotate(-5deg);
+        padding: 7px 16px; border-radius: 999px; border: 2.5px solid #17171c;
+        background: #18b57c; color: #fff; font-size: 15px; font-weight: 900; box-shadow: 0 3px 0 #17171c;
+      }
+      .stk-hp { position: absolute; width: 84px; right: -16px; top: -78px; transform: rotate(9deg); }
+    </style></head><body>
+      <div class="og">
+        <div>
+          <div class="brand-row">${LOGO_SVG(54)} ${WORDMARK} <span class="beta display">BETA</span></div>
+          <div class="kicker-row">
+            <span class="eyebrow"><span class="dot"></span>先行メンバー募集中</span>
+            <span class="kicker serif">Go off script.</span>
+          </div>
+          <h1>意味は通じる。<br>でも、なんか硬い。<br>英語でも、<span class="wave">自分らしく。</span></h1>
+          <p class="sub">いつもの英語に、自分らしい言い方をもう1つ。<br>14日前の表現が、ヒントなしで口から出る。</p>
+          <p class="url display">shunsuke-max.github.io/offscript-lp</p>
+        </div>
+        <div class="right">
+          <img class="sticker stk-hp" src="${STICKERS.headphones}" alt="">
+          <div class="card card-a">
+            <div class="meta">
+              <span class="who-wrap"><span class="av display">You</span>いつものひとこと</span>
+              <span class="chip">そのまま通じる</span>
+            </div>
+            <p class="en-a display">“I am very tired today.”</p>
+          </div>
+          <div class="mid-pill display">↓ Sound like yourself.</div>
+          <div class="card card-b">
+            <div class="meta">
+              <span class="who-wrap"><span class="av sam display">Sam</span>もう1つの言い方</span>
+              <span class="chip mint">自然！</span>
+            </div>
+            <p class="en-b display">“I’m wiped today.”</p>
+            <p class="tip">もうヘトヘト、がそのまま伝わる。</p>
+          </div>
+          <div class="log-sticker">✦ こなれログ</div>
+        </div>
+      </div>
+    </body></html>`,
+  },
 ];
 
 const filters = new Set(process.argv.slice(2).map((s) => s.replace(/\.png$/, '')));
@@ -799,7 +910,7 @@ if (!selected.length) {
 for (const tpl of selected) {
   const tmpDir = mkdtempSync(join(tmpdir(), 'offscript-sns-'));
   const htmlPath = join(tmpDir, 'card.html');
-  const outPath = join(OUT_DIR, tpl.name);
+  const outPath = join(tpl.outDir || OUT_DIR, tpl.name);
   writeFileSync(htmlPath, tpl.html, 'utf8');
   execFileSync(
     CHROME,
