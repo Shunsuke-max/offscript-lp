@@ -88,16 +88,10 @@ const templates = [
         content: ""; position: absolute; top: 0; left: 0; right: 0; height: 8px;
         background: linear-gradient(90deg, #ff5c35 0%, #ff5c35 42%, #3a5bff 42%, #3a5bff 76%, #d8ff3f 76%, #d8ff3f 100%);
       }
-      .copy { position: relative; z-index: 2; padding-left: 110px; }
-      .eyebrow {
-        display: inline-flex; align-items: center; gap: 10px;
-        padding: 7px 18px; border-radius: 999px; border: 2.5px solid #17171c;
-        background: #d8ff3f; box-shadow: 0 3px 0 #17171c;
-        font-size: 16px; font-weight: 900; margin-bottom: 22px;
-      }
-      .title { margin: 0; font-size: 86px; line-height: 0.96; color: #3a5bff; letter-spacing: -0.01em; }
-      .sub { margin: 18px 0 0; font-size: 26px; font-weight: 900; letter-spacing: -0.02em; color: #17171c; }
-      .stickers { position: relative; width: 520px; height: 420px; }
+      .copy { position: relative; z-index: 2; padding-left: 84px; }
+      .title { margin: 0; font-size: 120px; line-height: 0.94; color: #3a5bff; letter-spacing: -0.015em; }
+      .sub { margin: 22px 0 0; font-size: 38px; font-weight: 900; letter-spacing: -0.02em; color: #17171c; }
+      .stickers { position: relative; width: 500px; height: 420px; }
       .s1 { position: absolute; width: 182px; top: 24px; left: 10px; transform: rotate(-10deg); }
       .s2 { position: absolute; width: 126px; top: 10px; right: 70px; transform: rotate(8deg); }
       .s3 { position: absolute; width: 196px; bottom: 26px; left: 95px; transform: rotate(-6deg); }
@@ -105,7 +99,6 @@ const templates = [
     </style></head><body>
       <div class="canvas">
         <div class="copy">
-          <div class="eyebrow">Offscript · Issue 01</div>
           <h1 class="title serif">Go off script.</h1>
           <p class="sub">英語でも、自分らしく。</p>
         </div>
@@ -129,27 +122,22 @@ const templates = [
         border: 14px solid #ff5c35;
       }
       .top { display: flex; align-items: center; justify-content: space-between; }
-      .brand { display: inline-flex; align-items: center; gap: 12px; font-weight: 800; font-size: 26px; }
-      .badge {
-        padding: 7px 18px; border-radius: 999px; border: 2.5px solid #17171c;
-        background: #ffe8e1; color: #b72d0b; font-size: 16px; font-weight: 800;
-      }
-      .center { padding-block: 10px; }
-      .kicker { font-size: 38px; color: #3a5bff; margin: 0 0 18px; }
-      h1 { margin: 0; font-size: 74px; font-weight: 900; line-height: 1.24; letter-spacing: -0.03em; }
+      .brand { display: inline-flex; align-items: center; gap: 12px; font-weight: 800; font-size: 30px; }
+      .center { padding-block: 6px; }
+      .kicker { font-size: 52px; color: #3a5bff; margin: 0 0 14px; }
+      h1 { margin: 0; font-size: 96px; font-weight: 900; line-height: 1.18; letter-spacing: -0.03em; }
       .wave { position: relative; display: inline-block; z-index: 0; padding-inline: 4px; }
       .wave::after {
         content: ""; position: absolute; left: -4px; right: -4px; bottom: 4px; height: 0.36em; z-index: -1;
-        border-radius: 6px; background: #ffd84d;
+        border-radius: 7px; background: #ffd84d;
       }
       .foot { display: flex; align-items: flex-end; justify-content: space-between; }
-      .sub { margin: 0; font-size: 24px; font-weight: 700; color: #555562; }
-      .stk { width: 170px; transform: rotate(-8deg); position: absolute; right: 70px; bottom: 56px; }
+      .sub { margin: 0; font-size: 30px; font-weight: 700; color: #555562; }
+      .stk { width: 162px; transform: rotate(-8deg); position: absolute; right: 56px; top: 52px; }
     </style></head><body>
       <div class="card">
         <div class="top">
-          <div class="brand display">${LOGO_SVG(46)} ${WORDMARK}</div>
-          <span class="badge display">ISSUE 01 / #01</span>
+          <div class="brand display">${LOGO_SVG(52)} ${WORDMARK}</div>
         </div>
         <div class="center">
           <p class="kicker serif">Go off script.</p>
@@ -689,49 +677,44 @@ const templates = [
         border: 14px solid #18b57c;
       }
       .top { display: flex; align-items: center; justify-content: space-between; }
-      .brand { display: inline-flex; align-items: center; gap: 12px; font-weight: 800; font-size: 24px; }
-      .badge {
-        padding: 6px 18px; border-radius: 999px; border: 2.5px solid #17171c;
-        background: #dff8ee; color: #0a6845; font-size: 15px; font-weight: 800;
-      }
+      .brand { display: inline-flex; align-items: center; gap: 12px; font-weight: 800; font-size: 28px; }
       .title-row { display: flex; align-items: baseline; justify-content: space-between; }
-      h1 { margin: 8px 0 0; font-size: 40px; font-weight: 900; letter-spacing: -0.025em; }
-      .sub-kicker { font-size: 28px; color: #18b57c; margin: 0; }
+      h1 { margin: 4px 0 0; font-size: 50px; font-weight: 900; letter-spacing: -0.025em; }
+      .sub-kicker { font-size: 36px; color: #18b57c; margin: 0; }
       .timeline { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; align-items: stretch; }
       .day {
         border-radius: 22px; border: 2.5px solid rgba(23, 23, 28, 0.18);
-        background: #fff; padding: 22px 22px 20px; display: flex; flex-direction: column; gap: 12px;
+        background: #fff; padding: 22px 20px; display: flex; flex-direction: column; gap: 12px;
       }
       .day.final {
         border: 3.5px solid #17171c; background: #eefbf5; box-shadow: 0 8px 0 #18b57c;
       }
       .day-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
       .day-pill {
-        padding: 4px 12px; border-radius: 999px; border: 2px solid #17171c;
-        background: #f7f3ea; font-size: 14px; font-weight: 800;
+        padding: 5px 14px; border-radius: 999px; border: 2px solid #17171c;
+        background: #f7f3ea; font-size: 16px; font-weight: 800;
       }
       .day.final .day-pill { background: #18b57c; color: #fff; }
-      .day-stage { font-size: 15px; font-weight: 800; color: #555562; }
+      .day-stage { font-size: 17px; font-weight: 800; color: #555562; }
       .day.final .day-stage { color: #0a6845; }
       .line {
-        padding: 10px 12px; border-radius: 14px; background: #fffdf8; border: 1.5px solid rgba(23, 23, 28, 0.12);
+        padding: 12px 14px; border-radius: 14px; background: #fffdf8; border: 1.5px solid rgba(23, 23, 28, 0.12);
       }
       .day.final .line { background: #fff; border-color: rgba(24, 181, 124, 0.45); }
-      .who { font-size: 12px; font-weight: 800; color: #555562; margin-bottom: 2px; letter-spacing: 0.03em; }
+      .who { font-size: 13px; font-weight: 800; color: #555562; margin-bottom: 3px; letter-spacing: 0.03em; }
       .who.sam { color: #ff5c35; }
-      .say { margin: 0; font-size: 18px; font-weight: 800; line-height: 1.35; letter-spacing: -0.015em; }
-      .say mark { background: #d8ff3f; padding: 0 4px; border-radius: 5px; }
+      .say { margin: 0; font-size: 21px; font-weight: 800; line-height: 1.32; letter-spacing: -0.02em; }
+      .say mark { background: #d8ff3f; padding: 0 5px; border-radius: 5px; }
       .toast {
         display: flex; align-items: center; justify-content: center; gap: 12px;
-        padding: 16px 26px; border-radius: 999px; background: #17171c; color: #fffdf8;
-        font-size: 21px; font-weight: 800; box-shadow: 0 6px 0 #d8ff3f;
+        padding: 17px 26px; border-radius: 999px; background: #17171c; color: #fffdf8;
+        font-size: 25px; font-weight: 800; box-shadow: 0 6px 0 #d8ff3f;
       }
-      .toast-star { color: #d8ff3f; font-size: 22px; }
+      .toast-star { color: #d8ff3f; font-size: 26px; }
     </style></head><body>
       <div class="card">
         <div class="top">
-          <div class="brand display">${LOGO_SVG(42)} ${WORDMARK}</div>
-          <span class="badge display">ISSUE 01 / #09</span>
+          <div class="brand display">${LOGO_SVG(46)} ${WORDMARK}</div>
         </div>
         <div class="title-row">
           <h1>作りたいのは、この瞬間。</h1>
