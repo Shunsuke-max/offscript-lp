@@ -310,7 +310,7 @@ const templates = [
       }
       .player-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; }
       .speed-group { display: inline-flex; gap: 6px; padding: 4px; border-radius: 999px; border: 2px solid #17171c; background: #f7f3ea; }
-      .spd { padding: 4px 12px; border-radius: 999px; font-size: 14px; font-weight: 800; color: #555562; }
+      .spd { padding: 5px 14px; border-radius: 999px; font-size: 13px; font-weight: 800; color: #555562; }
       .spd.on { background: #17171c; color: #d8ff3f; }
       .play-tag {
         display: inline-flex; align-items: center; gap: 6px;
@@ -343,7 +343,7 @@ const templates = [
             <div class="chips">
               <span class="chip">5つの場面</span>
               <span class="chip">5通りの言い方</span>
-              <span class="chip lime display">0.8x · 1.0x</span>
+              <span class="chip lime">音付きで聴ける</span>
             </div>
             <p class="url display">マイク不要・1分 → shunsuke-max.github.io/offscript-lp</p>
           </div>
@@ -353,10 +353,7 @@ const templates = [
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M11 5L6 9H2V15H6L11 19V5Z" fill="currentColor"/><path d="M15.5 8.5C16.5 9.5 17 10.7 17 12C17 13.3 16.5 14.5 15.5 15.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
                 先行ページで聴く
               </span>
-              <div class="speed-group display">
-                <span class="spd">0.8x</span>
-                <span class="spd on">1.0x</span>
-              </div>
+              <span class="spd on">タップで再生</span>
             </div>
             <p class="phrase display">“I’m wiped.”</p>
             <p class="mean">もうヘトヘト、の自然な言い方</p>

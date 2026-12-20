@@ -1133,31 +1133,7 @@ a {
   gap: 0.75rem 1rem;
 }
 
-.speed-toggle {
-  display: inline-flex;
-  padding: 2px;
-  border-radius: var(--radius-pill);
-  border: 1.5px solid var(--ink);
-  background: var(--surface);
-}
-
-.speed-btn {
-  border: none;
-  background: transparent;
-  padding: 0.16rem 0.55rem;
-  border-radius: var(--radius-pill);
-  font-family: var(--font-display);
-  font-size: 0.74rem;
-  font-weight: 800;
-  color: var(--ink-muted);
-  cursor: pointer;
-  transition: background-color 0.15s ease, color 0.15s ease;
-}
-
-.speed-btn.is-active {
-  background: var(--cobalt);
-  color: #fff;
-}
+/* Audio speed controls removed for simpler demo bar */
 
 .demo-progress-count {
   display: inline-flex;

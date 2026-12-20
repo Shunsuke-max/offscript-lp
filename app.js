@@ -140,15 +140,15 @@
       vibe: 'VIBE: CHILL ✦',
       audio: 'audio/tired-casual.mp3',
       beforeEn: '“I am very tired today.”',
-      beforeSub: 'ちゃんと通じる表現。別のニュアンスも選べるよ。',
+      beforeSub: 'そのまま通じる表現。別の言い方もあるよ。',
       afterEn: '“I’m wiped today.”',
-      afterTip: 'ヘトヘトな感じが、そのまま伝わるよ。',
+      afterTip: '「もうヘトヘト」がそのまま伝わるよ。',
     },
     {
       vibe: 'VIBE: HONEST ✦',
       audio: 'audio/agree-casual.mp3',
       beforeEn: '“I agree with your opinion.”',
-      beforeSub: 'ちゃんとした丁寧さ。距離を縮めたいときにも別の言い方があるよ。',
+      beforeSub: '丁寧な表現。もう少し気楽に返したいときの別案。',
       afterEn: '“I’m with you on that.”',
       afterTip: '「ほんとそれ！」と気軽に返せる定番フレーズ。',
     },
@@ -156,9 +156,9 @@
       vibe: 'VIBE: QUICK ✦',
       audio: 'audio/forgot-casual.mp3',
       beforeEn: '“Please wait a moment.”',
-      beforeSub: '丁寧だけど、友達同士だと少しだけ改まった感じに。',
+      beforeSub: '丁寧だけど、友達同士だと少しだけ硬めに聞こえることも。',
       afterEn: '“Hold on a sec!”',
-      afterTip: 'とっさの間つなぎはこれでバッチリ。テンポもよくなるよ。',
+      afterTip: 'とっさの間つなぎにぴったり。',
     },
     {
       vibe: 'VIBE: LIGHT ✦',
@@ -216,7 +216,7 @@
     if (wasSpeaking || !item) return;
     playAudioFile(item.audio, heroSpeakBtn, {
       fallbackText: item.afterEn.replace(/[“”]/g, ''),
-      eventParams: { scenario_id: 'hero', target: item.vibe, speed: playbackRate },
+      eventParams: { scenario_id: 'hero', target: item.vibe },
     });
   });
 
@@ -285,7 +285,7 @@
           en: 'Hold on a sec—I lost my train of thought.',
           logLabel: 'Hold on a sec',
           ja: 'ちょっと待って、何言おうとしたか飛んだ！',
-          note: '言葉が出ないときは、正直にそう言ってOK。lost my train of thought は会話で本当によく出てくる表現！',
+          note: '言葉が出ないときは、正直にそう言ってOK。lost my train of thought は会話でよく出てくる表現。',
           reply: 'Sam: Haha, happens to me all the time.',
         },
         soft: {
@@ -342,7 +342,7 @@
           en: 'Maybe next time! Got a lot on my plate tonight.',
           logLabel: 'Maybe next time!',
           ja: 'また今度で！今夜ちょっとバタバタしてて。',
-          note: 'got a lot on my plate は「やることが山積み」の定番。角を立てずにさらっと断れるよ。',
+          note: 'got a lot on my plate は「やることが山積み」の定番。角を立てずに断れるよ。',
           reply: 'Sam: Totally get it. Catch you next time!',
         },
       },
@@ -473,14 +473,14 @@
     });
 
     if (currentStep === 1) {
-      stepIndicator.textContent = 'ステップ 1 / 3：まずはいつものひとことから';
+      stepIndicator.textContent = '1 / 3：いつもの返事を送ってみよう';
     } else if (currentStep === 2) {
-      stepIndicator.textContent = 'ステップ 2 / 3：好きなトーンを選んで試そう';
+      stepIndicator.textContent = '2 / 3：言い方を選んで試してみよう';
     } else {
       const chosen = scenario.rephrases[currentTone];
       userRetryEn.textContent = chosen.en;
       userRetryReply.textContent = chosen.reply;
-      stepIndicator.textContent = 'ステップ 3 / 3：使える表現が1つ増えた';
+      stepIndicator.textContent = '3 / 3：試せた！ こなれログに追加済み';
     }
 
     // Next scenario button label
@@ -490,7 +490,7 @@
       ? '別の場面をもう一度見る →'
       : idx === scenarioOrder.length - 1
         ? '最初の場面へ戻る →'
-        : '次の場面を試す →';
+        : '次の場面へ →';
 
     completedCountEl.textContent = String(completedSet.size);
     hideSpeechNotice();
@@ -557,8 +557,8 @@
 
       if (countLabel) {
         countLabel.textContent = isGraduated
-          ? `${count} / ${scenario.maxCount} 回 自分の言葉になった`
-          : `${count} / ${scenario.maxCount} 回 会話で試せた`;
+          ? `${count} / ${scenario.maxCount} 回 自分のものに`
+          : `${count} / ${scenario.maxCount} 回 使えた`;
       }
     });
 
@@ -719,7 +719,7 @@
         playAudioFile(audioSrc, row, {
           activeClass: 'is-playing',
           fallbackText: row.querySelector('.nuance-en')?.textContent?.trim() || '',
-          eventParams: { scenario_id: 'nuance_ladder', target: lvl, speed: playbackRate },
+          eventParams: { scenario_id: 'nuance_ladder', target: lvl },
         });
       }
       trackEvent('nuance_select', { level: lvl });
@@ -777,23 +777,6 @@
    * ----------------------------- */
   const audioCache = new Map();
   let activeAudio = null;
-  let playbackRate = 1;
-
-  const speedBtns = Array.from(document.querySelectorAll('.speed-btn'));
-  speedBtns.forEach((sBtn) => {
-    sBtn.addEventListener('click', () => {
-      const nextRate = Number(sBtn.dataset.speed) || 1;
-      playbackRate = nextRate;
-      speedBtns.forEach((other) => {
-        const active = other === sBtn;
-        other.classList.toggle('is-active', active);
-        other.setAttribute('aria-pressed', String(active));
-      });
-      if (activeAudio) {
-        activeAudio.playbackRate = playbackRate;
-      }
-    });
-  });
 
   const showSpeechNotice = (msg) => {
     if (!speechNotice) return;
@@ -820,7 +803,7 @@
     }
 
     audio.currentTime = 0;
-    audio.playbackRate = playbackRate;
+    audio.playbackRate = 1;
     activeAudio = audio;
     controlEl?.classList.add(activeClass);
 
@@ -900,7 +883,7 @@
       window.speechSynthesis.cancel();
       const utterance = new SpeechSynthesisUtterance(text);
       utterance.lang = 'en-US';
-      utterance.rate = playbackRate < 1 ? 0.8 : 0.96;
+      utterance.rate = 0.96;
       const bestVoice = pickBestVoice(window.speechSynthesis.getVoices());
       if (bestVoice) utterance.voice = bestVoice;
       btn.classList.add('is-speaking');
@@ -942,7 +925,7 @@
 
       playAudioFile(clipPath, btn, {
         fallbackText: text,
-        eventParams: { scenario_id: currentScenarioId, target: targetId, speed: playbackRate },
+        eventParams: { scenario_id: currentScenarioId, target: targetId },
       });
     });
   });
@@ -1189,7 +1172,7 @@
     if (waitlistNetworkError) waitlistNetworkError.hidden = true;
 
     if (isLiveWaitlist) {
-      const originalLabel = waitlistSubmitBtn?.textContent || '先行アクセスに登録する';
+      const originalLabel = waitlistSubmitBtn?.textContent || '先行登録する';
       if (waitlistSubmitBtn) {
         waitlistSubmitBtn.disabled = true;
         waitlistSubmitBtn.textContent = '登録中…';
