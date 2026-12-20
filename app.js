@@ -810,6 +810,7 @@
   const waitlistForm = document.getElementById('waitlist-form');
   const waitlistEmail = document.getElementById('waitlist-email');
   const waitlistSuccess = document.getElementById('waitlist-success');
+  const waitlistSuccessTitle = document.getElementById('waitlist-success-title');
   const waitlistMockNote = document.getElementById('waitlist-mock-note');
   const registeredEmailEl = document.getElementById('registered-email');
   const resetWaitlistBtn = document.getElementById('reset-waitlist-btn');
@@ -911,8 +912,21 @@
     });
   }
 
-  const showWaitlistSuccess = (email) => {
+  const maskEmail = (email) => {
+    const trimmed = String(email || '').trim();
+    const at = trimmed.indexOf('@');
+    if (at <= 0) return trimmed;
+    const local = trimmed.slice(0, at);
+    const domain = trimmed.slice(at + 1);
+    if (!domain) return trimmed;
+    return `${local.slice(0, 1)}***@${domain}`;
+  };
+
+  const showWaitlistSuccess = (email, { returning = false } = {}) => {
     if (!waitlistForm || !waitlistSuccess || !registeredEmailEl) return;
+    if (waitlistSuccessTitle) {
+      waitlistSuccessTitle.textContent = returning ? '登録済みです' : '登録できました';
+    }
     registeredEmailEl.textContent = email;
     if (waitlistMockNote) waitlistMockNote.hidden = isLiveWaitlist;
     if (waitlistNetworkError) waitlistNetworkError.hidden = true;
@@ -972,7 +986,7 @@
         return;
       }
 
-      const demoCount = Math.min(5, Math.max(0, Math.trunc(completedSet.size)));
+      const demoCount = Math.min(3, Math.max(0, Math.trunc(completedSet.size)));
       const entryRef = doc(db, 'waitlist', user.uid);
       const existing = await getDoc(entryRef);
 
@@ -995,11 +1009,11 @@
       }
 
       try {
-        localStorage.setItem(STORAGE_KEY_EMAIL, user.email);
+        localStorage.setItem(STORAGE_KEY_EMAIL, maskEmail(user.email));
       } catch {
         // ignore storage errors
       }
-      showWaitlistSuccess(user.email);
+      showWaitlistSuccess(user.email, { returning: false });
       burstConfetti(waitlistSuccess);
       trackEvent('waitlist_submit', { method: 'google', demo_completed_count: demoCount });
     } catch (err) {
@@ -1053,7 +1067,7 @@
         const { db, collection, addDoc, serverTimestamp } = await getFirebaseClients();
         await addDoc(collection(db, 'waitlist'), {
           email: email.toLowerCase(),
-          demoCompletedCount: Math.min(5, Math.max(0, Math.trunc(completedSet.size))),
+          demoCompletedCount: Math.min(3, Math.max(0, Math.trunc(completedSet.size))),
           source: 'offscript-lp',
           createdAt: serverTimestamp(),
         });
@@ -1070,15 +1084,15 @@
     }
 
     try {
-      localStorage.setItem(STORAGE_KEY_EMAIL, email);
+      localStorage.setItem(STORAGE_KEY_EMAIL, maskEmail(email));
     } catch {
       // ignore storage errors
     }
-    showWaitlistSuccess(email);
+    showWaitlistSuccess(email, { returning: false });
     burstConfetti(waitlistSuccess);
     trackEvent('waitlist_submit', {
       method: 'email',
-      demo_completed_count: Math.min(5, Math.max(0, Math.trunc(completedSet.size))),
+      demo_completed_count: Math.min(3, Math.max(0, Math.trunc(completedSet.size))),
     });
   });
 
@@ -1092,10 +1106,16 @@
     waitlistEmail?.focus();
   });
 
-  // Restore saved mock email if present
+  // Restore masked saved email if present (migrating any legacy raw value)
   try {
     const savedEmail = localStorage.getItem(STORAGE_KEY_EMAIL);
-    if (savedEmail) showWaitlistSuccess(savedEmail);
+    if (savedEmail) {
+      const masked = maskEmail(savedEmail);
+      if (masked !== savedEmail) {
+        localStorage.setItem(STORAGE_KEY_EMAIL, masked);
+      }
+      showWaitlistSuccess(masked, { returning: true });
+    }
   } catch {
     // ignore storage errors
   }
