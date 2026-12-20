@@ -3,6 +3,7 @@
 
   const STORAGE_KEY_DEMO = 'offscript_lp_demo_completed_v1';
   const STORAGE_KEY_TONES = 'offscript_lp_demo_tones_v1';
+  const STORAGE_KEY_DECLINE = 'offscript_lp_demo_decline_v1';
   const STORAGE_KEY_EMAIL = 'offscript_lp_waitlist_email_v1';
 
   /*
@@ -253,8 +254,8 @@
     decline: {
       id: 'decline',
       tabId: 'tab-decline',
-      aiOpening: "Hey, we're heading out for ramen tonight. You in?",
-      aiOpeningJa: '今夜ラーメン行くけど、来る？',
+      aiOpening: 'Hey, we’re heading out for ramen tonight. You in?',
+      aiOpeningJa: '今夜みんなでラーメン行くけど、来る？',
       textbook: 'I am sorry, I cannot go today because I am busy.',
       rephrases: {
         casual: {
@@ -277,10 +278,44 @@
     },
   };
 
+  const declineData = {
+    openingEn: 'Hey, we’re heading out for ramen tonight. You in?',
+    openingJa: '今夜みんなでラーメン行くけど、来る？',
+    choices: {
+      a: {
+        id: 'a',
+        prefix: 'I can’t tonight. ',
+        highlight: 'Have fun!',
+        en: 'I can’t tonight. Have fun!',
+        ja: '今夜は無理なんだ。楽しんできて！',
+        audio: 'audio/decline-choice-a.mp3',
+        samEn: 'Thanks! I’ve been craving ramen all day.',
+        samJa: 'ありがと！ 朝からずっとラーメン食べたかったんだ。',
+        samAudio: 'audio/decline-reply-a.mp3',
+      },
+      b: {
+        id: 'b',
+        prefix: 'I can’t tonight. ',
+        highlight: 'Want to grab ramen on Friday?',
+        en: 'I can’t tonight. Want to grab ramen on Friday?',
+        ja: '今夜は無理なんだ。金曜にラーメン行かない？',
+        audio: 'audio/decline-choice-b.mp3',
+        samEn: 'Friday works! I could eat ramen every day.',
+        samJa: '金曜いいね！ ラーメンなら毎日でもいけるよ。',
+        samAudio: 'audio/decline-reply-b.mp3',
+      },
+    },
+    legacyPhrases: {
+      casual: "Rain check? I'm swamped tonight.",
+      soft: 'Maybe next time! Got a lot on my plate tonight.',
+    },
+  };
+
   const scenarioOrder = ['tired', 'agree', 'decline'];
 
   let completedSet = new Set();
   let chosenTones = {};
+  let declineChoice = null;
   try {
     const saved = JSON.parse(localStorage.getItem(STORAGE_KEY_DEMO) || '[]');
     if (Array.isArray(saved)) {
@@ -290,10 +325,22 @@
     if (savedTones && typeof savedTones === 'object') {
       chosenTones = savedTones;
     }
+    const savedDecline = localStorage.getItem(STORAGE_KEY_DECLINE);
+    if (savedDecline === 'a' || savedDecline === 'b') {
+      declineChoice = savedDecline;
+    }
   } catch {
     completedSet = new Set();
     chosenTones = {};
+    declineChoice = null;
   }
+
+  const getLegacyDeclineTone = () => {
+    if (!completedSet.has('decline')) return null;
+    if (!Object.prototype.hasOwnProperty.call(chosenTones, 'decline')) return null;
+    const val = chosenTones.decline;
+    return val === 'casual' || val === 'soft' ? val : null;
+  };
 
   const persistTones = () => {
     try {
@@ -306,9 +353,11 @@
   let currentScenarioId = 'tired';
   let currentStep = 1; // 1 = ready to send, 2 = feedback shown, 3 = graduated
   let currentTone = 'casual';
+  let declineSubmittedChoice = null; // per-visit only; re-opening decline resets to unselected
 
   const tabs = Array.from(document.querySelectorAll('.demo-tab'));
   const demoPanel = document.getElementById('demo-panel');
+  const demoStepsGroup = document.getElementById('demo-steps-group');
   const stepIndicator = document.getElementById('demo-step-indicator');
   const stepDots = [
     document.getElementById('step-dot-1'),
@@ -317,6 +366,8 @@
   ];
   const completedCountEl = document.getElementById('demo-completed-count');
 
+  const aiOpeningSender = document.getElementById('ai-opening-sender');
+  const aiOpeningSpeakBtn = document.getElementById('ai-opening-speak-btn');
   const aiOpeningEl = document.getElementById('ai-opening');
   const aiOpeningJaEl = document.getElementById('ai-opening-ja');
   const choiceEnEl = document.getElementById('choice-en');
@@ -331,12 +382,29 @@
   const userRetryEn = document.getElementById('user-retry-en');
   const userRetryReply = document.getElementById('user-retry-reply');
 
+  const declineSetup = document.getElementById('decline-setup');
+  const declineYouRow = document.getElementById('decline-you-row');
+  const declineYouEn = document.getElementById('decline-you-en');
+  const declineYouJa = document.getElementById('decline-you-ja');
+  const declineYouSpeakBtn = document.getElementById('decline-you-speak-btn');
+  const declineSamReplyRow = document.getElementById('decline-sam-reply-row');
+  const declineSamEn = document.getElementById('decline-sam-en');
+  const declineSamJa = document.getElementById('decline-sam-ja');
+  const declineSamSpeakBtn = document.getElementById('decline-sam-speak-btn');
+  const declineChoiceBtns = Array.from(document.querySelectorAll('[data-decline-choice]'));
+  const declineAudioBtns = Array.from(document.querySelectorAll('[data-decline-audio]'));
+  const declineLogHeading = document.getElementById('decline-log-heading');
+  const declineLogBody = document.getElementById('decline-log-body');
+
+  const demoDock = document.getElementById('demo-dock');
   const dockStep1 = document.getElementById('dock-step-1');
   const dockStep2 = document.getElementById('dock-step-2');
   const dockStep3 = document.getElementById('dock-step-3');
+  const dockDeclineDone = document.getElementById('dock-decline-done');
   const sendTextbookBtn = document.getElementById('send-textbook-btn');
   const retryBtn = document.getElementById('retry-btn');
   const nextScenarioBtn = document.getElementById('next-scenario-btn');
+  const declineNextScenarioBtn = document.getElementById('decline-next-scenario-btn');
   const toneBtns = Array.from(document.querySelectorAll('.tone-btn'));
   const speechNotice = document.getElementById('speech-notice');
 
@@ -364,6 +432,8 @@
 
   const renderDemo = () => {
     const scenario = scenarios[currentScenarioId];
+    const isDecline = currentScenarioId === 'decline';
+    const allDone = completedSet.size === scenarioOrder.length;
 
     // Update tabs & panel aria
     tabs.forEach((tab) => {
@@ -375,9 +445,85 @@
     });
     demoPanel.setAttribute('aria-labelledby', scenario.tabId);
 
-    // Content
+    // Content (shared opening bubble)
     aiOpeningEl.textContent = scenario.aiOpening;
     aiOpeningJaEl.textContent = scenario.aiOpeningJa;
+
+    if (demoStepsGroup) demoStepsGroup.hidden = isDecline;
+
+    if (isDecline) {
+      if (aiOpeningSender) aiOpeningSender.textContent = 'Sam';
+      if (aiOpeningSpeakBtn) {
+        aiOpeningSpeakBtn.setAttribute(
+          'aria-label',
+          `${declineData.openingEn} ${declineData.openingJa} を聴く`
+        );
+      }
+
+      // Hide legacy rows & docks so nothing leaks into decline
+      userSentRow.hidden = true;
+      aiFeedbackRow.hidden = true;
+      userRetryRow.hidden = true;
+      dockStep1.hidden = true;
+      dockStep2.hidden = true;
+      dockStep3.hidden = true;
+
+      const submitted = declineSubmittedChoice
+        ? declineData.choices[declineSubmittedChoice]
+        : null;
+
+      if (submitted) {
+        if (declineSetup) declineSetup.hidden = true;
+        if (declineYouRow) declineYouRow.hidden = false;
+        if (declineSamReplyRow) declineSamReplyRow.hidden = false;
+        if (declineYouEn) declineYouEn.textContent = submitted.en;
+        if (declineYouJa) declineYouJa.textContent = submitted.ja;
+        if (declineYouSpeakBtn) {
+          declineYouSpeakBtn.dataset.declineAudio = submitted.audio;
+          declineYouSpeakBtn.setAttribute(
+            'aria-label',
+            `${submitted.en} ${submitted.ja} を聴く`
+          );
+        }
+        if (declineSamEn) declineSamEn.textContent = submitted.samEn;
+        if (declineSamJa) declineSamJa.textContent = submitted.samJa;
+        if (declineSamSpeakBtn) {
+          declineSamSpeakBtn.dataset.declineAudio = submitted.samAudio;
+          declineSamSpeakBtn.setAttribute(
+            'aria-label',
+            `${submitted.samEn} ${submitted.samJa} を聴く`
+          );
+        }
+        if (demoDock) demoDock.hidden = false;
+        if (dockDeclineDone) dockDeclineDone.hidden = false;
+        if (declineNextScenarioBtn) {
+          declineNextScenarioBtn.hidden = allDone;
+          declineNextScenarioBtn.textContent = '次の場面へ →';
+        }
+      } else {
+        if (declineSetup) declineSetup.hidden = false;
+        if (declineYouRow) declineYouRow.hidden = true;
+        if (declineSamReplyRow) declineSamReplyRow.hidden = true;
+        if (demoDock) demoDock.hidden = true;
+        if (dockDeclineDone) dockDeclineDone.hidden = true;
+      }
+
+      completedCountEl.textContent = String(completedSet.size);
+      hideSpeechNotice();
+      return;
+    }
+
+    // Standard scenarios (tired / agree)
+    if (aiOpeningSender) aiOpeningSender.textContent = 'Sam（友達AI）';
+    if (aiOpeningSpeakBtn) {
+      aiOpeningSpeakBtn.setAttribute('aria-label', 'Samのセリフを音声で聴く');
+    }
+    if (declineSetup) declineSetup.hidden = true;
+    if (declineYouRow) declineYouRow.hidden = true;
+    if (declineSamReplyRow) declineSamReplyRow.hidden = true;
+    if (dockDeclineDone) dockDeclineDone.hidden = true;
+    if (demoDock) demoDock.hidden = false;
+
     choiceEnEl.textContent = scenario.textbook;
     userSentEn.textContent = scenario.textbook;
     renderRephrase();
@@ -411,7 +557,6 @@
 
     // Next scenario button label (hide once all 3 scenarios are done so waitlist CTA stands alone)
     const idx = scenarioOrder.indexOf(currentScenarioId);
-    const allDone = completedSet.size === scenarioOrder.length;
     nextScenarioBtn.hidden = allDone;
     nextScenarioBtn.textContent = idx === scenarioOrder.length - 1
       ? '最初の場面へ →'
@@ -431,6 +576,37 @@
     let graduatedCount = 0;
 
     scenarioOrder.forEach((id) => {
+      if (id === 'decline') {
+        if (!declineLogHeading || !declineLogBody) return;
+        declineLogBody.textContent = '';
+
+        if (declineChoice === 'a' || declineChoice === 'b') {
+          const picked = declineData.choices[declineChoice];
+          declineLogHeading.textContent = '今日はパス｜選んだ返事';
+          declineLogBody.classList.remove('is-empty');
+          declineLogBody.lang = 'en';
+          declineLogBody.appendChild(document.createTextNode(picked.prefix));
+          const mark = document.createElement('mark');
+          mark.className = 'log-highlight';
+          mark.textContent = picked.highlight;
+          declineLogBody.appendChild(mark);
+        } else {
+          const legacyTone = getLegacyDeclineTone();
+          if (legacyTone) {
+            declineLogHeading.textContent = '今日はパス｜前のデモで選んだ表現';
+            declineLogBody.classList.remove('is-empty');
+            declineLogBody.lang = 'en';
+            declineLogBody.textContent = declineData.legacyPhrases[legacyTone];
+          } else {
+            declineLogHeading.textContent = '今日はパス';
+            declineLogBody.classList.add('is-empty');
+            declineLogBody.removeAttribute('lang');
+            declineLogBody.textContent = '選んだ返事がここに残ります。';
+          }
+        }
+        return;
+      }
+
       const scenario = scenarios[id];
       const itemEl = document.querySelector(`.log-item[data-log-id="${id}"]`);
       if (!itemEl) return;
@@ -528,13 +704,74 @@
   const selectScenario = (id, focusTab = false) => {
     if (!scenarios[id]) return;
     currentScenarioId = id;
-    currentTone = completedSet.has(id) && chosenTones[id] === 'soft' ? 'soft' : 'casual';
-    currentStep = completedSet.has(id) ? 3 : 1;
+    declineSubmittedChoice = null; // re-opening decline always starts unselected
+    if (id !== 'decline') {
+      currentTone = completedSet.has(id) && chosenTones[id] === 'soft' ? 'soft' : 'casual';
+      currentStep = completedSet.has(id) ? 3 : 1;
+    }
     renderDemo();
     if (focusTab) {
       document.getElementById(scenarios[id].tabId)?.focus();
     }
   };
+
+  const submitDeclineChoice = (choiceKey) => {
+    if (currentScenarioId !== 'decline') return;
+    if (declineSubmittedChoice) return;
+    const choice = declineData.choices[choiceKey];
+    if (!choice) return;
+
+    stopCurrentAudio();
+    declineSubmittedChoice = choiceKey;
+    declineChoice = choiceKey;
+    try {
+      localStorage.setItem(STORAGE_KEY_DECLINE, choiceKey);
+    } catch {
+      // ignore storage errors
+    }
+    completedSet.add('decline');
+    persistCompleted();
+
+    renderDemo();
+    syncGraduationLog();
+
+    if (announcer) {
+      clearTimeout(announceTimer);
+      announcer.textContent = '';
+      announceTimer = setTimeout(() => {
+        announcer.textContent = `Sam: ${choice.samEn} ${choice.samJa}`;
+      }, 150);
+    }
+
+    requestAnimationFrame(() => {
+      if (!declineSamReplyRow) return;
+      const rect = declineSamReplyRow.getBoundingClientRect();
+      if (rect.bottom > window.innerHeight - 24 || rect.top < 80) {
+        declineSamReplyRow.scrollIntoView({
+          behavior: prefersReducedMotion.matches ? 'auto' : 'smooth',
+          block: 'nearest',
+        });
+      }
+    });
+
+    trackEvent('demo_complete', {
+      scenario_id: 'decline',
+      completed_total: completedSet.size,
+    });
+  };
+
+  declineChoiceBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      submitDeclineChoice(btn.dataset.declineChoice);
+    });
+  });
+
+  declineNextScenarioBtn?.addEventListener('click', () => {
+    const nextUnfinished = scenarioOrder.find((id) => !completedSet.has(id));
+    if (nextUnfinished) {
+      selectScenario(nextUnfinished, true);
+    }
+  });
 
   tabs.forEach((tab, index) => {
     tab.addEventListener('click', () => {
@@ -685,6 +922,10 @@
     audio.onerror = () => {
       if (activeAudio === audio) activeAudio = null;
       controlEl?.classList.remove(activeClass);
+      if (opts.noFallback) {
+        showSpeechNotice('音声を再生できませんでした。文字だけでもそのまま試せます。');
+        return;
+      }
       if (opts.fallbackText && controlEl) playSpeechFallback(opts.fallbackText, controlEl);
     };
 
@@ -696,6 +937,10 @@
     } catch {
       if (activeAudio === audio) activeAudio = null;
       controlEl?.classList.remove(activeClass);
+      if (opts.noFallback) {
+        showSpeechNotice('音声を再生できませんでした。文字だけでもそのまま試せます。');
+        return;
+      }
       if (opts.fallbackText && controlEl) playSpeechFallback(opts.fallbackText, controlEl);
     }
   }
@@ -794,9 +1039,29 @@
         return;
       }
 
+      const isDeclineOpening = currentScenarioId === 'decline' && targetId === 'ai-opening';
       playAudioFile(clipPath, btn, {
-        fallbackText: text,
+        fallbackText: isDeclineOpening ? null : text,
+        noFallback: isDeclineOpening,
         eventParams: { scenario_id: currentScenarioId, target: targetId },
+      });
+    });
+  });
+
+  declineAudioBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const clipPath = btn.dataset.declineAudio;
+      if (!clipPath) return;
+      const wasSpeaking = btn.classList.contains('is-speaking');
+      stopCurrentAudio();
+      if (wasSpeaking) return;
+      if (speechNotice) {
+        speechNotice.hidden = true;
+        speechNotice.textContent = '';
+      }
+      playAudioFile(clipPath, btn, {
+        noFallback: true,
+        eventParams: { scenario_id: 'decline', target: 'decline_audio' },
       });
     });
   });

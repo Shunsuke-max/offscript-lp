@@ -156,27 +156,37 @@
     <div class="phrase-ribbon" aria-label="いつもの表現と、別の言い方の例">
       <div class="ribbon-track">
         <div class="ribbon-set">
-          <span class="ribbon-item"><span class="ribbon-from" lang="en">I am very tired</span> → <strong lang="en">I’m wiped</strong></span>
+          <span class="ribbon-item"><span class="ribbon-from" lang="en">I am very tired</span> → <strong lang="en">I’m
+              wiped</strong></span>
           <span class="ribbon-sep" aria-hidden="true">✦</span>
-          <span class="ribbon-item"><span class="ribbon-from" lang="en">That is a good idea</span> → <strong lang="en">I’m down!</strong></span>
+          <span class="ribbon-item"><span class="ribbon-from" lang="en">That is a good idea</span> → <strong
+              lang="en">I’m down!</strong></span>
           <span class="ribbon-sep" aria-hidden="true">✦</span>
-          <span class="ribbon-item"><span class="ribbon-from" lang="en">Wait a moment</span> → <strong lang="en">Hold on a sec</strong></span>
+          <span class="ribbon-item"><span class="ribbon-from" lang="en">Wait a moment</span> → <strong lang="en">Hold on
+              a sec</strong></span>
           <span class="ribbon-sep" aria-hidden="true">✦</span>
-          <span class="ribbon-item"><span class="ribbon-from" lang="en">I cannot go today</span> → <strong lang="en">Rain check?</strong></span>
+          <span class="ribbon-item"><span class="ribbon-from" lang="en">I cannot go today</span> → <strong
+              lang="en">Rain check?</strong></span>
           <span class="ribbon-sep" aria-hidden="true">✦</span>
-          <span class="ribbon-item"><span class="ribbon-from" lang="en">I agree with you</span> → <strong lang="en">I’m with you on that</strong></span>
+          <span class="ribbon-item"><span class="ribbon-from" lang="en">I agree with you</span> → <strong lang="en">I’m
+              with you on that</strong></span>
           <span class="ribbon-sep" aria-hidden="true">✦</span>
         </div>
         <div class="ribbon-set" aria-hidden="true">
-          <span class="ribbon-item"><span class="ribbon-from" lang="en">I am very tired</span> → <strong lang="en">I’m wiped</strong></span>
+          <span class="ribbon-item"><span class="ribbon-from" lang="en">I am very tired</span> → <strong lang="en">I’m
+              wiped</strong></span>
           <span class="ribbon-sep">✦</span>
-          <span class="ribbon-item"><span class="ribbon-from" lang="en">That is a good idea</span> → <strong lang="en">I’m down!</strong></span>
+          <span class="ribbon-item"><span class="ribbon-from" lang="en">That is a good idea</span> → <strong
+              lang="en">I’m down!</strong></span>
           <span class="ribbon-sep">✦</span>
-          <span class="ribbon-item"><span class="ribbon-from" lang="en">Wait a moment</span> → <strong lang="en">Hold on a sec</strong></span>
+          <span class="ribbon-item"><span class="ribbon-from" lang="en">Wait a moment</span> → <strong lang="en">Hold on
+              a sec</strong></span>
           <span class="ribbon-sep">✦</span>
-          <span class="ribbon-item"><span class="ribbon-from" lang="en">I cannot go today</span> → <strong lang="en">Rain check?</strong></span>
+          <span class="ribbon-item"><span class="ribbon-from" lang="en">I cannot go today</span> → <strong
+              lang="en">Rain check?</strong></span>
           <span class="ribbon-sep">✦</span>
-          <span class="ribbon-item"><span class="ribbon-from" lang="en">I agree with you</span> → <strong lang="en">I’m with you on that</strong></span>
+          <span class="ribbon-item"><span class="ribbon-from" lang="en">I agree with you</span> → <strong lang="en">I’m
+              with you on that</strong></span>
           <span class="ribbon-sep">✦</span>
         </div>
       </div>
@@ -377,7 +387,7 @@
 
             <!-- Progress bar inside demo -->
             <div class="demo-progress-bar" aria-live="polite">
-              <div class="demo-steps-group">
+              <div class="demo-steps-group" id="demo-steps-group">
                 <div class="step-dots" aria-hidden="true">
                   <span class="step-dot is-active" id="step-dot-1"></span>
                   <span class="step-dot" id="step-dot-2"></span>
@@ -401,8 +411,8 @@
                   <div class="avatar avatar-ai" aria-hidden="true">Sam</div>
                   <div class="bubble bubble-ai">
                     <div class="bubble-header">
-                      <span class="sender-name">Sam（友達AI）</span>
-                      <button type="button" class="speak-btn" data-speak-target="ai-opening" aria-label="Samのセリフを音声で聴く">
+                      <span class="sender-name" id="ai-opening-sender">Sam（友達AI）</span>
+                      <button type="button" class="speak-btn" id="ai-opening-speak-btn" data-speak-target="ai-opening" aria-label="Samのセリフを音声で聴く">
                         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                           <path d="M11 5L6 9H2V15H6L11 19V5Z" fill="currentColor" />
                           <path d="M15.5 8.5C16.5 9.5 17 10.7 17 12C17 13.3 16.5 14.5 15.5 15.5" stroke="currentColor"
@@ -475,6 +485,92 @@
                   </div>
                   <div class="avatar avatar-you" aria-hidden="true">You</div>
                 </div>
+
+                <!-- Decline-only setup & two equal choices -->
+                <div class="decline-setup" id="decline-setup" hidden>
+                  <div class="decline-context">
+                    <p class="decline-situation">今夜は行けない。金曜なら空いてる。</p>
+                    <p class="decline-question">あなたなら、どう返す？</p>
+                  </div>
+                  <div class="decline-choices" role="group" aria-label="返事の候補">
+                    <div class="choice-card">
+                      <button type="button" class="choice-send-btn" data-decline-choice="a"
+                        aria-label="I can’t tonight. Have fun! 今夜は無理なんだ。楽しんできて！ と返す">
+                        <span class="choice-en" lang="en">I can’t tonight. Have fun!</span>
+                        <span class="choice-ja">今夜は無理なんだ。楽しんできて！</span>
+                      </button>
+                      <button type="button" class="speak-btn choice-speak-btn"
+                        data-decline-audio="audio/decline-choice-a.mp3"
+                        aria-label="I can’t tonight. Have fun! 今夜は無理なんだ。楽しんできて！ を聴く">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                          <path d="M11 5L6 9H2V15H6L11 19V5Z" fill="currentColor" />
+                          <path d="M15.5 8.5C16.5 9.5 17 10.7 17 12C17 13.3 16.5 14.5 15.5 15.5"
+                            stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+                        </svg>
+                        聴く
+                      </button>
+                    </div>
+                    <div class="choice-card">
+                      <button type="button" class="choice-send-btn" data-decline-choice="b"
+                        aria-label="I can’t tonight. Want to grab ramen on Friday? 今夜は無理なんだ。金曜にラーメン行かない？ と返す">
+                        <span class="choice-en" lang="en">I can’t tonight. Want to grab ramen on Friday?</span>
+                        <span class="choice-ja">今夜は無理なんだ。金曜にラーメン行かない？</span>
+                      </button>
+                      <button type="button" class="speak-btn choice-speak-btn"
+                        data-decline-audio="audio/decline-choice-b.mp3"
+                        aria-label="I can’t tonight. Want to grab ramen on Friday? 今夜は無理なんだ。金曜にラーメン行かない？ を聴く">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                          <path d="M11 5L6 9H2V15H6L11 19V5Z" fill="currentColor" />
+                          <path d="M15.5 8.5C16.5 9.5 17 10.7 17 12C17 13.3 16.5 14.5 15.5 15.5"
+                            stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+                        </svg>
+                        聴く
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Decline-only You reply bubble -->
+                <div class="bubble-row bubble-row-you" id="decline-you-row" hidden>
+                  <div class="bubble bubble-you decline-bubble-you">
+                    <div class="bubble-header">
+                      <span class="sender-name">You</span>
+                      <button type="button" class="speak-btn" id="decline-you-speak-btn" data-decline-audio=""
+                        aria-label="自分の返事を聴く">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                          <path d="M11 5L6 9H2V15H6L11 19V5Z" fill="currentColor" />
+                          <path d="M15.5 8.5C16.5 9.5 17 10.7 17 12C17 13.3 16.5 14.5 15.5 15.5"
+                            stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+                        </svg>
+                        聴く
+                      </button>
+                    </div>
+                    <p class="bubble-en" lang="en" id="decline-you-en"></p>
+                    <p class="bubble-ja" id="decline-you-ja"></p>
+                  </div>
+                  <div class="avatar avatar-you" aria-hidden="true">You</div>
+                </div>
+
+                <!-- Decline-only Sam reply bubble -->
+                <div class="bubble-row bubble-row-ai" id="decline-sam-reply-row" hidden>
+                  <div class="avatar avatar-ai" aria-hidden="true">Sam</div>
+                  <div class="bubble bubble-ai decline-bubble-sam">
+                    <div class="bubble-header">
+                      <span class="sender-name">Sam</span>
+                      <button type="button" class="speak-btn" id="decline-sam-speak-btn" data-decline-audio=""
+                        aria-label="Samの返事を聴く">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                          <path d="M11 5L6 9H2V15H6L11 19V5Z" fill="currentColor" />
+                          <path d="M15.5 8.5C16.5 9.5 17 10.7 17 12C17 13.3 16.5 14.5 15.5 15.5"
+                            stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+                        </svg>
+                        聴く
+                      </button>
+                    </div>
+                    <p class="bubble-en" lang="en" id="decline-sam-en"></p>
+                    <p class="bubble-ja" id="decline-sam-ja"></p>
+                  </div>
+                </div>
               </div>
 
               <!-- Action dock -->
@@ -523,6 +619,14 @@
                   </div>
                   <div class="done-actions">
                     <button type="button" class="btn btn-outline" id="next-scenario-btn">次の場面へ →</button>
+                    <a href="#waitlist" class="btn btn-coral">先行登録へ</a>
+                  </div>
+                </div>
+
+                <!-- Decline-only done action (no score, no +1, no confetti) -->
+                <div class="dock-state dock-decline-done" id="dock-decline-done" hidden>
+                  <div class="done-actions">
+                    <button type="button" class="btn btn-outline" id="decline-next-scenario-btn">次の場面へ →</button>
                     <a href="#waitlist" class="btn btn-coral">先行登録へ</a>
                   </div>
                 </div>
@@ -688,20 +792,9 @@
                 <p class="log-count" data-log-count>2 / 3 回 使えた</p>
               </li>
 
-              <li class="log-item" data-log-id="decline">
-                <div class="log-item-main">
-                  <div class="log-pair">
-                    <span class="log-from" lang="en">I cannot go today</span>
-                    <span class="log-arrow" aria-hidden="true">→</span>
-                    <span class="log-to" lang="en">Rain check?</span>
-                  </div>
-                  <span class="status-badge badge-purple" data-status-badge>練習中</span>
-                </div>
-                <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="3" aria-valuenow="1"
-                  aria-label="I cannot go today のこなれ進捗">
-                  <div class="progress-fill fill-purple" style="--progress: 33.3%"></div>
-                </div>
-                <p class="log-count" data-log-count>1 / 3 回 使えた</p>
+              <li class="log-item log-item-choice" data-log-id="decline">
+                <p class="log-choice-heading" id="decline-log-heading">今日はパス</p>
+                <p class="log-choice-body" id="decline-log-body">選んだ返事がここに残ります。</p>
               </li>
 
               <li class="log-item" data-log-id="interesting">
@@ -751,7 +844,7 @@
           <details>
             <summary>いつごろ使えますか？</summary>
             <div class="accordion-body">
-              <p>いま制作中です。先行登録いただいた方から順番にご案内します（無料・いつでも解除できます）。進捗は <a href="https://x.com/Offscript_jp" target="_blank" rel="noopener noreferrer" class="faq-inline-link">X（@Offscript_jp）</a> で発信しています。</p>
+              rel="noopener noreferrer" class="faq-inline-link">X（@Offscript_jp）</a> で発信しています。</p>
             </div>
           </details>
 
@@ -821,7 +914,8 @@
           <span class="pill-badge pill-white">先行メンバー募集中</span>
           <h2 id="waitlist-title" class="waitlist-title">英語でも、もっと<br>自分らしく話してみない？</h2>
           <p class="waitlist-desc">
-            <span class="waitlist-en" lang="en">Go off script.</span><br class="mobile-break"> 公開日に、ブラウザですぐ使える招待リンクをお送りします。
+            <span class="waitlist-en" lang="en">Go off script.</span><br class="mobile-break">
+            公開日に、ブラウザですぐ使える招待リンクをお送りします。
           </p>
           <p class="waitlist-status-note" id="waitlist-status-note" hidden></p>
 
@@ -885,9 +979,12 @@
             <summary>プライバシーについて</summary>
             <div class="privacy-body">
               <p><strong>保存するもの：</strong>メールアドレス、デモで試した回数（0〜3）、登録方法・登録日時のみ。</p>
-              <p><strong>アクセス解析・ボット対策：</strong>ページ改善と不正送信防止のため、Google Analytics（GA4）と reCAPTCHA Enterprise を利用し、匿名の利用状況や Cookie を使用します（<a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google プライバシーポリシー</a>）。</p>
+              <p><strong>アクセス解析・ボット対策：</strong>ページ改善と不正送信防止のため、Google Analytics（GA4）と reCAPTCHA Enterprise を利用し、匿名の利用状況や
+                Cookie を使用します（<a href="https://policies.google.com/privacy" target="_blank"
+                  rel="noopener noreferrer">Google プライバシーポリシー</a>）。</p>
               <p><strong>使いみち：</strong>公開時のご案内と、初期テストのお願いにのみ使います。第三者への共有や販売は行いません。</p>
-              <p><strong>お問い合わせ・削除依頼：</strong><a href="mailto:offscript.team.contact@gmail.com">offscript.team.contact@gmail.com</a> までご連絡ください。</p>
+              <p><strong>お問い合わせ・削除依頼：</strong><a
+                  href="mailto:offscript.team.contact@gmail.com">offscript.team.contact@gmail.com</a> までご連絡ください。</p>
             </div>
           </details>
           <p class="recaptcha-note">
@@ -931,12 +1028,14 @@
         <a href="#graduation-log">こなれログ</a>
         <a href="#faq">よくある質問</a>
         <a href="#waitlist">先行登録</a>
-        <a href="https://x.com/Offscript_jp" target="_blank" rel="noopener noreferrer" aria-label="公式X（@Offscript_jp）">公式X</a>
+        <a href="https://x.com/Offscript_jp" target="_blank" rel="noopener noreferrer"
+          aria-label="公式X（@Offscript_jp）">公式X</a>
         <a href="mailto:offscript.team.contact@gmail.com">お問い合わせ</a>
       </nav>
       <p class="footer-copy">
         <span class="footer-tagline" lang="en">Go off script. Sound like yourself.</span>
-        個人で制作中の先行ページ<span class="footer-sep">・</span><br class="mobile-break"><a href="mailto:offscript.team.contact@gmail.com" class="footer-mail">offscript.team.contact@gmail.com</a>
+        個人で制作中の先行ページ<span class="footer-sep">・</span><br class="mobile-break"><a
+          href="mailto:offscript.team.contact@gmail.com" class="footer-mail">offscript.team.contact@gmail.com</a>
       </p>
     </div>
   </footer>
